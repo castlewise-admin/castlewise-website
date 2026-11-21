@@ -1,0 +1,189 @@
+. Product overview
+Product name: CastleWise (Castlewise Web Portal)
+Tagline: Society Redevelopment, Simplified.
+Supporting line: Start with an enquiry, explore digital tendering plans, and onboard your society in minutes.
+Brand line: Building the future of land transactions in India — redevelopment, made transparent.
+
+What it is: A SaaS platform for housing society / apartment redevelopment in India. It digitizes the full journey — enquiry → PMC appointment → plans → registration → developer discovery → compliance → tendering → offers → member voting → appointment → construction compliance — with governance, documents, and credibility scoring.
+
+Legal stance (important for website/disclaimer): CastleWise acts as a facilitator of the tendering process, not as the developer.
+
+Contact (in product): +91 90969 69827 · sites referenced: www.castlewise.in, platform.castlewise.in
+
+2. Who it’s for (personas)
+Audience	Role	What they do on the portal
+Authorised members
+Chairman (society) / President (apartment) / Secretary
+Approvals, tendering, plan purchase, governance. Access role: president_chairman_secretary
+General members
+Unit holders
+View progress, vote on CastleWise PMC & developer offers
+Consultants
+PMC / Lawyer / Architect
+Work on permitted areas after consent
+Developers
+Real-estate developers
+Profile, CDR, preferences, intimation notices, tenders, offers
+CastleWise ops
+Marketing / PM / Super / Owner / Field admins
+Enquiries, credibility, masters, plans, configuration
+Not authorised members: general members, treasurers, committee members, consultants.
+
+3. Two SaaS products (society side)
+Product	Flow	Best for
+Digital Tendering
+Registration → Buy plan → Listing → Tender → Voting
+Societies that mainly need transparent digital tendering
+End-to-End (E2E)
+Full journey including CastleWise appointment, pre-compliance, construction phases
+Societies wanting CastleWise as PMC through construction
+Redevelopment solutions:
+
+Regular
+Limited Self-Development
+Self-Development (skips tender/offers; uses Contractor Appointment)
+4. Website story: how the portal works (journey)
+End-to-end flow
+Enquiry — society raises interest (OTP + terms)
+Presentation — CastleWise presents the solution
+CastleWise Appointment — members vote to appoint CastleWise as PMC (≥51%)
+Buy Plan (E2E) — choose Standard / Premium / Ultra
+Registration — society/apartment onboarding
+Listing / Market Test — match with developers by preference & star tier
+Pre-Compliance — legal/technical/financial docs
+Tendering — prerequisites → create tender → intimation notices → float tender
+Voting — members vote on developer offers
+Developer Appointment
+Pre-Construction → Construction → Post-Construction Compliance
+Digital Tendering flow (shorter)
+Registration → Buy Plan → Listing → Tendering → Voting
+(Skips CastleWise PMC appointment and full E2E pre/construction path)
+
+5. Portals to describe on the website
+A. Society / Apartment portal
+Modules:
+
+Dashboard — stage stepper, LOIs, offers, voting status
+Details — property / registration info
+Market Test — preference match vs star-rated developers
+Members & Units — maker-checker member management, slot billing
+Consultants — appoint PMC / Lawyer / Architect
+Documents — phase-wise compliance (enquiry → post-construction)
+Approvals — authorised members only (maker-checker)
+Tender — create, intimate, float
+Offers — compare + member voting
+Plan Selection / Billing — purchase, extend, upgrade
+Castlewise Vote — PMC appointment voting
+Developer Listing — matched developers
+Feedback
+B. Developer portal
+Modules:
+
+Dashboard
+Profile (org + public website option)
+Preferences (for matching)
+Credibility (CDR) — Castlewise Developer Rating → star tiers
+Projects (RERA)
+Intimation Notices
+Tenders + Submit Offer
+Plan Purchase
+Society Listing (societies under redevelopment)
+Onboarding checklist: complete profile → add RERA project → set preferences → respond to notices
+
+C. Admin / ops portal
+Enquiry pipeline, society & developer listing, credibility assessment, approvals, master data, plan/feature config, document mapping, notifications, coupons, city/state masters, menu access, etc.
+
+D. Public website surfaces (already in product)
+Home / CTAs
+Enquiry form
+Society & Developer registration
+Pricing (society + developer tabs)
+Developer public profile (slug-based)
+OTP login
+6. Key SaaS differentiators (feature section copy)
+Governed redevelopment OS — approvals, consents, role-based access
+Member democracy — ≥51% vote for CastleWise PMC and developer offers
+Maker-checker controls — members, consultants, tender, appointment changes
+CDR (Castlewise Developer Rating) — Budding → Emerging → Established → Renowned → Elite
+Market Test — demand signal before inviting developers
+Preference-based matching + public developer profiles
+Dual products — Digital Tendering vs End-to-End
+Plan entitlements — ACM (Allotted Credit Money), developer reach quota, intimation cycles
+Document control — phase-based uploads, scoring/mapping, 25MB limit
+OTP-secured access — mobile login for all portals
+7. Pricing model (SaaS packaging)
+Society plans (price per member)
+Plan	Positioning	Example (demo homepage)
+Standard
+Small societies
+₹2,400 / 6 months
+Premium
+Most popular
+₹4,800 / 12 months
+Ultra
+Advanced / best value
+₹9,600 / 12 months
+Entitlements to highlight: ACM, Developers Reach Quota, Intimation Notice cycles, duration, extensions & upgrades.
+Live prices come from API (/api/public/plans) — treat homepage numbers as examples.
+
+Developer plans (price per year)
+Free — entry / explore
+Standard — most popular
+Premium / Ultra — higher quotas & features
+Feature themes: dashboard access, tender proposal quota, public website, investor connect, project evaluation calculator, profile listing.
+Copy note in product: Launch Offer Benefits till 31-12-2026
+
+Payments: Razorpay (plans, member slots, tender offers).
+
+8. Suggested website sitemap
+Page	Content
+Home
+Hero + problem + 2 products + CTAs (Enquiry / Register / Login)
+For Societies
+E2E vs Digital Tendering, member voting, docs, tendering
+For Developers
+CDR, matching, tenders, public profile, plans
+How it works
+Stage journey diagram
+Features
+Governance, Market Test, Documents, Offers, Approvals
+Pricing
+Society tab + Developer tab
+Enquiry
+Lead form
+Register
+Society / Developer
+Login
+Portal OTP
+About / Trust
+Facilitator role, transparency, India focus
+Contact
+Phone + support
+Primary CTAs: Raise Enquiry · Register Now · Portal Login
+
+9. Ready-to-use website messaging
+Hero
+Castlewise Web Portal
+Society Redevelopment, Simplified.
+Start with an enquiry, explore digital tendering plans, and onboard your society in minutes.
+
+Problem
+Redevelopment is slow, opaque, and hard to govern — documents scatter, members lack visibility, and developer selection lacks a fair, digital process.
+
+Solution
+One secure SaaS portal for societies, members, consultants, and developers — with voting, approvals, star-rated credibility, digital tendering, and compliance through construction.
+
+Society value
+Transparent tendering, member-approved decisions, plan-based entitlements, and end-to-end document control.
+
+Developer value
+Discover matched societies, build CDR credibility, respond to intimations, submit offers, and grow via yearly plans.
+
+Trust
+OTP login · role-based access · consent flows · maker-checker approvals · CastleWise as tendering facilitator.
+
+10. What not to claim on the website
+Don’t position CastleWise as the developer — it facilitates tendering / PMC (when appointed).
+Don’t hardcode plan prices as final without syncing live plan API.
+Don’t call treasurers/committee “authorised members.”
+Self-development path uses contractors, not developer tender voting.
