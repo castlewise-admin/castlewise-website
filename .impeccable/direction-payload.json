@@ -1,0 +1,156 @@
+{
+  "title": "Choose CastleWise visual direction",
+  "question": "The roll assigned Lifecycle Atrium. Keep it, take an alternate, or re-roll. Code-led this round (HTML sketches); flip to comp only if you want image comps generated.",
+  "options": [
+    {
+      "id": "assigned-atrium",
+      "kind": "assigned",
+      "label": "Lifecycle Atrium",
+      "kicker": "THE ROLL",
+      "lineage": "Five-chamber architectural atriums for society redevelopment stages",
+      "thesis": "The redevelopment lifecycle becomes a walkable atrium — five lit chambers, one governed path.",
+      "palette": ["#070d1a", "#162a53", "#c5cad3", "#4aa3e0"],
+      "materials": ["navy glass", "silver handrails", "cyan light wells"],
+      "viewport": "Brand logo + mandatory headline left; five-chamber atrium with portal control desk right; Raise Enquiry primary.",
+      "risk": "Can feel abstract if chambers do not map clearly to Pre-compliance → Post-compliance.",
+      "raised": [
+        {
+          "from": "webgl-shader-portal",
+          "raise": "Full-bleed atmospheric ground: the atrium field owns the viewport, not a card on navy."
+        },
+        {
+          "from": "rw-copy-shop-zine-interior",
+          "raise": "One strict reading measure for hero copy — no competing text columns in the first viewport."
+        },
+        {
+          "from": "broadcast-programming-teletext-service",
+          "raise": "Stages carry explicit addresses (01–05) so the journey reads as governed sequence, not décor."
+        }
+      ],
+      "html": ".impeccable/sketches/assigned-atrium.html",
+      "comp": ".impeccable/mocks/decision/assigned-atrium.webp"
+    },
+    {
+      "id": "pick-seal",
+      "kind": "pick",
+      "label": "Deal Seal Monument",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "CastleWise handshake-crown seal as monumental identity object",
+      "thesis": "The logo’s deal becomes the page: a monumental seal, then the offer under it.",
+      "palette": ["#0a1224", "#162a53", "#c5cad3", "#4aa3e0"],
+      "materials": ["embossed metal", "conic crown light", "deep navy void"],
+      "viewport": "Centered monumental seal; mandatory headline beneath; dual CTAs; logo in nav only.",
+      "risk": "Most familiar for this brand — strong recognition, less compositional surprise.",
+      "html": ".impeccable/sketches/pick-seal.html",
+      "comp": ".impeccable/mocks/decision/pick-seal.webp"
+    },
+    {
+      "id": "challenger-shader",
+      "kind": "challenger",
+      "catalogId": "webgl-shader-portal",
+      "label": "Shader Portal",
+      "verdict": "competitive",
+      "lineage": "Full-bleed experiential studio shader",
+      "thesis": "Land-tech as living pixel field: thin type over a breathing navy-cyan mesh.",
+      "palette": ["#02060f", "#1a4f8a", "#4aa3e0", "#ffffff"],
+      "materials": ["GPU shader field", "film grain", "thin uppercase labels"],
+      "viewport": "Full-screen atmosphere; oversized mandatory headline; thin corner nav; single outline CTA.",
+      "case": "Wins audience ambition for innovation; loses narrowly on trustee clarity versus atrium stages.",
+      "risk": "Can feel like a studio flex if the lifecycle offer is not proven in viewport one.",
+      "html": ".impeccable/sketches/challenger-shader.html",
+      "comp": ".impeccable/mocks/decision/challenger-shader.webp",
+      "hero": "https://impeccable.style/worlds/cards/webgl-shader-portal-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/webgl-shader-portal.webp"
+    },
+    {
+      "id": "challenger-zine",
+      "kind": "challenger",
+      "catalogId": "rw-copy-shop-zine-interior",
+      "label": "Copy-shop Zine",
+      "verdict": "declined",
+      "lineage": "Photocopied typed column on coloured stock",
+      "palette": ["#f5c518", "#111111", "#ffffff"],
+      "materials": ["copy stock", "Letter Gothic", "platen enlarge"],
+      "viewport": "Single typed column argument on goldenrod sheet.",
+      "case": "Society trustees do not identify with zine culture; offer clarity collapses.",
+      "kept": "Strict single-column measure courage.",
+      "risk": "Wrong register for governed land transactions.",
+      "hero": "https://impeccable.style/worlds/cards/rw-copy-shop-zine-interior-hero.webp"
+    },
+    {
+      "id": "challenger-flyer",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-torn-flyer-photocopy-wall",
+      "label": "Torn Flyer Wall",
+      "verdict": "declined",
+      "lineage": "Stapled flyer strata on a club wall",
+      "palette": ["#111111", "#ff2d55", "#ffe600"],
+      "materials": ["fluorescent stock", "staple holes", "torn edges"],
+      "viewport": "Layers of torn sheets exposing older nights.",
+      "case": "High energy, zero trust grammar for society redevelopment.",
+      "kept": "Depth-as-time layering for journey history.",
+      "risk": "Reads nightlife, not governance.",
+      "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-torn-flyer-photocopy-wall-hero.webp"
+    },
+    {
+      "id": "challenger-teletext",
+      "kind": "challenger",
+      "catalogId": "broadcast-programming-teletext-service",
+      "label": "Teletext Service",
+      "verdict": "declined",
+      "lineage": "Broadcast teletext magazine grid",
+      "palette": ["#000000", "#ffff00", "#00ffff", "#ffffff"],
+      "materials": ["bitmap cells", "block mosaic", "HOLD flag"],
+      "viewport": "40×24 page with numbered stages.",
+      "case": "Numbered pages help journey clarity but destroy premium trust identity.",
+      "kept": "Explicit stage addressing (01–05).",
+      "risk": "Retro novelty over credibility.",
+      "hero": "https://impeccable.style/worlds/cards/broadcast-programming-teletext-service-hero.webp"
+    },
+    {
+      "id": "challenger-kiln",
+      "kind": "challenger",
+      "catalogId": "clay-ceramics-fracture-glaze-river-shelf",
+      "label": "Kiln Glaze Shelf",
+      "verdict": "declined",
+      "lineage": "Molten glaze runs on kiln cups",
+      "palette": ["#f5f0e6", "#1e3a8a", "#2563eb"],
+      "materials": ["chalk shelf", "cobalt glaze", "glass puddles"],
+      "viewport": "Row of glazed cups with recipe cards.",
+      "case": "Beautiful craft, no audience identification with redevelopment trustees.",
+      "kept": "Gravity-driven vertical reading order.",
+      "risk": "Wrong subject world.",
+      "hero": "https://impeccable.style/worlds/cards/clay-ceramics-fracture-glaze-river-shelf-hero.webp"
+    },
+    {
+      "id": "challenger-bazaar",
+      "kind": "challenger",
+      "catalogId": "dream-surreal-impossible-worlds-moon-shadow-bazaar",
+      "label": "Moon-shadow Bazaar",
+      "verdict": "declined",
+      "lineage": "Surreal bazaar trading shadows",
+      "palette": ["#0b1026", "#c4b5fd", "#fde68a"],
+      "materials": ["moonlight", "jarred silhouettes", "cloth stalls"],
+      "viewport": "Stalls of tradable shadows under moonlight.",
+      "case": "“Deal” metaphor is poetic but fails product clarity for LTLM.",
+      "kept": "Commerce as story-attached exchange.",
+      "risk": "Surreal fantasy over India land-tech proof.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-moon-shadow-bazaar-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Category standard land-tech",
+    "thesis": "Clean SaaS hero: headline, subcopy, CTA, product shot, three feature cards.",
+    "palette": ["#ffffff", "#0f172a", "#2563eb", "#c5cad3"],
+    "materials": ["flat white", "soft cards", "stock UI mock"],
+    "viewport": "Split hero with device mock; equal card row below.",
+    "risk": "Indistinguishable from every other PropTech site.",
+    "html": ".impeccable/sketches/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}

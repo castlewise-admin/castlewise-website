@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
@@ -11,43 +12,66 @@ export function SiteFooter() {
               alt="CastleWise"
               width={200}
               height={52}
+              style={{ width: "auto", height: 44 }}
             />
-            <p>Building the future of land transactions in India — redevelopment, made transparent.</p>
+            <p>
+              Building certainty. Delivering better redevelopment. India&apos;s
+              Land Transaction Lifecycle Management company.
+            </p>
           </div>
 
           <div>
-            <h3>Product</h3>
+            <h3>Explore</h3>
             <ul>
-              <li><a href="#products">Digital Tendering</a></li>
-              <li><a href="#products">End-to-End</a></li>
-              <li><a href="#pricing">Society plans</a></li>
-              <li><a href="#audiences">For developers</a></li>
+              <li>
+                <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/solutions">Solutions</Link>
+              </li>
+              <li>
+                <Link href="/plans">Society plans</Link>
+              </li>
+              <li>
+                <Link href="/contact">Contact</Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3>Portals</h3>
             <ul>
-              <li><a href="#portal">Society portal</a></li>
-              <li><a href="#audiences">Developer portal</a></li>
-              <li><a href="https://platform.castlewise.in">Portal login</a></li>
-              <li><a href="#enquiry">Raise enquiry</a></li>
+              <li>
+                <a href="https://platform.castlewise.in">Portal login</a>
+              </li>
+              <li>
+                <a href="https://www.castlewise.in">Register</a>
+              </li>
+              <li>
+                <a href="https://www.castlewise.in">Raise enquiry</a>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3>Contact</h3>
             <ul>
-              <li><a href="tel:+919096969827">+91 90969 69827</a></li>
-              <li><a href="https://www.castlewise.in">www.castlewise.in</a></li>
-              <li><a href="#trust">Facilitator role</a></li>
+              <li>
+                <a href="tel:+919923125299">9923125299</a>
+              </li>
+              <li>
+                <a href="https://www.castlewise.in">www.castlewise.in</a>
+              </li>
+              <li>Erandwane, Pune</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p className="disclaimer">
-            CastleWise facilitates the tendering process and may act as PMC when appointed by members. CastleWise is not the developer.
+            CastleWise facilitates tendering and acts as PMC only when members
+            appoint it. CastleWise is not the developer. Register. Explore.
+            Succeed. Be Wise choose Castlewise.
           </p>
           <p>© 2026 CastleWise</p>
         </div>

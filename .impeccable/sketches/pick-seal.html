@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Deal Seal — first viewport</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a1224;color:#e8edf7;font-family:system-ui,sans-serif}
+  .frame{width:1440px;height:900px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#1e3a6e 0%,#070d1a 62%)}
+  nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+  .logo{width:160px;height:36px;background:#c5cad3;border-radius:4px}
+  .links{display:flex;gap:24px}.links span{width:56px;height:8px;background:rgba(232,237,247,.3);display:block}
+  .seal{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;
+    background:conic-gradient(from 200deg,#162a53,#4aa3e0,#c5cad3,#162a53);box-shadow:0 0 0 12px rgba(197,202,211,.12),0 40px 80px rgba(0,0,0,.45)}
+  .seal-inner{position:absolute;inset:28px;border-radius:50%;background:#0a1224;border:2px solid rgba(197,202,211,.35)}
+  .crown{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:120px;height:48px;background:linear-gradient(#4aa3e0,#2b6ea1);clip-path:polygon(10% 100%,20% 35%,35% 70%,50% 10%,65% 70%,80% 35%,90% 100%)}
+  h1{position:absolute;left:48px;right:48px;bottom:160px;margin:0;text-align:center;font-size:48px;line-height:1.1;font-weight:600}
+  .actions{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);display:flex;gap:14px}
+  .btn{height:48px;border-radius:999px}.a{width:170px;background:#4aa3e0}.b{width:150px;border:1px solid rgba(197,202,211,.4)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav><div class="logo"></div><div class="links"><span></span><span></span><span></span></div></nav>
+  <div class="seal"><div class="crown"></div><div class="seal-inner"></div></div>
+  <h1>Building the Future of Land Transactions in India</h1>
+  <div class="actions"><div class="btn a"></div><div class="btn b"></div></div>
+</div>
+</body>
+</html>
+
+<!-- refreshed 2026-11-23T01:22:47.7680528+05:30 -->

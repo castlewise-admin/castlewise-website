@@ -1,54 +1,40 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
 const steps = [
   {
+    id: "01",
     title: "Enquiry",
     copy: "Society raises interest with OTP-secured terms acceptance.",
   },
   {
+    id: "02",
     title: "Appoint & plan",
-    copy: "Members vote to appoint CastleWise as PMC, then buy Digital Tendering or End-to-End.",
+    copy: "Members vote (≥51%) to appoint CastleWise as PMC when needed, then choose Digital Tendering or End-to-End.",
   },
   {
+    id: "03",
     title: "Tender & match",
-    copy: "Market Test, preference matching, intimation notices, and floated tenders.",
+    copy: "Market Test, preference matching, intimation notices, and floated tenders to verified developers.",
   },
   {
+    id: "04",
     title: "Vote & build",
-    copy: "Members approve offers, appoint a developer, then track construction compliance.",
+    copy: "Members approve offers, appoint a developer, then track construction compliance through handover.",
   },
 ];
 
 export function Journey() {
-  const railRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = railRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          node.classList.add("is-in");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={railRef} className="journey-rail">
+    <div className="journey-rail" data-stage-rail>
       {steps.map((step) => (
-        <article key={step.title} className="step">
-          <span className="step-dot" aria-hidden="true" />
-          <h3>{step.title}</h3>
-          <p>{step.copy}</p>
+        <article key={step.id} className="journey-step">
+          <div className="journey-dot" aria-hidden="true">
+            {step.id}
+          </div>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </div>
         </article>
       ))}
     </div>

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Epilogue, Source_Sans_3 } from "next/font/google";
+import { Inter, Manrope, Nunito_Sans, Source_Sans_3 } from "next/font/google";
+import { MotionRoot } from "./components/MotionRoot";
+import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
 import "./globals.css";
-
-const display = Epilogue({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 
 const body = Source_Sans_3({
   variable: "--font-body",
@@ -14,15 +11,30 @@ const body = Source_Sans_3({
   weight: ["400", "500", "600", "700"],
 });
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "CastleWise — Society Redevelopment, Simplified",
+  title: "CastleWise — Building the Future of Land Transactions in India",
   description:
-    "One secure SaaS portal for housing society redevelopment in India — enquiry, voting, digital tendering, and compliance through construction.",
+    "India's first Land Transaction Lifecycle Management company. Redevelopment made faster, simpler, and transparent for housing societies.",
   metadataBase: new URL("https://www.castlewise.in"),
   openGraph: {
-    title: "CastleWise — Society Redevelopment, Simplified",
+    title: "CastleWise — Building the Future of Land Transactions in India",
     description:
-      "Start with an enquiry, explore digital tendering plans, and onboard your society in minutes.",
+      "14+ years of redevelopment expertise plus a governed online portal for societies and verified developers.",
     url: "https://www.castlewise.in",
     siteName: "CastleWise",
     type: "website",
@@ -31,9 +43,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased" style={{ background: "#070d1a" }}>
-        {children}
+    <html
+      lang="en"
+      className={`${body.variable} ${inter.variable} ${manrope.variable} ${nunitoSans.variable} h-full`}
+    >
+      <body className="min-h-full flex flex-col antialiased" style={{ background: "#ffffff" }}>
+        <MotionRoot>
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </MotionRoot>
       </body>
     </html>
   );

@@ -1,42 +1,56 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { SpotlightNavbar } from "@/components/ui/spotlight-navbar";
 
 const links = [
-  { href: "#portal", label: "Portal" },
-  { href: "#products", label: "Products" },
-  { href: "#journey", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/plans", label: "Plans" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const activeIndex = Math.max(
+    0,
+    links.findIndex((link) =>
+      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href),
+    ),
+  );
 
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <a className="brand-link" href="#top" aria-label="CastleWise home">
+        <Link className="brand-link" href="/" aria-label="CastleWise home">
           <Image
             src="/castlewise-logo.png"
             alt="CastleWise"
             width={168}
             height={44}
+            style={{ width: "auto", height: 34 }}
             priority
           />
-        </a>
+        </Link>
 
-        <nav className="nav-centre" aria-label="Primary">
-          {links.map((link, index) => (
-            <span key={link.href} className="nav-item">
-              {index > 0 && <span className="nav-dot" aria-hidden="true" />}
-              <a href={link.href}>{link.label}</a>
-            </span>
-          ))}
-        </nav>
+        <div className="nav-centre">
+          <SpotlightNavbar
+            key={pathname}
+            items={links}
+            defaultActiveIndex={activeIndex}
+            onItemClick={(item) => router.push(item.href)}
+            className="!border-transparent !bg-transparent !shadow-none !backdrop-blur-0 !pt-0 dark:!border-transparent dark:!bg-transparent"
+          />
+        </div>
 
         <div className="header-actions">
-          <a className="btn btn-accent" href="#enquiry">
+          <a className="btn btn-accent" href="https://www.castlewise.in">
             Raise Enquiry
           </a>
           <button
@@ -74,12 +88,12 @@ export function SiteHeader() {
         aria-label="Mobile"
       >
         {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}
-          </a>
+          </Link>
         ))}
         <a
-          href="#enquiry"
+          href="https://www.castlewise.in"
           className="btn btn-accent"
           onClick={() => setOpen(false)}
         >
