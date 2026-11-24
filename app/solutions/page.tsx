@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { IconCards } from "../components/IconCards";
-import { Journey } from "../components/Journey";
 
 export const metadata: Metadata = {
   title: "Solutions — CastleWise Portal & Redevelopment Models",
@@ -12,34 +10,36 @@ const portalCards = [
   {
     title: "Structured tendering",
     copy: "SOP workflows from listing to floated tenders — no ad-hoc WhatsApp trails.",
-    icon: "flow" as const,
   },
   {
     title: "Document vault",
     copy: "Secure storage with maker-checker so every offer and notice leaves a trail.",
-    icon: "docs" as const,
   },
   {
     title: "Secured e-voting",
     copy: "OTP-backed member votes with clear ≥51% mandates on key decisions.",
-    icon: "vote" as const,
   },
   {
     title: "Verified developers",
     copy: "200+ CastleWise-verified developers compete on preference match and market fit.",
-    icon: "network" as const,
   },
   {
     title: "Member clarity",
     copy: "Real-time notifications so every member sees the same status and next step.",
-    icon: "users" as const,
   },
   {
     title: "Compliance ready",
     copy: "Consultant access and lifecycle checkpoints without losing digital transparency.",
-    icon: "shield" as const,
   },
-];
+] as const;
+
+const journey = [
+  "Enquiry and society onboarding",
+  "Pre-compliance and feasibility",
+  "Digital tendering and offers",
+  "Member voting and appointment",
+  "Construction and post-compliance",
+] as const;
 
 export default function SolutionsPage() {
   return (
@@ -63,7 +63,14 @@ export default function SolutionsPage() {
               efficiency across the land-transaction lifecycle.
             </p>
           </div>
-          <IconCards items={portalCards} />
+          <div className="land-feature-stream" data-enter>
+            {portalCards.map((card) => (
+              <article key={card.title}>
+                <h3>{card.title}</h3>
+                <p>{card.copy}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -71,7 +78,10 @@ export default function SolutionsPage() {
         <div className="wrap">
           <div className="section-head" data-enter>
             <h2>Redevelopment models</h2>
-            <p>Smart models. Better outcomes — including CastleWise&apos;s flagship LSD.</p>
+            <p>
+              Smart models. Better outcomes — including CastleWise&apos;s
+              flagship LSD.
+            </p>
           </div>
           <div className="split-panel" data-enter>
             <article className="panel">
@@ -90,12 +100,16 @@ export default function SolutionsPage() {
               </p>
             </article>
           </div>
-          <article className="panel is-accent" style={{ marginTop: "1rem" }} data-enter>
+          <article
+            className="panel is-accent"
+            style={{ marginTop: "1rem" }}
+            data-enter
+          >
             <h3>Limited Self Development (LSD)</h3>
             <p>
               Flagship model — control and value of self-development with
-              professional risk management. Higher redevelopment value, collective
-              buying advantage, and reduced execution burden.
+              professional risk management. Higher redevelopment value,
+              collective buying advantage, and reduced execution burden.
             </p>
           </article>
         </div>
@@ -107,9 +121,15 @@ export default function SolutionsPage() {
             <h2>Society journey</h2>
             <p>Process ensures progress — from enquiry to appointment.</p>
           </div>
-          <div data-enter>
-            <Journey />
-          </div>
+          <ol className="land-offline" data-enter>
+            {journey.map((step, i) => (
+              <li key={step}>
+                <strong>
+                  {i + 1}. {step}
+                </strong>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </main>

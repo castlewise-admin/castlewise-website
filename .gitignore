@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -30,16 +28,34 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
 .example*
+
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local docs / dumps
 *.txt*
 *.pdf*
-.agents/*
-.SKILL*
+
+# agent skills & tooling — never push to GitHub
+.agents/
+.agent/
+.claude/
+.aider-desk/
+.codex/
+.cursor/
+.impeccable/
+.taste-skill/
+**/skills/
+**/SKILL.md
+**/SKILL*/
+skills-lock.json
+AGENTS.md
+.claude.md
+claude.md
