@@ -46,60 +46,70 @@ const features = [
     icon: BellRing,
     title: "Notifications to all",
     tag: "Members",
+    scene: "notifications" as const,
     copy: "Every tender update, vote deadline, and document release reaches all members instantly.",
   },
   {
     icon: Landmark,
     title: "GR-2026 compliant workflows",
     tag: "Governance",
+    scene: "workflows" as const,
     copy: "Aligned to the Maharashtra redevelopment framework — 51% consent thresholds, officer attendance, and open inspection rights.",
   },
   {
     icon: Vote,
     title: "Secured OTP e-voting",
     tag: "Governance",
+    scene: "voting" as const,
     copy: "6-digit OTP member voting with auditable records and clear ≥51% mandates on every major decision.",
   },
   {
     icon: Scale,
     title: "Leakage-free tendering",
     tag: "Governance",
+    scene: "tendering" as const,
     copy: "Offers evaluated side by side on a level field — every clause and number visible to authorised members.",
   },
   {
     icon: FileLock2,
     title: "Versioned document vault",
     tag: "Records",
+    scene: "vault" as const,
     copy: "Agreements, plans, NOCs, and sanction letters stored with maker-checker controls and full access logs.",
   },
   {
     icon: UserPlus,
     title: "Bring your own consultant",
     tag: "Team",
+    scene: "consultant" as const,
     copy: "Invite your trusted PMC or legal adviser into the workspace with role-based permissions.",
   },
   {
     icon: GitCompareArrows,
     title: "Normalised offer comparison",
     tag: "Records",
+    scene: "comparison" as const,
     copy: "Comparative statements make it simple to evaluate developer offers on carpet bonus, corpus, rent, and risk.",
   },
   {
     icon: ListChecks,
     title: "Member partition",
     tag: "Members",
+    scene: "partition" as const,
     copy: "Segment members by flat, wing, or consent status so notices and votes reach the exact right group.",
   },
   {
     icon: Star,
     title: "Star Developer badges",
     tag: "Credibility",
+    scene: "star-badge" as const,
     copy: "Shortlist proven performers with verified handover records and transparent past project delivery.",
   },
   {
     icon: ShieldCheck,
     title: "CastleWise Developer Rating (CDR)",
     tag: "Credibility",
+    scene: "cdr" as const,
     copy: "An independent rating built from verified project outcomes, timelines, and member feedback.",
   },
 ];
@@ -148,12 +158,13 @@ export function ForSocietyContent() {
         <div className="wrap">
           <Reveal>
             <div className="cw-pillar-strip">
-              {core.map((item) => {
+              {core.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <article key={item.title} className="cw-pillar">
                     <div className="cw-pillar__icon" aria-hidden="true">
                       <Icon size={19} strokeWidth={1.85} />
+                      <span className="cw-pillar__icon-ring" style={{ animationDelay: `${index * 0.35}s` }} />
                     </div>
                     <h3>{item.title}</h3>
                     <p>{item.copy}</p>

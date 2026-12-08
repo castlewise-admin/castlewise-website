@@ -10,6 +10,7 @@ import {
   Building2,
   ChevronDown,
   Menu,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -26,7 +27,27 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
   const isWindow = variant === "window";
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openFeatures = () => {
+    clearCloseTimer();
+    setFeaturesOpen(true);
+  };
+
+  const scheduleCloseFeatures = () => {
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => {
+      setFeaturesOpen(false);
+    }, 140);
+  };
 
   useEffect(() => {
     if (isWindow) {
@@ -58,11 +79,13 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
     return () => {
       document.removeEventListener("mousedown", onClickOutside);
       document.removeEventListener("keydown", onEsc);
+      clearCloseTimer();
     };
   }, []);
 
   const isFeaturesActive =
     pathname.startsWith("/for-society") || pathname.startsWith("/for-developer");
+  const isEventsActive = pathname.startsWith("/events");
 
   return (
     <header
@@ -94,12 +117,19 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               )}
             </Link>
 
-            <div className="cw-dropdown-wrap" ref={dropdownRef}>
+            <div
+              className="cw-dropdown-wrap"
+              ref={dropdownRef}
+              onMouseEnter={openFeatures}
+              onMouseLeave={scheduleCloseFeatures}
+            >
               <button
                 type="button"
                 className={`cw-nav-trigger${isFeaturesActive ? " is-active" : ""}`}
                 aria-expanded={featuresOpen}
+                aria-haspopup="menu"
                 onClick={() => setFeaturesOpen((v) => !v)}
+                onFocus={openFeatures}
               >
                 <span>Features</span>
                 <ChevronDown
@@ -124,23 +154,26 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 {featuresOpen && (
                   <motion.div
                     className="cw-dropdown-menu"
+                    role="menu"
                     initial={{ opacity: 0, scale: 0.96, y: -4 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96, y: -4 }}
                     transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                    onMouseEnter={openFeatures}
+                    onMouseLeave={scheduleCloseFeatures}
                   >
-                    <Link href="/for-society" className="cw-dropdown-item">
+                    <Link href="/for-society" className="cw-dropdown-item" role="menuitem">
                       <span className="cw-dropdown-item-icon" aria-hidden="true">
-                        <Users size={16} />
+                        <Users size={16} strokeWidth={1.9} />
                       </span>
                       <span>
                         <strong>For Societies</strong>
                         <span>Verified developers, e-voting & vault</span>
                       </span>
                     </Link>
-                    <Link href="/for-developer" className="cw-dropdown-item">
+                    <Link href="/for-developer" className="cw-dropdown-item" role="menuitem">
                       <span className="cw-dropdown-item-icon" aria-hidden="true">
-                        <Building2 size={16} />
+                        <Building2 size={16} strokeWidth={1.9} />
                       </span>
                       <span>
                         <strong>For Developers</strong>
@@ -154,10 +187,11 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
 
             <Link
               href="/events"
-              className={`cw-nav-link${pathname.startsWith("/events") ? " is-active" : ""}`}
+              className={`cw-nav-link cw-nav-link--events${isEventsActive ? " is-active" : ""}`}
             >
+              <Sparkles size={13} strokeWidth={2.2} aria-hidden="true" />
               Events
-              {pathname.startsWith("/events") && (
+              {isEventsActive && (
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
@@ -171,19 +205,6 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
             >
               Solutions
               {pathname.startsWith("/solutions") && (
-                <motion.span
-                  layoutId="cw-nav-underline"
-                  className="cw-nav-underline"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                />
-              )}
-            </Link>
-            <Link
-              href="/about"
-              className={`cw-nav-link${pathname.startsWith("/about") ? " is-active" : ""}`}
-            >
-              About
-              {pathname.startsWith("/about") && (
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
@@ -253,10 +274,11 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               <Link href="/" className={pathname === "/" ? "is-active" : undefined}>Home</Link>
               <Link href="/for-society" className={pathname === "/for-society" ? "is-active" : undefined}>For Societies</Link>
               <Link href="/for-developer" className={pathname === "/for-developer" ? "is-active" : undefined}>For Developers</Link>
-              <Link href="/events" className={pathname === "/events" ? "is-active" : undefined}>Events</Link>
+              <Link href="/events" className={`cw-mobile-events${pathname.startsWith("/events") ? " is-active" : ""}`}>
+                Events
+              </Link>
               <Link href="/solutions" className={pathname === "/solutions" ? "is-active" : undefined}>Solutions</Link>
               <Link href="/plans" className={pathname === "/plans" ? "is-active" : undefined}>Plans</Link>
-              <Link href="/about" className={pathname === "/about" ? "is-active" : undefined}>About</Link>
               <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined}>Contact</Link>
             </div>
             <div className="cw-mobile-actions">

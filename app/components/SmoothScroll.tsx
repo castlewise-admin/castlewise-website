@@ -1,7 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ReactLenis } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
+import type Lenis from "lenis";
+
+declare global {
+  interface Window {
+    __cwLenis?: Lenis;
+  }
+}
+
+function LenisBridge() {
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (lenis) window.__cwLenis = lenis;
+    return () => {
+      if (window.__cwLenis === lenis) window.__cwLenis = undefined;
+    };
+  }, [lenis]);
+
+  return null;
+}
+
 export function SmoothScroll() {
   const [enabled, setEnabled] = useState(false);
 
@@ -23,6 +44,8 @@ export function SmoothScroll() {
         wheelMultiplier: 1,
         anchors: true,
       }}
-    />
+    >
+      <LenisBridge />
+    </ReactLenis>
   );
 }

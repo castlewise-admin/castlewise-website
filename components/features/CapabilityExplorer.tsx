@@ -16,6 +16,11 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
+import {
+  CapabilityScene,
+  type CapabilitySceneId,
+} from "@/components/features/CapabilityScene";
+import { CapabilityMicroIcon } from "@/components/features/CapabilityMicroIcon";
 import { duration, easeOut, easeOutExpo } from "@/components/motion/tokens";
 
 export type CapabilityItem = {
@@ -23,11 +28,11 @@ export type CapabilityItem = {
     size?: number;
     strokeWidth?: number;
     className?: string;
-    "aria-hidden"?: boolean | "true" | "false";
   }>;
   title: string;
   copy: string;
   tag?: string;
+  scene: CapabilitySceneId;
 };
 
 type CapabilityExplorerProps = {
@@ -37,6 +42,9 @@ type CapabilityExplorerProps = {
   /** Unique prefix so layoutId indicators never collide across pages */
   id: string;
 };
+
+/** Viewport-heights of scroll runway per capability while pinned. */
+const STEP_VH = 70;
 
 function useDesktopScrollMode(reduce: boolean | null) {
   const [enabled, setEnabled] = useState(false);
@@ -56,6 +64,20 @@ function useDesktopScrollMode(reduce: boolean | null) {
   return enabled;
 }
 
+function scrollWindowTo(top: number, instant: boolean) {
+  const lenis = window.__cwLenis;
+
+  if (lenis?.scrollTo) {
+    lenis.scrollTo(top, { immediate: instant });
+    return;
+  }
+
+  window.scrollTo({
+    top,
+    behavior: instant ? "auto" : "smooth",
+  });
+}
+
 export function CapabilityExplorer({
   heading,
   lead,
@@ -67,9 +89,11 @@ export function CapabilityExplorer({
   const reactId = useId();
   const [active, setActive] = useState(0);
   const [manualLock, setManualLock] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const moveFocus = useRef(false);
   const pinRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
   const lockTimer = useRef<number | null>(null);
   const inView = useInView(panelRef, { once: true, amount: 0.2 });
 
@@ -79,14 +103,21 @@ export function CapabilityExplorer({
 
   const { scrollYProgress } = useScroll({
     target: pinRef,
-    offset: ["start start", "end end"],
+    // Pin when the sticky block reaches under the header — keep the top of the window in view
+    offset: ["start 72px", "end end"],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const inPin = value > 0.002 && value < 0.995;
+    setPinned(inPin);
+
     if (!scrollMode || manualLock || items.length === 0) return;
+
+    // Hold the first card at entry, last card at exit — avoid jumping straight to the bottom
+    const clamped = Math.min(0.999, Math.max(0, value));
     const next = Math.min(
       items.length - 1,
-      Math.max(0, Math.floor(value * items.length - 0.0001)),
+      Math.max(0, Math.floor(clamped * items.length)),
     );
     setActive((prev) => (prev === next ? prev : next));
   });
@@ -96,6 +127,25 @@ export function CapabilityExplorer({
     moveFocus.current = false;
     document.getElementById(`${id}-tab-${active}`)?.focus();
   }, [active, id]);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const tab = document.getElementById(`${id}-tab-${active}`);
+    if (!tab) return;
+    const tabTop = tab.offsetTop;
+    const tabBottom = tabTop + tab.offsetHeight;
+    const viewTop = rail.scrollTop;
+    const viewBottom = viewTop + rail.clientHeight;
+    if (tabTop < viewTop + 8) {
+      rail.scrollTo({ top: Math.max(0, tabTop - 12), behavior: reduce ? "auto" : "smooth" });
+    } else if (tabBottom > viewBottom - 8) {
+      rail.scrollTo({
+        top: tabBottom - rail.clientHeight + 12,
+        behavior: reduce ? "auto" : "smooth",
+      });
+    }
+  }, [active, id, reduce]);
 
   useEffect(() => {
     return () => {
@@ -118,18 +168,18 @@ export function CapabilityExplorer({
     const target =
       absoluteTop + ((index + 0.45) / items.length) * range;
 
-    window.scrollTo({
-      top: target,
-      behavior: reduce ? "auto" : "smooth",
-    });
+    scrollWindowTo(target, !!reduce);
 
     lockTimer.current = window.setTimeout(() => {
       setManualLock(false);
-    }, reduce ? 50 : 700);
+    }, reduce ? 50 : 850);
   };
 
   const shell = (
-    <div ref={panelRef} className="cw-cap-explorer__panel">
+    <div
+      ref={panelRef}
+      className={`cw-cap-explorer__panel${pinned && scrollMode ? " is-pinned" : ""}`}
+    >
       <div className="cw-cap-explorer__progress" aria-hidden="true">
         <motion.span
           className="cw-cap-explorer__progress-bar"
@@ -141,13 +191,13 @@ export function CapabilityExplorer({
 
       <div className="cw-cap-explorer__shell">
         <div
+          ref={railRef}
           className="cw-cap-explorer__rail"
           role="tablist"
           aria-label={heading}
           aria-orientation="vertical"
         >
           {items.map((item, index) => {
-            const Icon = item.icon;
             const selected = index === active;
             const tabId = `${id}-tab-${index}`;
             const panelId = `${id}-panel`;
@@ -199,17 +249,13 @@ export function CapabilityExplorer({
                 ) : null}
 
                 <span className="cw-cap-explorer__tab-icon" aria-hidden="true">
-                  <motion.span
-                    animate={
-                      selected && !reduce
-                        ? { scale: [1, 1.08, 1] }
-                        : { scale: 1 }
-                    }
-                    transition={{ duration: 0.45, ease: easeOut }}
-                    style={{ display: "grid", placeItems: "center" }}
-                  >
-                    <Icon size={17} strokeWidth={1.9} />
-                  </motion.span>
+                  <CapabilityMicroIcon
+                    scene={item.scene}
+                    icon={item.icon}
+                    size={17}
+                    strokeWidth={1.9}
+                    active={selected}
+                  />
                 </span>
                 <span className="cw-cap-explorer__tab-label">
                   <span className="cw-cap-explorer__tab-title">{item.title}</span>
@@ -228,21 +274,6 @@ export function CapabilityExplorer({
           id={`${id}-panel`}
           aria-labelledby={`${id}-tab-${active}`}
         >
-          <div className="cw-cap-explorer__stage-mark" aria-hidden="true">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={current.title}
-                className="cw-cap-explorer__watermark"
-                initial={reduce ? { opacity: 0.06 } : { opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 0.07, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-                transition={{ duration: duration.medium, ease: easeOut }}
-              >
-                <ActiveIcon size={220} strokeWidth={1.1} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={current.title}
@@ -251,8 +282,9 @@ export function CapabilityExplorer({
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
               transition={{
-                duration: reduce ? duration.fast : duration.medium,
-                ease: easeOutExpo,
+                type: "spring",
+                duration: reduce ? 0.2 : 0.4,
+                bounce: 0,
               }}
             >
               <div className="cw-cap-explorer__detail-top">
@@ -266,30 +298,13 @@ export function CapabilityExplorer({
                     }
                     transition={{ duration: 0.55, ease: easeOut }}
                   />
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={current.title}
-                      initial={
-                        reduce
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.7, rotate: -8 }
-                      }
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={
-                        reduce
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.85, rotate: 6 }
-                      }
-                      transition={{
-                        type: "spring",
-                        duration: 0.45,
-                        bounce: 0,
-                      }}
-                      style={{ display: "grid", placeItems: "center" }}
-                    >
-                      <ActiveIcon size={26} strokeWidth={1.7} />
-                    </motion.span>
-                  </AnimatePresence>
+                  <CapabilityMicroIcon
+                    scene={current.scene}
+                    icon={ActiveIcon}
+                    size={26}
+                    strokeWidth={1.7}
+                    active
+                  />
                 </div>
                 <span className="cw-cap-explorer__index" aria-hidden="true">
                   {String(active + 1).padStart(2, "0")}
@@ -303,6 +318,8 @@ export function CapabilityExplorer({
 
               <h3>{current.title}</h3>
               <p>{current.copy}</p>
+
+              <CapabilityScene scene={current.scene} />
 
               <div className="cw-cap-explorer__pager" aria-hidden="true">
                 {items.map((item, index) => (
@@ -323,31 +340,39 @@ export function CapabilityExplorer({
     </div>
   );
 
+  const head = (
+    <div className="cw-cap-explorer__head">
+      <h2>{heading}</h2>
+      <p>{lead}</p>
+      {scrollMode ? (
+        <p className="cw-cap-explorer__scroll-hint">
+          Scroll to move through the toolkit — or click any capability.
+        </p>
+      ) : null}
+    </div>
+  );
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="cw-cap-explorer">
-        <div className="cw-cap-explorer__head">
-          <h2>{heading}</h2>
-          <p>{lead}</p>
-          {scrollMode ? (
-            <p className="cw-cap-explorer__scroll-hint">
-              Scroll to move through the toolkit — or click any capability.
-            </p>
-          ) : null}
-        </div>
-
-        {scrollMode ? (
-          <div
-            ref={pinRef}
-            className="cw-cap-scroll"
-            style={{ height: `${Math.max(items.length * 38, 160)}vh` }}
-          >
-            <div className="cw-cap-sticky">{shell}</div>
+      {scrollMode ? (
+        <div
+          ref={pinRef}
+          className="cw-cap-scroll"
+          style={{ height: `${Math.max(items.length * STEP_VH, 180)}vh` }}
+        >
+          <div className="cw-cap-sticky">
+            <div className="cw-cap-explorer">
+              {head}
+              {shell}
+            </div>
           </div>
-        ) : (
-          <div ref={pinRef}>{shell}</div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div ref={pinRef} className="cw-cap-explorer">
+          {head}
+          {shell}
+        </div>
+      )}
     </MotionConfig>
   );
 }

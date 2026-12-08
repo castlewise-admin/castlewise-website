@@ -92,7 +92,6 @@ export function SiteFooter() {
                 <li><Link href="/events">Events</Link></li>
                 <li><Link href="/solutions">Solutions</Link></li>
                 <li><Link href="/plans">Plans</Link></li>
-                <li><Link href="/about">About</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
             </div>

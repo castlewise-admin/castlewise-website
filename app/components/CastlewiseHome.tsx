@@ -82,43 +82,6 @@ const LIFECYCLE_STAGES = [
   },
 ];
 
-const MODELS = [
-  {
-    name: "Developer-Led",
-    tag: "Lowest committee workload",
-    flagship: false,
-    copy: "An appointed developer manages planning through handover while CastleWise governs tendering and member transparency.",
-    points: [
-      "Developer runs planning to possession",
-      "Transparent offer comparison & e-voting",
-      "Silver & Gold offline PMC support tiers",
-    ],
-  },
-  {
-    name: "Limited Self Development",
-    tag: "Flagship model",
-    flagship: true,
-    copy: "The control and value upside of self-development paired with professional risk management and collective procurement.",
-    points: [
-      "Higher redevelopment value for members",
-      "Collective buying & vendor benchmarking",
-      "Reduced execution burden on committee",
-      "Platinum offline support tier",
-    ],
-  },
-  {
-    name: "Self Development",
-    tag: "Maximum society control",
-    flagship: false,
-    copy: "The society retains full ownership and appoints specialist contractors and advisers through the governed CastleWise portal.",
-    points: [
-      "Contractor tendering instead of developer bids",
-      "End-to-end legal, technical & financial support",
-      "Diamond offline support tier",
-    ],
-  },
-];
-
 export function CastlewiseHome() {
   const reduceMotion = useReducedMotion();
   const [stageIdx, setStageIdx] = React.useState(2);
@@ -323,50 +286,6 @@ export function CastlewiseHome() {
         </div>
       </section>
 
-      <section className="cw-section cw-section--surface">
-        <div className="wrap">
-          <Reveal className="cw-section-head">
-            <span className="cw-eyebrow">
-              <span className="cw-eyebrow-dot" aria-hidden="true" />
-              Engagement models
-            </span>
-            <h2>Choose how much of the road you drive.</h2>
-            <p>
-              Three structured redevelopment models plus transparent per-member
-              portal plans.
-            </p>
-          </Reveal>
-
-          <Stagger className="cw-models-grid">
-            {MODELS.map((m) => (
-              <StaggerItem key={m.name}>
-                <article
-                  className={`cw-model-card${m.flagship ? " is-flagship" : ""}`}
-                >
-                  <span className="cw-model-pill">{m.tag}</span>
-                  <h3>{m.name}</h3>
-                  <p>{m.copy}</p>
-                  <ul className="cw-model-list">
-                    {m.points.map((p) => (
-                      <li key={p}>
-                        <Check size={14} strokeWidth={2.5} aria-hidden="true" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <div className="cw-bento-footer-link" style={{ marginTop: "2rem" }}>
-            <Link href="/plans" className="cw-inline-link">
-              <span>Compare society plans & offline support tiers</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
