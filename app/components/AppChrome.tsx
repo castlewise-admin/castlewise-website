@@ -1,27 +1,36 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { MotionRoot } from "./MotionRoot";
+import { usePathname } from "next/navigation";
+import { MotionConfig } from "motion/react";
+import { AppWindow } from "@/components/chrome/AppWindow";
+import "@/components/chrome/AppWindow.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
-import { UsalRoot } from "./UsalRoot";
+
+const PAGE_TITLES: Record<string, string> = {
+  "/": "CastleWise — Redevelopment portal",
+  "/for-society": "CastleWise — For societies",
+  "/for-developer": "CastleWise — For developers",
+  "/events": "CastleWise — Events",
+  "/solutions": "CastleWise — Solutions",
+  "/plans": "CastleWise — Plans",
+  "/about": "CastleWise — About",
+  "/contact": "CastleWise — Contact",
+};
 
 export function AppChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isFinalHome = pathname === "/";
-
-  if (isFinalHome) {
-    return <>{children}</>;
-  }
+  const title = PAGE_TITLES[pathname] ?? "CastleWise — Redevelopment portal";
 
   return (
-    <UsalRoot>
-      <MotionRoot>
-        <SiteHeader />
-        <div className="flex-1">{children}</div>
+    <MotionConfig reducedMotion="user">
+      <AppWindow title={title} toolbar={<SiteHeader variant="window" />}>
+        <div id="main" className="flex-1">
+          {children}
+        </div>
         <SiteFooter />
-      </MotionRoot>
-    </UsalRoot>
+      </AppWindow>
+    </MotionConfig>
   );
 }

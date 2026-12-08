@@ -1,0 +1,438 @@
+.eco-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 0.85fr 1.65fr;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  min-height: 720px;
+  padding: 55px 5%;
+  overflow: hidden;
+  background: var(--cw-surface);
+  color: var(--cw-ink);
+  font-family: var(--font-body);
+  border-top: 1px solid var(--cw-border);
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.eco-glow {
+  position: absolute;
+  z-index: -1;
+  width: 500px;
+  height: 500px;
+  right: 10%;
+  top: 10%;
+  background: var(--cw-cyan-soft);
+  filter: blur(120px);
+  opacity: 0.7;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.eco-intro {
+  position: relative;
+  height: 610px;
+  padding-top: 25px;
+  z-index: 2;
+}
+
+.eco-intro .cw-eyebrow {
+  margin-bottom: 16px;
+}
+
+.eco-intro h2 {
+  max-width: 12ch;
+}
+
+.eco-gold-line {
+  width: 74px;
+  height: 4px;
+  margin: 26px 0;
+  background: #e5a323;
+}
+
+.eco-lead {
+  color: var(--cw-body);
+  font-size: 1.03rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 28ch;
+}
+
+.eco-architecture {
+  position: absolute;
+  left: -50px;
+  bottom: -15px;
+  width: 115%;
+  opacity: 0.8;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+.eco-architecture svg {
+  width: 100%;
+  height: auto;
+}
+
+.eco-diagram {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.eco-orbit {
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+.eco-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.eco-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.eco-center-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--cw-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 30px rgba(20, 40, 80, 0.035);
+}
+
+.eco-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eco-symbol {
+  width: 75px;
+  height: 85px;
+  margin-bottom: 5px;
+}
+
+.eco-wordmark {
+  color: var(--cw-navy);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.4vw, 29px);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.eco-tagline {
+  color: var(--cw-body);
+  font-size: 0.72rem;
+  margin-top: 5px;
+}
+
+.eco-node {
+  position: absolute;
+  z-index: 5;
+  width: 260px;
+}
+
+.eco-node-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.eco-node-icon {
+  flex-shrink: 0;
+  width: clamp(78px, 10vw, 115px);
+  height: clamp(78px, 10vw, 115px);
+  border-radius: 50%;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cw-navy);
+  box-shadow:
+    0 7px 12px rgba(15, 30, 60, 0.12),
+    0 1px 2px rgba(15, 30, 60, 0.06);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.eco-node-icon svg {
+  width: 43%;
+  height: 43%;
+}
+
+.eco-node h3 {
+  font-size: 0.94rem;
+  margin: 0 0 0.35rem;
+  color: var(--cw-navy);
+}
+
+.eco-node p {
+  color: var(--cw-body);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.eco-node--society {
+  top: 1%;
+  left: 46%;
+  width: 270px;
+}
+
+.eco-node--society .eco-node-inner {
+  align-items: flex-start;
+}
+
+.eco-node--society .eco-node-icon {
+  width: clamp(88px, 11vw, 120px);
+  height: clamp(88px, 11vw, 120px);
+}
+
+.eco-node--society .eco-node-copy {
+  padding-top: 5px;
+}
+
+.eco-node--developer {
+  top: 37%;
+  right: -5%;
+}
+
+.eco-node--investor {
+  right: 0;
+  bottom: 1%;
+  width: 280px;
+}
+
+.eco-node--landowners {
+  left: 0;
+  bottom: 1%;
+}
+
+.eco-node--landowners .eco-node-inner,
+.eco-node--partners .eco-node-inner {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.eco-node--partners {
+  left: -8%;
+  top: 37%;
+}
+
+.eco-rotator {
+  position: absolute;
+  z-index: 3;
+  inset: 12.3%;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: eco-orbit-spin 25s linear infinite;
+}
+
+.eco-rotator span {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5a323;
+  box-shadow: 0 0 12px #e5a323;
+}
+
+@keyframes eco-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eco-node:hover .eco-node-icon {
+    box-shadow: 0 12px 28px rgba(15, 40, 100, 0.17);
+    border-color: #b7c8e4;
+  }
+}
+
+@media (max-width: 1100px) {
+  .eco-section {
+    grid-template-columns: 0.7fr 1.5fr;
+    padding-inline: 25px;
+  }
+
+  .eco-node {
+    width: 230px;
+  }
+
+  .eco-node-inner {
+    gap: 9px;
+  }
+
+  .eco-node--partners {
+    left: -5%;
+  }
+
+  .eco-node--developer {
+    right: -9%;
+  }
+}
+
+@media (max-width: 800px) {
+  .eco-section {
+    display: flex;
+    flex-direction: column;
+    padding: 45px 22px 20px;
+    gap: 25px;
+    min-height: 0;
+  }
+
+  .eco-intro {
+    height: auto;
+    padding: 0;
+  }
+
+  .eco-lead br {
+    display: none;
+  }
+
+  .eco-architecture {
+    display: none;
+  }
+
+  .eco-orbit {
+    width: min(100%, 650px);
+  }
+
+  .eco-node--partners {
+    left: -5%;
+  }
+
+  .eco-node--developer {
+    right: -5%;
+  }
+}
+
+@media (max-width: 560px) {
+  .eco-section {
+    padding: 35px 14px 15px;
+    gap: 12px;
+  }
+
+  .eco-lead {
+    font-size: 0.95rem;
+  }
+
+  .eco-orbit {
+    aspect-ratio: 1 / 1.2;
+  }
+
+  .eco-orbit-svg {
+    top: 3%;
+    height: 86%;
+  }
+
+  .eco-center {
+    top: 46%;
+    width: 43%;
+  }
+
+  .eco-symbol {
+    width: 42px;
+    height: 48px;
+  }
+
+  .eco-wordmark {
+    font-size: 0.95rem;
+  }
+
+  .eco-tagline {
+    font-size: 0.65rem;
+  }
+
+  .eco-node {
+    width: 46%;
+  }
+
+  .eco-node-inner,
+  .eco-node--landowners .eco-node-inner,
+  .eco-node--partners .eco-node-inner {
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .eco-node-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .eco-node h3 {
+    font-size: 0.78rem;
+    margin-bottom: 3px;
+  }
+
+  .eco-node p {
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .eco-node--society {
+    top: 0;
+    left: 50%;
+    width: 45%;
+    transform: translateX(-50%);
+  }
+
+  .eco-node--society .eco-node-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .eco-node--developer {
+    top: 30%;
+    right: 0;
+  }
+
+  .eco-node--partners {
+    top: 30%;
+    left: 0;
+  }
+
+  .eco-node--investor {
+    right: 0;
+    bottom: 0;
+  }
+
+  .eco-node--landowners {
+    left: 0;
+    bottom: 0;
+  }
+
+  .eco-rotator {
+    inset: 13% 10% 23%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-rotator {
+    animation: none;
+  }
+}

@@ -1,0 +1,181 @@
+/* ============================================================
+   CastleWise homepage — floating rounded app window
+   ============================================================ */
+
+html:has(.cw-desk),
+body:has(.cw-desk) {
+  background: #0d193d;
+}
+
+.cw-desk {
+  --cw-window-radius: 24px;
+  --cw-window-inset: clamp(0.85rem, 2.8vw, 1.75rem);
+
+  min-height: 100svh;
+  padding: var(--cw-window-inset);
+  box-sizing: border-box;
+  background:
+    radial-gradient(1200px 640px at 18% -10%, rgba(22, 146, 196, 0.26), transparent 58%),
+    radial-gradient(900px 520px at 92% 8%, rgba(27, 57, 122, 0.4), transparent 55%),
+    linear-gradient(165deg, #0d193d 0%, #14224a 42%, #1a2f5c 78%, #0f1c3f 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.cw-app-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - (var(--cw-window-inset) * 2));
+  border-radius: var(--cw-window-radius);
+  background: var(--cw-ground);
+  overflow: clip;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1px 1px rgba(0, 0, 0, 0.1),
+    0 40px 100px -28px rgba(0, 0, 0, 0.62),
+    0 16px 36px -14px rgba(0, 0, 0, 0.4);
+  transform-origin: 50% 40%;
+}
+
+.cw-app-window__chrome {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  background: color-mix(in srgb, var(--cw-subtle) 88%, var(--cw-surface));
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.cw-app-window__lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cw-app-window__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+}
+
+.cw-app-window__dot--close {
+  background: #ff5f57;
+}
+
+.cw-app-window__dot--min {
+  background: #febc2e;
+}
+
+.cw-app-window__dot--max {
+  background: #28c840;
+}
+
+.cw-app-window__title {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cw-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.cw-app-window__toolbar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--cw-border);
+  background: rgba(248, 247, 244, 0.92);
+  backdrop-filter: blur(12px) saturate(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.cw-app-window__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cw-app-window__body > #main {
+  flex: 1;
+}
+
+/* Header embedded inside the window toolbar */
+.cw-header--window {
+  position: static;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+}
+
+.cw-header--window .cw-header-inner {
+  height: 58px;
+}
+
+.cw-header--window.is-scrolled {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Soften footer band inside the window so it reads as in-app, not a second page */
+.cw-desk .cw-navy-cta-section {
+  margin-top: 0;
+}
+
+.cw-desk .cw-site-footer {
+  border-radius: 0;
+}
+
+@media (max-width: 900px) {
+  .cw-desk {
+    --cw-window-radius: 16px;
+    --cw-window-inset: 0.45rem;
+  }
+
+  .cw-app-window__chrome {
+    grid-template-columns: 64px 1fr 16px;
+  }
+
+  .cw-app-window__title {
+    text-align: left;
+    padding-left: 0.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .cw-desk {
+    --cw-window-radius: 14px;
+    --cw-window-inset: 0.35rem;
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  }
+
+  .cw-app-window__chrome {
+    height: 34px;
+    padding: 0 12px;
+  }
+
+  .cw-app-window__dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .cw-header--window .cw-header-inner {
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-app-window {
+    transform: none !important;
+  }
+}

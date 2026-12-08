@@ -1,139 +1,273 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  ChevronDown,
+  Menu,
+  Users,
+  X,
+} from "lucide-react";
+import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/#journey", label: "Journey" },
-  { href: "/#ecosystem", label: "Ecosystem" },
-  { href: "/about", label: "About" },
-  { href: "/solutions", label: "Solutions" },
-  { href: "/plans", label: "Plans" },
-  { href: "/contact", label: "Contact" },
-];
+type SiteHeaderProps = {
+  /** `window` embeds the nav inside the homepage AppWindow toolbar. */
+  variant?: "page" | "window";
+};
 
-export function SiteHeader() {
-  const [open, setOpen] = useState(false);
-  const [overHero, setOverHero] = useState(false);
+export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const isWindow = variant === "window";
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setOverHero(false);
+    if (isWindow) {
+      setScrolled(false);
       return;
     }
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isWindow]);
 
-    const hero = document.querySelector(".land-hero");
-    if (!hero) {
-      setOverHero(false);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setOverHero(entry.isIntersecting && entry.boundingClientRect.top < 120);
-      },
-      { threshold: [0, 0.15, 0.4, 0.7, 1] },
-    );
-
-    observer.observe(hero);
-    return () => observer.disconnect();
+  useEffect(() => {
+    setMobileOpen(false);
+    setFeaturesOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setFeaturesOpen(false);
+      }
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFeaturesOpen(false);
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("keydown", onEsc);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("keydown", onEsc);
+    };
+  }, []);
+
+  const isFeaturesActive =
+    pathname.startsWith("/for-society") || pathname.startsWith("/for-developer");
+
   return (
-    <header className={`site-header${overHero ? " site-header--over-hero" : ""}`}>
-      <div className="wrap header-bar">
-        <Link className="logo" href="/" aria-label="CastleWise home">
-          <Image
-            src="/castlewise-logo.png"
+    <header
+      className={`cw-header${isWindow ? " cw-header--window" : ""}${scrolled && !isWindow ? " is-scrolled" : ""}`}
+    >
+      <div className="wrap cw-header-inner">
+        <Link href="/" className="cw-brand" aria-label="CastleWise home">
+          <img
+            src="/castlewise-logo-final.png"
             alt="CastleWise"
-            width={260}
-            height={76}
-            priority
-            style={{ height: 68, width: "auto" }}
+            width={152}
+            height={40}
           />
         </Link>
 
-        <nav className="primary-nav" aria-label="Primary">
-          {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : link.href.startsWith("/#")
-                  ? false
-                  : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={active ? "is-active" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="cw-nav-group">
+          <nav className="cw-nav-links" aria-label="Primary navigation">
+            <Link
+              href="/"
+              className={`cw-nav-link${pathname === "/" ? " is-active" : ""}`}
+            >
+              Home
+              {pathname === "/" && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+            </Link>
 
-        <div className="header-actions">
-          <a className="header-link" href="https://www.castlewise.in">
-            Raise Enquiry
-          </a>
-          <a className="btn b1 sm header-cta" href="https://platform.castlewise.in">
-            Open the portal
-          </a>
+            <div className="cw-dropdown-wrap" ref={dropdownRef}>
+              <button
+                type="button"
+                className={`cw-nav-trigger${isFeaturesActive ? " is-active" : ""}`}
+                aria-expanded={featuresOpen}
+                onClick={() => setFeaturesOpen((v) => !v)}
+              >
+                <span>Features</span>
+                <ChevronDown
+                  size={14}
+                  strokeWidth={2}
+                  style={{
+                    transform: featuresOpen ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 160ms var(--ease-out)",
+                  }}
+                  aria-hidden="true"
+                />
+                {isFeaturesActive && (
+                  <motion.span
+                    layoutId="cw-nav-underline"
+                    className="cw-nav-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                )}
+              </button>
+
+              <AnimatePresence>
+                {featuresOpen && (
+                  <motion.div
+                    className="cw-dropdown-menu"
+                    initial={{ opacity: 0, scale: 0.96, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96, y: -4 }}
+                    transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                  >
+                    <Link href="/for-society" className="cw-dropdown-item">
+                      <span className="cw-dropdown-item-icon" aria-hidden="true">
+                        <Users size={16} />
+                      </span>
+                      <span>
+                        <strong>For Societies</strong>
+                        <span>Verified developers, e-voting & vault</span>
+                      </span>
+                    </Link>
+                    <Link href="/for-developer" className="cw-dropdown-item">
+                      <span className="cw-dropdown-item-icon" aria-hidden="true">
+                        <Building2 size={16} />
+                      </span>
+                      <span>
+                        <strong>For Developers</strong>
+                        <span>Pre-qualified societies & live tenders</span>
+                      </span>
+                    </Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Link
+              href="/events"
+              className={`cw-nav-link${pathname.startsWith("/events") ? " is-active" : ""}`}
+            >
+              Events
+              {pathname.startsWith("/events") && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+            </Link>
+            <Link
+              href="/solutions"
+              className={`cw-nav-link${pathname.startsWith("/solutions") ? " is-active" : ""}`}
+            >
+              Solutions
+              {pathname.startsWith("/solutions") && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+            </Link>
+            <Link
+              href="/about"
+              className={`cw-nav-link${pathname.startsWith("/about") ? " is-active" : ""}`}
+            >
+              About
+              {pathname.startsWith("/about") && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+            </Link>
+            <Link
+              href="/contact"
+              className={`cw-nav-link${pathname.startsWith("/contact") ? " is-active" : ""}`}
+            >
+              Contact
+              {pathname.startsWith("/contact") && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+            </Link>
+          </nav>
+
+          <div className="cw-header-actions">
+            <Link
+              href="/contact"
+              className="cw-pill-btn cw-pill-btn--white cw-pill-btn--sm"
+            >
+              Enquiry
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
+            <ShimmerButton
+              href="https://platform.castlewise.in"
+              external
+              variant="dark"
+              size="sm"
+            >
+              Open portal
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+            </ShimmerButton>
+          </div>
         </div>
 
         <button
           type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+          className="cw-menu-toggle"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-expanded={mobileOpen}
+          aria-controls="cw-mobile-drawer"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            {open ? (
-              <path
-                d="M4 4l10 10M14 4L4 14"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            ) : (
-              <path
-                d="M3 5h12M3 9h12M3 13h12"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
+          {mobileOpen ? <X size={19} strokeWidth={2} /> : <Menu size={19} strokeWidth={2} />}
         </button>
       </div>
 
-      {open ? (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile">
-          {links.map((link) => (
-            <Link
-              key={`m-${link.href}`}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <a href="https://www.castlewise.in" className="btn b2 sm">
-            Raise Enquiry
-          </a>
-          <a href="https://platform.castlewise.in" className="btn b1 sm">
-            Open the portal
-          </a>
-        </nav>
-      ) : null}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            id="cw-mobile-drawer"
+            aria-label="Mobile navigation"
+            className="cw-mobile-drawer"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <div className="cw-mobile-links">
+              <Link href="/" className={pathname === "/" ? "is-active" : undefined}>Home</Link>
+              <Link href="/for-society" className={pathname === "/for-society" ? "is-active" : undefined}>For Societies</Link>
+              <Link href="/for-developer" className={pathname === "/for-developer" ? "is-active" : undefined}>For Developers</Link>
+              <Link href="/events" className={pathname === "/events" ? "is-active" : undefined}>Events</Link>
+              <Link href="/solutions" className={pathname === "/solutions" ? "is-active" : undefined}>Solutions</Link>
+              <Link href="/plans" className={pathname === "/plans" ? "is-active" : undefined}>Plans</Link>
+              <Link href="/about" className={pathname === "/about" ? "is-active" : undefined}>About</Link>
+              <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined}>Contact</Link>
+            </div>
+            <div className="cw-mobile-actions">
+              <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="md">
+                Open portal
+                <ArrowRight size={15} aria-hidden="true" />
+              </ShimmerButton>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

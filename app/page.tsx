@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { FinalHome } from "./components/final-home/FinalHome";
+import { CastlewiseHome } from "./components/CastlewiseHome";
 
 export const metadata: Metadata = {
-  title: "Castlewise — Redevelopment made faster, simpler, transparent",
+  title: "CastleWise — Governed Redevelopment Portal for Housing Societies",
   description:
-    "One portal for enquiry, member voting, digital tendering and construction compliance, built for housing societies and the developers they choose.",
+    "Manage your society's redevelopment from consent to conveyance. Verified developers, leakage-free digital tenders, OTP e-voting, and GR-2026 workflows.",
 };
 
 export default function Home() {
-  return <FinalHome />;
+  return <CastlewiseHome />;
 }
