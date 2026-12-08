@@ -98,7 +98,7 @@ export function DeveloperPipelineVisual() {
                 >
                   <span
                     className={`grid h-9 w-9 place-items-center rounded-[10px] ${
-                      isActive || isDone ? "bg-[#1692C4] text-white" : "bg-white/10 text-white/70"
+                      isActive || isDone ? "bg-[#0CA7D5] text-white" : "bg-white/10 text-white/70"
                     }`}
                     aria-hidden="true"
                   >

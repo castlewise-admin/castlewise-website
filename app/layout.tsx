@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Figtree, Outfit } from "next/font/google";
 import { AppChrome } from "./components/AppChrome";
 import { SmoothScroll } from "./components/SmoothScroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+/* Geometric display face — matches CASTLEWISE wordmark structure */
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-bricolage",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full ${bricolage.variable} ${figtree.variable}`}>
+    <html lang="en" className={`h-full ${outfit.variable} ${figtree.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
         <a className="skip-link" href="#main">
           Skip to content

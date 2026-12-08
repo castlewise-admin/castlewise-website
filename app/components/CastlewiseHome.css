@@ -1,5 +1,5 @@
 /* ============================================================
-   CastleWise Warm Architectural Homepage Styles (2026)
+   CastleWise logo-aligned homepage (navy · cyan · silver)
    ============================================================ */
 
 .home-root {
@@ -8,8 +8,9 @@
 
 .home-root--window {
   background:
-    radial-gradient(720px 380px at 88% 8%, rgba(22, 146, 196, 0.07), transparent 60%),
-    var(--cw-ground);
+    radial-gradient(760px 400px at 92% 4%, rgba(12, 167, 213, 0.1), transparent 58%),
+    radial-gradient(640px 360px at 8% 18%, rgba(197, 204, 214, 0.35), transparent 55%),
+    linear-gradient(180deg, #f7fafd 0%, var(--cw-ground) 42%, #eef3f9 100%);
 }
 
 /* ---------- Hero (window shell + product stage) ---------- */
@@ -34,12 +35,50 @@
 }
 
 .cw-hero-brand {
-  margin: 0 0 0.85rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0 0 1.1rem;
+}
+
+.cw-hero-brand-name {
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(0.92rem, 1.35vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--cw-navy);
+}
+
+.cw-hero-brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cw-muted);
+}
+
+.cw-hero-brand-tag::before,
+.cw-hero-brand-tag::after {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--cw-silver),
+    color-mix(in srgb, var(--cw-cyan) 50%, var(--cw-silver))
+  );
+}
+
+.cw-hero-brand-tag::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cw-cyan) 50%, var(--cw-silver)),
+    var(--cw-silver)
+  );
 }
 
 .cw-hero-chip {
@@ -68,12 +107,15 @@
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.036em;
-  color: var(--cw-ink);
+  color: var(--cw-navy);
 }
 
 .cw-hero-title-muted {
   display: block;
-  color: var(--cw-ink-soft);
+  background: var(--cw-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .cw-hero-lead {
@@ -108,9 +150,9 @@
   background: var(--cw-surface);
   overflow: hidden;
   box-shadow:
-    0 1px 2px rgba(20, 20, 19, 0.04),
-    0 24px 56px -22px rgba(20, 20, 19, 0.28),
-    0 0 0 1px rgba(20, 20, 19, 0.08);
+    0 1px 2px rgba(12, 24, 84, 0.05),
+    0 24px 56px -22px rgba(12, 24, 84, 0.32),
+    0 0 0 1px rgba(24, 36, 96, 0.1);
   z-index: 1;
 }
 
@@ -184,7 +226,7 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--cw-cyan);
+  background: var(--cw-brand-gradient);
   color: #fff;
   font-size: 0.62rem;
   font-weight: 800;
@@ -192,6 +234,7 @@
   display: grid;
   place-items: center;
   margin-bottom: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .cw-portal-stage__side-bar {
@@ -288,7 +331,7 @@
 .cw-portal-stage__fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--cw-cyan), #38bdf8);
+  background: linear-gradient(90deg, var(--cw-cyan), var(--cw-cyan-bright));
 }
 
 .cw-portal-stage__fill.is-pass {
@@ -878,11 +921,12 @@
   height: 42px;
   border-radius: 13px;
   background: var(--cw-cyan-soft);
-  border: 1px solid rgba(22, 146, 196, 0.16);
+  border: 1px solid color-mix(in srgb, var(--cw-cyan) 22%, transparent);
   color: var(--cw-cyan);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .cw-bento-top h3 {
@@ -1021,7 +1065,7 @@
 .cw-bar-fill-cyan {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--cw-cyan), #38BDF8);
+  background: linear-gradient(90deg, var(--cw-cyan), var(--cw-cyan-bright));
 }
 
 .cw-bar-fill-dark {
@@ -1543,13 +1587,14 @@
 }
 
 .cw-stage-btn:not(:disabled):active {
-  transform: scale(0.98);
+  transform: scale(0.96);
 }
 
 .cw-stage-btn.is-active {
-  background: var(--cw-ink);
-  border-color: var(--cw-ink);
+  background: var(--cw-brand-gradient);
+  border-color: transparent;
   color: #ffffff;
+  box-shadow: 0 10px 28px -16px rgba(12, 24, 84, 0.55);
 }
 
 .cw-stage-num {
@@ -1560,7 +1605,7 @@
 }
 
 .cw-stage-btn.is-active .cw-stage-num {
-  color: #67D5F8;
+  color: #b8eaf8;
 }
 
 .cw-stage-name {

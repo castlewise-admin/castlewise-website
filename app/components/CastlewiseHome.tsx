@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +25,8 @@ import {
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { LiveStats } from "@/components/stats/LiveStats";
 import "./CastlewiseHome.css";
+
+gsap.registerPlugin(useGSAP);
 
 const LIFECYCLE_STAGES = [
   {
@@ -86,27 +90,53 @@ export function CastlewiseHome() {
   const reduceMotion = useReducedMotion();
   const [stageIdx, setStageIdx] = React.useState(2);
   const activeStage = LIFECYCLE_STAGES[stageIdx];
+  const heroRef = React.useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (reduceMotion) return;
+
+      const chunks = gsap.utils.toArray<HTMLElement>(".cw-hero-chunk");
+      if (!chunks.length) return;
+
+      gsap.from(chunks, {
+        opacity: 0,
+        y: 12,
+        filter: "blur(4px)",
+        duration: 0.3,
+        ease: "power2.out",
+        stagger: 0.1,
+        clearProps: "filter",
+      });
+    },
+    { scope: heroRef, dependencies: [reduceMotion] },
+  );
 
   return (
     <div className="home-root home-root--window">
       {/* Hero: brand + one promise + portal product stage */}
-      <section className="cw-hero cw-hero--window">
+      <section className="cw-hero cw-hero--window" ref={heroRef}>
         <div className="wrap cw-hero-grid">
           <div className="cw-hero-copy">
-            <h1 className="cw-hero-title">
+            <div className="cw-hero-brand cw-hero-chunk">
+              <span className="cw-hero-brand-name">CastleWise</span>
+              <span className="cw-hero-brand-tag">It&apos;s a deal!</span>
+            </div>
+
+            <h1 className="cw-hero-title cw-hero-chunk">
               Redevelopment made
               <span className="cw-hero-title-muted">
                 simpler, faster and transparent
               </span>
             </h1>
 
-            <p className="cw-hero-lead">
+            <p className="cw-hero-lead cw-hero-chunk">
               One governed portal for enquiry, OTP member voting, leakage-free
               digital tendering, and construction compliance — for housing
               societies and the developers they choose.
             </p>
 
-            <div className="cw-hero-actions">
+            <div className="cw-hero-actions cw-hero-chunk">
               <ShimmerButton
                 href="https://platform.castlewise.in"
                 external
@@ -125,7 +155,10 @@ export function CastlewiseHome() {
               </Link>
             </div>
 
-            <div className="cw-hero-pillars" aria-label="Portal highlights">
+            <div
+              className="cw-hero-pillars cw-hero-chunk"
+              aria-label="Portal highlights"
+            >
               <div className="cw-hero-pillar">
                 <span className="cw-hero-pillar-icon" aria-hidden="true">
                   <Scale size={14} />
@@ -281,7 +314,6 @@ export function CastlewiseHome() {
           </AnimatePresence>
         </div>
       </section>
-
     </div>
   );
 }

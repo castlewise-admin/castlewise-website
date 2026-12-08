@@ -45,7 +45,7 @@ type StaggerProps = {
   delay?: number;
 };
 
-export function Stagger({ children, className, stagger = 0.07, delay = 0 }: StaggerProps) {
+export function Stagger({ children, className, stagger = 0.1, delay = 0 }: StaggerProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {

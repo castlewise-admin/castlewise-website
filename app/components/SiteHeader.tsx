@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
+import { springTab } from "@/components/motion/tokens";
 
 type SiteHeaderProps = {
   /** `window` embeds the nav inside the homepage AppWindow toolbar. */
@@ -112,7 +113,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={springTab}
                 />
               )}
             </Link>
@@ -145,7 +146,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                   <motion.span
                     layoutId="cw-nav-underline"
                     className="cw-nav-underline"
-                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    transition={springTab}
                   />
                 )}
               </button>
@@ -195,7 +196,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={springTab}
                 />
               )}
             </Link>
@@ -208,7 +209,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={springTab}
                 />
               )}
             </Link>
@@ -221,7 +222,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 <motion.span
                   layoutId="cw-nav-underline"
                   className="cw-nav-underline"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={springTab}
                 />
               )}
             </Link>
