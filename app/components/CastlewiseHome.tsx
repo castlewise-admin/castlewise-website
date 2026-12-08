@@ -93,14 +93,10 @@ export function CastlewiseHome() {
       <section className="cw-hero cw-hero--window">
         <div className="wrap cw-hero-grid">
           <div className="cw-hero-copy">
-            <p className="cw-hero-brand" aria-label="CastleWise">
-              CastleWise
-            </p>
-
             <h1 className="cw-hero-title">
               Redevelopment made
               <span className="cw-hero-title-muted">
-                simpler, faster and transparent.
+                simpler, faster and transparent
               </span>
             </h1>
 
