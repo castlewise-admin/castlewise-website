@@ -1,0 +1,32 @@
+.cw-count {
+  display: inline-flex;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: bottom;
+}
+
+.cw-count__value {
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.cw-count-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: bottom;
+}
+
+.cw-count-digit__reel {
+  display: block;
+  will-change: transform;
+}
+
+.cw-count-digit__cell,
+.cw-count__sep {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}

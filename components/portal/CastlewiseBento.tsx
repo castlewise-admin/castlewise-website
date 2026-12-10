@@ -1,555 +1,522 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
+import { useId, useState } from "react";
+import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
 import {
   ArrowRight,
+  BadgeCheck,
   Bell,
   Building2,
-  CalendarClock,
   Check,
-  FileCheck2,
   FileLock2,
-  Landmark,
-  MessageSquareText,
+  Gavel,
+  Handshake,
+  MapPin,
   Scale,
-  ShieldCheck,
+  Star,
+  UserPlus,
   Users,
   Vote,
 } from "lucide-react";
-import { BorderBeam } from "@/components/motion/border-beam";
-import { CountUp } from "@/components/motion/count-up";
-import { duration, easeOut, springSnappy } from "@/components/motion/tokens";
 
-type Audience = "society" | "developer";
+const developers = [
+  ["Skyline Builders", 92],
+  ["Urban Growth Co.", 78],
+  ["Metro Developers", 64],
+] as const;
 
-type Progress = { label: string; value: number; display: string; marker?: { at: number; label: string } };
-type Activity = { icon: ReactNode; text: string; time: string };
+const societyFeatures = [
+  [Bell, "Notification to all"],
+  [Check, "GR compliance"],
+  [Vote, "E-voting"],
+  [Gavel, "Transparent tendering"],
+  [Scale, "Offer comparison"],
+  [FileLock2, "Document vault"],
+  [UserPlus, "Add your own consultant"],
+] as const;
 
-const content: Record<
-  Audience,
+const PIE_COLORS = ["#173a8f", "#3b82e8", "#7cc8fa"] as const;
+
+const societyCards = [
   {
-    verify: {
-      title: string;
-      body: string;
-      profile: string;
-      reviewer: string;
-      checks: string[];
-      score: { label: string; display: string; value: number };
-    };
-    progress: { title: string; body: string; rows: Progress[] };
-    members: { title: string; body: string; status: string; feed: Activity[] };
-    stat: { value: number; suffix: string; label: string; hint: string };
-    vault: { title: string; body: string; files: { name: string; meta: string }[] };
-    cta: { href: string; label: string };
-  }
-> = {
-  society: {
-    verify: {
-      title: "Only verified developers can bid",
-      body: "Track record, financials and past delivery are checked before a developer ever reaches your society.",
-      profile: "Developer profile",
-      reviewer: "Reviewed by CastleWise",
-      checks: ["RERA registration", "Financial statements", "Past project delivery", "Legal and title checks"],
-      score: { label: "CastleWise rating", display: "4.6 / 5", value: 92 },
-    },
-    progress: {
-      title: "A process the committee can defend",
-      body: "GR-compliant steps, open tenders and side-by-side offers at every stage.",
-      rows: [
-        { label: "Member consent", value: 82, display: "82%", marker: { at: 51, label: "51% quorum" } },
-        { label: "Documents verified", value: 100, display: "12 of 12" },
-        { label: "Developer offers compared", value: 100, display: "5 of 5" },
-      ],
-    },
-    members: {
-      title: "Every member stays informed",
-      body: "The same updates for everyone, and voting from anywhere with an OTP.",
-      status: "All members notified",
-      feed: [
-        { icon: <Bell size={16} />, text: "Offer comparison shared with members", time: "Today" },
-        { icon: <CalendarClock size={16} />, text: "E-vote opens Friday at 6 PM", time: "Scheduled" },
-      ],
-    },
-    stat: {
-      value: 82,
-      suffix: "%",
-      label: "Live consent mandate",
-      hint: "Crossing the GR-2026 51% quorum",
-    },
-    vault: {
-      title: "Versioned document vault",
-      body: "Agreements, NOCs and sanction letters with maker-checker controls.",
-      files: [
-        { name: "Development Agreement draft", meta: "v3 · Maker-checker" },
-        { name: "79A statutory notice", meta: "Signed · Shared" },
-        { name: "Offer comparison matrix", meta: "5 bids · Open" },
-      ],
-    },
-    cta: { href: "/for-society", label: "See all society features" },
+    Icon: Users,
+    title: "Member participation",
+    note: "% of members, by activity",
+    data: [
+      ["Consent", 82, "82%"],
+      ["E-vote", 74, "74%"],
+      ["Meetings", 61, "61%"],
+    ],
   },
-  developer: {
-    verify: {
-      title: "Bid on verified society tenders",
-      body: "Every society on the portal has its registration, resolution and title records checked before a tender goes live.",
-      profile: "Society profile",
-      reviewer: "Mandate confirmed by CastleWise",
-      checks: ["Society registration", "General body resolution", "Title and conveyance records", "Member carpet area data"],
-      score: { label: "Document completeness", display: "96%", value: 96 },
-    },
-    progress: {
-      title: "A fair, structured bidding process",
-      body: "Every developer receives the same requirements, deadlines and evaluation criteria.",
-      rows: [
-        { label: "Profile verification", value: 100, display: "Complete" },
-        { label: "Bid documents uploaded", value: 75, display: "6 of 8" },
-        { label: "Pre-bid queries answered", value: 100, display: "4 of 4" },
-      ],
-    },
-    members: {
-      title: "A direct line to the committee",
-      body: "Ask questions, get answers and follow tender updates in one place, with no middlemen.",
-      status: "Tender open",
-      feed: [
-        { icon: <FileCheck2 size={16} />, text: "New tender published by a verified society", time: "Today" },
-        { icon: <MessageSquareText size={16} />, text: "Committee answered your pre-bid query", time: "Yesterday" },
-      ],
-    },
-    stat: {
-      value: 96,
-      suffix: "%",
-      label: "Society dossier ready",
-      hint: "Title, resolution and carpet data verified",
-    },
-    vault: {
-      title: "Tender room documents",
-      body: "Shared requirements pack — identical for every bidder.",
-      files: [
-        { name: "RFP & evaluation matrix", meta: "Locked · Identical" },
-        { name: "Site constraints pack", meta: "Plans · Photos" },
-        { name: "Pre-bid Q&A log", meta: "4 answers · Public" },
-      ],
-    },
-    cta: { href: "/for-developer", label: "Explore developer opportunities" },
+  {
+    Icon: Star,
+    title: "Star rated developers",
+    note: "Star rating out of 5",
+    data: [
+      ["Skyline", 4.8, "4.8★"],
+      ["Urban", 4.4, "4.4★"],
+      ["Metro", 4.1, "4.1★"],
+    ],
   },
-};
+  {
+    Icon: BadgeCheck,
+    title: "CDR",
+    note: "Castlewise Developer Rating out of 100",
+    data: [
+      ["Skyline", 92, "92"],
+      ["Urban", 78, "78"],
+      ["Metro", 64, "64"],
+    ],
+  },
+] as const;
+
+const stats = [
+  [Building2, "Registered societies", "1,240+", "+12% this month", 78],
+  [MapPin, "Land opportunity", "100K+", "Lakh sq.m for redevelopment", 64],
+  [Handshake, "Closed deals", "380+", "Completed", 86],
+  [Gavel, "Tenders floated", "450+", "Active", 72],
+] as const;
+
+const developerFeatures = [
+  ["/images/Bento/leakage.png", "Leakage-free E-tendering", "Transparent bidding system"],
+  ["/images/Bento/pipeline.png", "Opportunity pipeline", "Track potential projects"],
+  ["/images/Bento/expansionbeyondboundaries.png", "Expansion beyond boundaries", "Regional outreach"],
+  ["/images/Bento/marketanalysis.png", "Market analysis", "Real-time valuation and data"],
+  ["/images/Bento/virtualvisit.png", "Virtual visit (ILO)", "Interactive site inspection"],
+  ["/images/Bento/verifieddeal.png", "Verified deals", "Due diligence and compliance"],
+] as const;
 
 const cardClass =
-  "group relative overflow-hidden rounded-[18px] bg-[var(--cw-surface)] p-6 shadow-[var(--cw-shadow-card)] transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] sm:p-7 hover:-translate-y-[3px] hover:shadow-[var(--cw-shadow-hover)]";
+  "group relative rounded-2xl border border-white bg-gradient-to-br from-white/94 to-[#eaf3ff]/85 p-4 shadow-[0_0_0_1px_rgba(35,104,232,0.08),0_8px_22px_rgba(42,92,180,0.1)] transition duration-300 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(35,104,232,0.16),0_14px_28px_rgba(42,92,180,0.16)] before:pointer-events-none before:absolute before:inset-1 before:rounded-[12px] before:border before:border-white/80";
 
-const panelClass = "rounded-[14px] border border-[var(--cw-border)] bg-[var(--cw-ground)]";
+type Datum = readonly (readonly [string, number, string])[];
 
-function CardHeader({ icon, title, body }: { icon: ReactNode; title: string; body: string }) {
+/** Endless fill, hold, ease back. `delay` offsets each item's phase. */
+const loop = (delay = 0, duration = 4.8) => ({
+  duration,
+  delay,
+  times: [0, 0.3, 0.82, 1],
+  repeat: Infinity,
+  ease: "easeInOut" as const,
+});
+
+/** Returns looping motion props, or the finished state for reduced-motion users. */
+function useLoop() {
+  const reduce = useReducedMotion();
+  return (from: TargetAndTransition, to: TargetAndTransition, delay = 0) => {
+    if (reduce) return { initial: false as const, animate: to };
+    const keys = Object.keys(to) as (keyof TargetAndTransition)[];
+    const frames = Object.fromEntries(keys.map((k) => [k, [from[k], to[k], to[k], from[k]]]));
+    return { initial: from, animate: frames as TargetAndTransition, transition: loop(delay) };
+  };
+}
+
+const describe = (label: string, data: Datum) =>
+  `${label}: ${data.map((d) => `${d[0]} ${d[2]}`).join(", ")}`;
+
+/** Member participation: concentric radial rings. */
+function RadialChart({ data, label }: { data: Datum; label: string }) {
+  const play = useLoop();
   return (
-    <div className="flex flex-col items-start gap-4 sm:flex-row">
-      <span
-        aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--cw-cyan-soft)] text-[var(--cw-cyan)] transition-transform duration-200 group-hover:scale-105"
-      >
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <h3>{title}</h3>
-        <p className="mt-1.5 max-w-[46ch] text-[0.94rem] leading-relaxed text-[var(--cw-body)]">{body}</p>
-      </div>
+    <div className="mt-3 grid grid-cols-[auto_1fr] items-center gap-3" role="img" aria-label={describe(label, data)}>
+      <svg viewBox="0 0 80 80" width="78" height="78" className="-rotate-90">
+        {data.map(([name, v], i) => (
+          <g key={name} fill="none" strokeWidth="6">
+            <circle cx="40" cy="40" r={35 - i * 10} stroke="#dbe7fb" />
+            <motion.circle
+              cx="40" cy="40" r={35 - i * 10}
+              stroke={PIE_COLORS[i]} strokeLinecap="round"
+              {...play({ pathLength: 0.08 }, { pathLength: v / 100 }, i * 0.25)}
+            />
+          </g>
+        ))}
+      </svg>
+      <ul className="m-0 grid list-none gap-1.5 p-0">
+        {data.map(([name, , text], i) => (
+          <li key={name} className="grid grid-cols-[8px_1fr_auto] items-center gap-1.5 text-[0.72rem]">
+            <em className="block size-2 rounded-full" style={{ background: PIE_COLORS[i] }} />
+            <span>{name}</span>
+            <b>{text}</b>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function Swap({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={id}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -4 }}
-        transition={{ duration: duration.normal, ease: easeOut }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+/** Star ratings: rows of stars that fill to the score. */
+function StarChart({ data, label }: { data: Datum; label: string }) {
+  const play = useLoop();
+  const row = (color: string, filled: boolean) => (
+    <span className="flex w-max" style={{ color }}>
+      {[0, 1, 2, 3, 4].map((n) => (
+        <Star key={n} size={13} fill={filled ? "currentColor" : "none"} />
+      ))}
+    </span>
   );
-}
-
-function Bar({ value, delay = 0, tone = "cyan" }: { value: number; delay?: number; tone?: "cyan" | "emerald" }) {
   return (
-    <motion.span
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: value / 100 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 1.1, delay, ease: easeOut }}
-      className={`absolute inset-0 origin-left rounded-full ${
-        tone === "emerald" ? "bg-[var(--cw-emerald)]" : "bg-[var(--cw-cyan)]"
-      }`}
-    />
-  );
-}
-
-function ProgressRow({ row, delay }: { row: Progress; delay: number }) {
-  const complete = row.value === 100;
-  return (
-    <div>
-      <div className="mb-2 flex items-baseline justify-between gap-3 text-[0.85rem]">
-        <span className="text-[var(--cw-body)]">{row.label}</span>
-        <span className="font-semibold tabular-nums text-[var(--cw-ink)]">{row.display}</span>
-      </div>
-      <div className="relative h-1.5 rounded-full bg-[var(--cw-recess)]">
-        <Bar value={row.value} delay={delay} tone={complete ? "emerald" : "cyan"} />
-        {row.marker && (
-          <span
-            className="absolute -top-1 bottom-[-4px] w-px bg-[var(--cw-ink)]/40"
-            style={{ left: `${row.marker.at}%` }}
-            aria-hidden="true"
-          />
-        )}
-      </div>
-      {row.marker && (
-        <div className="relative mt-1.5 h-4 text-[0.72rem] text-[var(--cw-muted)]">
-          <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${row.marker.at}%` }}>
-            {row.marker.label}
+    <ul className="mt-3 grid h-[78px] list-none content-center gap-2 p-0" role="img" aria-label={describe(label, data)}>
+      {data.map(([name, v, text], i) => (
+        <li key={name} className="flex items-center justify-between gap-1 text-[0.72rem]">
+          <span className="w-11">{name}</span>
+          <span className="relative">
+            {row("#b8cbee", false)}
+            <motion.span
+              className="absolute inset-0"
+              {...play({ clipPath: "inset(0 100% 0 0)" }, { clipPath: `inset(0 ${100 - v * 20}% 0 0)` }, i * 0.3)}
+            >
+              {row("#f2a91d", true)}
+            </motion.span>
           </span>
+          <b>{text}</b>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** CDR: vertical columns. */
+function ColumnChart({ data, label }: { data: Datum; label: string }) {
+  const play = useLoop();
+  return (
+    <div className="mt-3 flex h-[78px] items-end justify-around gap-2" role="img" aria-label={describe(label, data)}>
+      {data.map(([name, v, text], i) => (
+        <div key={name} className="flex h-full flex-1 flex-col items-center justify-end text-[0.68rem] leading-tight">
+          <b>{text}</b>
+          <div className="flex w-5 flex-1 items-end">
+            <motion.i
+              className="block w-full rounded-t-md"
+              style={{ height: `${v}%`, background: PIE_COLORS[i], originY: 1 }}
+              {...play({ scaleY: 0.2 }, { scaleY: 1 }, i * 0.2)}
+            />
+          </div>
+          <span>{name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type StatKind = "ring" | "gauge" | "wave" | "blocks";
+
+/** Developer stats: one chart style per card, same value shown four ways. */
+function StatChart({ kind, value, label }: { kind: StatKind; value: number; label: string }) {
+  const play = useLoop();
+  const reduce = useReducedMotion();
+  const clip = `cwb-${useId().replace(/:/g, "")}`;
+  const arc = { fill: "none", strokeWidth: 5, strokeLinecap: "round" as const };
+
+  return (
+    <div className="flex size-[56px] shrink-0 flex-col items-center justify-center" role="img" aria-label={`${label} progress ${value}%`}>
+      {kind === "ring" && (
+        <svg viewBox="0 0 48 48" width="40" height="40" className="-rotate-90">
+          <circle cx="24" cy="24" r="19" {...arc} stroke="#dbe7fb" />
+          <motion.circle cx="24" cy="24" r="19" {...arc} stroke="#2368e8" {...play({ pathLength: 0.1 }, { pathLength: value / 100 })} />
+        </svg>
+      )}
+      {kind === "gauge" && (
+        <svg viewBox="0 0 48 28" width="52" height="31">
+          <path d="M5 25a19 19 0 0 1 38 0" {...arc} stroke="#dbe7fb" />
+          <motion.path d="M5 25a19 19 0 0 1 38 0" {...arc} stroke="#173a8f" {...play({ pathLength: 0.1 }, { pathLength: value / 100 }, 0.3)} />
+        </svg>
+      )}
+      {kind === "wave" && (
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <clipPath id={clip}>
+            <circle cx="24" cy="24" r="21" />
+          </clipPath>
+          <circle cx="24" cy="24" r="22" fill="#eaf3ff" stroke="#7cc8fa" strokeWidth="2" />
+          <g clipPath={`url(#${clip})`}>
+            <motion.g {...play({ y: 34 }, { y: 48 - value * 0.48 })}>
+              <motion.path
+                d="M-48 0q12-6 24 0t24 0t24 0t24 0V48H-48Z"
+                fill="#7cc8fa"
+                animate={reduce ? undefined : { x: [0, 48] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+              />
+            </motion.g>
+          </g>
+        </svg>
+      )}
+      {kind === "blocks" && (
+        <div className="grid h-10 w-11 grid-cols-5 content-center gap-[3px]">
+          {Array.from({ length: 10 }, (_, i) => (
+            <i key={i} className="block h-[13px] overflow-hidden rounded-[2px] bg-[#dbe7fb]">
+              <motion.em
+                className="block h-full bg-[#3b82e8]"
+                style={{ width: `${Math.max(0, Math.min(1, value / 10 - i)) * 100}%` }}
+                {...play({ opacity: 0.1 }, { opacity: 1 }, i * 0.12)}
+              />
+            </i>
+          ))}
         </div>
       )}
+      <b className="text-[0.68rem] leading-tight">{value}%</b>
     </div>
   );
 }
 
-function AvatarStack() {
-  const people = ["AK", "RS", "MP", "NJ"];
-  return (
-    <div className="flex -space-x-2" aria-label="28 members connected">
-      {people.map((person, i) => (
-        <motion.span
-          key={person}
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.85 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.05 * i, duration: duration.medium, ease: easeOut }}
-          className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--cw-surface)] bg-[var(--cw-subtle)] text-[0.68rem] font-semibold text-[var(--cw-ink)] transition-transform duration-200 hover:-translate-y-0.5 hover:z-10"
-        >
-          {person}
-        </motion.span>
-      ))}
-      <span
-        aria-hidden="true"
-        className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--cw-surface)] bg-[var(--cw-ink)] text-[0.66rem] font-semibold tabular-nums text-white"
-      >
-        +24
-      </span>
-    </div>
-  );
-}
+const STAT_KINDS: readonly StatKind[] = ["ring", "gauge", "wave", "blocks"];
+const SOCIETY_CHARTS = [RadialChart, StarChart, ColumnChart] as const;
 
-function GlowFollow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`relative ${className}`}>{children}</div>;
-}
-
-const reveal = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay: i * 0.07, ease: easeOut },
-  }),
-};
+/** A different idle movement for each developer feature icon. */
+const ICON_MOTIONS: TargetAndTransition[] = [
+  { y: [0, -5, 0] },
+  { x: [0, 5, 0] },
+  { scale: [1, 1.1, 1] },
+  { rotate: [0, -7, 7, 0] },
+  { rotateY: [0, 180, 360] },
+  { y: [0, -7, 0, -3, 0] },
+];
 
 export function CastlewiseBento() {
-  const [audience, setAudience] = useState<Audience>("society");
-  const c = content[audience];
+  const [tab, setTab] = useState<"society" | "developer">("society");
+  const [all, setAll] = useState(false);
+  const play = useLoop();
   const reduce = useReducedMotion();
-
-  const options: { id: Audience; label: string; icon: ReactNode }[] = [
-    { id: "society", label: "For societies", icon: <Building2 size={16} aria-hidden="true" /> },
-    { id: "developer", label: "For developers", icon: <Landmark size={16} aria-hidden="true" /> },
-  ];
+  const href = tab === "society" ? "/for-society" : "/for-developer";
 
   return (
-    <MotionConfig reducedMotion="user">
-      <section
-        id="portal"
-        aria-labelledby="portal-heading"
-        className="cw-section border-t border-[var(--cw-border)] font-[family-name:var(--font-body)] text-[var(--cw-ink)]"
-      >
-        <div className="wrap">
-          <header className="mb-10 grid gap-6 lg:mb-12 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-12">
-            <div>
-              <p className="cw-eyebrow">
-                <span className="cw-eyebrow-dot" aria-hidden="true" />
-                The CastleWise portal
-              </p>
-              <h2 id="portal-heading">
-                Your whole redevelopment,
-                <span className="block text-[var(--cw-ink-soft)]">in one place.</span>
-              </h2>
-            </div>
+    <section
+      id="portal"
+      className="relative isolate box-border min-h-[760px] overflow-hidden bg-[#a9d3ff] px-6 py-14 text-[#0d1b4c] max-md:min-h-0 max-md:px-3 max-md:py-8"
+    >
+      <img
+        src="/images/bento.png"
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover object-[center_72%]"
+      />
 
-            <div className="lg:pb-1">
-              <p className="max-w-[44ch] text-[1.03rem] leading-relaxed text-[var(--cw-body)]">
-                Tenders, verification, member voting and documents share one record, so the committee,
-                members and developers all see the same thing.
-              </p>
+      <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <header className="lg:sticky lg:top-28">
+        
 
-              <div
-                role="group"
-                aria-label="Show features for"
-                className="mt-5 inline-flex rounded-full border border-[var(--cw-border)] bg-[var(--cw-subtle)] p-1"
-              >
-                {options.map((option) => {
-                  const active = audience === option.id;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setAudience(option.id)}
-                      className={`relative flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[0.88rem] font-semibold transition-colors duration-200 sm:px-5 ${
-                        active ? "text-white" : "text-[var(--cw-body)] hover:text-[var(--cw-ink)]"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="portal-audience-pill"
-                          className="absolute inset-0 rounded-full bg-[var(--cw-ink)] shadow-[var(--cw-shadow-pill)]"
-                          transition={springSnappy}
-                        />
-                      )}
-                      <span className="relative flex items-center gap-2">
-                        {option.icon}
-                        {option.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </header>
+          <h2 className="mt-3.5 mb-4 font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.12] tracking-[-0.03em] text-[#0d1b4c]">
+            Whole Redevelopment,
+            <br />
+            <span className="text-[#2368e8]">in One Place</span>
+          </h2>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto]">
-            {/* Verification — hero tile */}
-            <motion.article
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.15 }}
-              custom={0}
-              className={`${cardClass} flex flex-col lg:col-span-7 lg:row-span-2`}
+          <p className="max-w-[44ch] text-[1rem] leading-relaxed text-[#27407a]">
+            Connect, collaborate and unlock new opportunities for your society, developer and
+            community.
+          </p>
+
+          <Link
+            href={href}
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#ffffff] px-6 py-3 font-semibold text-white transition duration-300 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5"
+          >
+            Explore portal <ArrowRight size={16} />
+          </Link>
+        </header>
+
+        <div className="min-w-0">
+          <div className="flex gap-1.5 pl-3.5 max-sm:pl-0" role="group" aria-label="Show features for">
+            {(["society", "developer"] as const).map((id) => {
+              const active = tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setTab(id);
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-t-[14px] px-5 py-3 text-[0.95rem] font-semibold transition duration-300 ease-[cubic-bezier(0.2,0,0,1)] max-sm:px-3.5 ${
+                    active ? "bg-[#0d1f5c] text-white" : "bg-white/65 text-[#0d1b4c]"
+                  }`}
+                >
+                  {id === "society" ? <Users size={18} /> : <Building2 size={18} />}
+                  {id === "society" ? "For Societies" : "For Developers"}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative h-[560px] overflow-hidden rounded-[22px] border border-white bg-white/70 shadow-[0_0_0_1px_rgba(35,104,232,0.12),0_18px_50px_rgba(42,92,180,0.15)] before:pointer-events-none before:absolute before:inset-[5px] before:rounded-[17px] before:border before:border-white/80 before:shadow-[inset_0_0_0_1px_rgba(35,104,232,0.07)] grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] max-md:h-auto max-md:max-h-none max-md:min-h-[480px] max-md:grid-rows-none">
+            <motion.div
+              className="relative z-[1] grid min-h-0 content-start gap-3.5 overflow-y-auto p-[18px] [grid-area:1/1] md:content-stretch"
+              initial={false}
+              animate={tab === "society" ? { opacity: 1, visibility: "visible" } : { opacity: 0, visibility: "hidden" }}
+              transition={{ duration: reduce ? 0 : 0.25 }}
             >
-              <BorderBeam className="absolute inset-0 rounded-[18px]" durationSec={10} size={160} />
-              <GlowFollow className="relative z-[1] flex flex-1 flex-col">
-                <Swap id={`verify-head-${audience}`}>
-                  <CardHeader icon={<ShieldCheck size={20} />} title={c.verify.title} body={c.verify.body} />
-                </Swap>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="border-l-4 border-[#2368e8] pl-2.5 font-[family-name:var(--font-display)] text-[1.15rem] text-[#0d1b4c]">
+                  Society highlights
+                </h3>
+                <Link href="/for-society" className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-[#173a8f]">
+                  Society portal <ArrowRight size={14} />
+                </Link>
+              </div>
 
-                <div className={`${panelClass} mt-7 flex flex-1 flex-col`}>
-                  <Swap id={`verify-panel-${audience}`} className="flex flex-1 flex-col">
-                    <div className="flex items-center justify-between gap-3 border-b border-[var(--cw-border)] px-5 py-4">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] bg-[var(--cw-ink)] text-white"
+                  <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[1.25fr_1fr]">
+                    <div className={`${cardClass}`}>
+                      <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">
+                        Top listed verified developers
+                      </h4>
+                      {developers.map(([name, v], i) => (
+                        <div
+                          key={name}
+                          className="mt-[18px] text-[0.84rem]"
                         >
-                          {audience === "society" ? <Building2 size={19} /> : <Landmark size={19} />}
-                        </span>
-                        <div>
-                          <p className="text-[0.92rem] font-semibold text-[var(--cw-ink)]">{c.verify.profile}</p>
-                          <p className="text-[0.78rem] text-[var(--cw-muted)]">{c.verify.reviewer}</p>
+                          <div className="mb-1.5 flex justify-between">
+                            <span>{name}</span>
+                            <b>{v}%</b>
+                          </div>
+                          <i className="block h-[11px] overflow-hidden rounded-[9px] bg-[#dbe7fb]">
+                            <motion.em
+                              className="relative block h-full overflow-hidden rounded-[9px]"
+                              style={{ width: `${v}%`, background: PIE_COLORS[i], originX: 0 }}
+                              {...play({ scaleX: 0.15 }, { scaleX: 1 }, i * 0.25)}
+                            >
+                              {!reduce && (
+                                <motion.span
+                                  className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                                  animate={{ x: ["-100%", "300%"] }}
+                                  transition={{ duration: 1.8, delay: i * 0.25, repeat: Infinity, repeatDelay: 0.6 }}
+                                />
+                              )}
+                            </motion.em>
+                          </i>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className={`${cardClass}`}>
+                      <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">Features</h4>
+                      <ul className="mt-3 grid list-none gap-2.5 p-0">
+                        {societyFeatures.slice(0, all ? 7 : 4).map(([Icon, label], i) => (
+                          <li
+                            key={label}
+                            className="flex items-center gap-2.5 text-[0.86rem]"
+                          >
+                            <motion.span
+                              className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#2e9e4f] text-white"
+                              animate={reduce ? undefined : { scale: [1, 1.22, 1], boxShadow: ["0 0 0 0px rgba(46,158,79,0.5)", "0 0 0 6px rgba(46,158,79,0)", "0 0 0 0px rgba(46,158,79,0)"] }}
+                              transition={{ duration: 0.9, delay: i * 0.4, repeat: Infinity, repeatDelay: 2 }}
+                            >
+                              <Icon size={13} />
+                            </motion.span>
+                            {label}
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        type="button"
+                        className="mt-3 text-[0.82rem] font-semibold text-[#2368e8]"
+                        aria-expanded={all}
+                        onClick={() => setAll(!all)}
+                      >
+                        {all ? "Show fewer" : "Show all 7 features"}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {societyCards.map(({ Icon, title, note, data }, i) => {
+                      const Chart = SOCIETY_CHARTS[i];
+                      return (
+                      <div
+                        key={title}
+                        className={`${cardClass}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <motion.span
+                            className="shrink-0 text-[#2368e8]"
+                            animate={reduce ? undefined : { y: [0, -3, 0] }}
+                            transition={{ duration: 2, delay: i * 0.3, repeat: Infinity }}
+                          >
+                            <Icon size={18} />
+                          </motion.span>
+                          <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">{title}</h4>
+                        </div>
+                        <Chart data={data} label={title} />
+                        <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                          {note}
+                        </small>
+                      </div>
+                      );
+                    })}
+                  </div>
+            </motion.div>
+            <motion.div
+              className="relative z-[1] grid min-h-0 content-start gap-3.5 overflow-y-auto p-[18px] [grid-area:1/1] md:content-stretch"
+              initial={false}
+              animate={tab === "developer" ? { opacity: 1, visibility: "visible" } : { opacity: 0, visibility: "hidden" }}
+              transition={{ duration: reduce ? 0 : 0.25 }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="border-l-4 border-[#2368e8] pl-2.5 font-[family-name:var(--font-display)] text-[1.15rem] text-[#0d1b4c]">
+                  Redevelopment opportunity landscape
+                </h3>
+                <Link href="/for-developer" className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-[#173a8f]">
+                  Developer portal <ArrowRight size={14} />
+                </Link>
+              </div>
+
+                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {stats.map(([Icon, label, value, note, ring], n) => (
+                      <div
+                        key={label}
+                        className={`${cardClass}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Icon size={16} className="shrink-0 text-[#2368e8]" />
+                          <span className="text-[0.8rem] leading-tight">{label}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-end justify-between gap-2">
+                          <div>
+                            <strong className="mt-1 block text-[1.55rem] text-[#0d1b4c]">
+                              {value}
+                            </strong>
+                            <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                              {note}
+                            </small>
+                          </div>
+                          <StatChart kind={STAT_KINDS[n]} value={ring} label={label} />
                         </div>
                       </div>
-                      <motion.span
-                        key={`verified-${audience}`}
-                        initial={reduce ? false : { scale: 0.92, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cw-emerald-soft)] px-3 py-1.5 text-[0.76rem] font-semibold text-[var(--cw-emerald)]"
-                      >
-                        <Check size={14} strokeWidth={2.75} aria-hidden="true" />
-                        Verified
-                      </motion.span>
-                    </div>
+                    ))}
+                  </div>
 
-                    <ul className="flex flex-1 flex-col divide-y divide-[var(--cw-border)] px-5">
-                      {c.verify.checks.map((item, i) => (
-                        <motion.li
-                          key={item}
-                          initial={reduce ? false : { opacity: 0, x: -6 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.05 * i, duration: duration.medium, ease: easeOut }}
-                          className="flex min-h-[50px] flex-1 items-center justify-between gap-3"
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {developerFeatures.map(([img, title, note], i) => (
+                      <Link
+                        key={title}
+                        href="/for-developer"
+                        className={`${cardClass} flex items-center gap-2.5 pb-5 text-[#0d1b4c] no-underline`}
+                      >
+                        <motion.img
+                          src={img}
+                          alt=""
+                          width={64}
+                          height={64}
+                          className="size-16 shrink-0 object-contain mix-blend-multiply"
+                          animate={reduce ? undefined : ICON_MOTIONS[i]}
+                          transition={{ duration: 3, delay: i * 0.25, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                        <div>
+                          <h4 className="text-[0.92rem] leading-snug">{title}</h4>
+                          <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                            {note}
+                          </small>
+                        </div>
+                        <motion.span
+                          className="absolute right-2.5 bottom-2"
+                          animate={reduce ? undefined : { x: [0, 4, 0] }}
+                          transition={{ duration: 1.4, delay: i * 0.2, repeat: Infinity }}
                         >
-                          <span className="text-[0.9rem] text-[var(--cw-ink)]">{item}</span>
-                          <span className="inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-[var(--cw-emerald)]">
-                            <Check size={15} strokeWidth={2.5} aria-hidden="true" />
-                            Checked
-                          </span>
-                        </motion.li>
-                      ))}
-                    </ul>
-
-                    <div className="border-t border-[var(--cw-border)] px-5 py-5">
-                      <div className="mb-2.5 flex items-baseline justify-between gap-3">
-                        <span className="text-[0.85rem] text-[var(--cw-body)]">{c.verify.score.label}</span>
-                        <span className="font-[family-name:var(--font-display)] text-[1rem] font-bold tabular-nums text-[var(--cw-ink)]">
-                          {c.verify.score.display}
-                        </span>
-                      </div>
-                      <div className="relative h-1.5 rounded-full bg-[var(--cw-recess)]">
-                        <Bar value={c.verify.score.value} delay={0.2} />
-                      </div>
-                    </div>
-                  </Swap>
-                </div>
-              </GlowFollow>
-            </motion.article>
-
-            {/* Live consent / dossier stat */}
-            <motion.article
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={1}
-              className={`${cardClass} lg:col-span-5`}
-            >
-              <Swap id={`stat-${audience}`}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span
-                      aria-hidden="true"
-                      className="mb-4 flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--cw-cyan-soft)] text-[var(--cw-cyan)]"
-                    >
-                      <Vote size={20} />
-                    </span>
-                    <p className="text-[0.85rem] font-semibold text-[var(--cw-muted)]">{c.stat.label}</p>
-                    <p className="mt-3 font-[family-name:var(--font-display)] text-[3.1rem] font-bold leading-none tracking-[-0.04em] text-[var(--cw-ink)]">
-                      <CountUp value={c.stat.value} suffix={c.stat.suffix} />
-                    </p>
-                    <p className="mt-3 max-w-[28ch] text-[0.9rem] text-[var(--cw-body)]">{c.stat.hint}</p>
+                          <ArrowRight size={14} />
+                        </motion.span>
+                      </Link>
+                    ))}
                   </div>
-                  <div
-                    className="cw-consent-ring shrink-0"
-                    style={{ ["--progress" as string]: c.stat.value / 100 }}
-                    aria-hidden="true"
-                  >
-                    <div className="cw-consent-ring-label">
-                      <strong>
-                        <CountUp value={c.stat.value} suffix="%" />
-                      </strong>
-                      <span>of target</span>
-                    </div>
-                  </div>
-                </div>
-              </Swap>
-            </motion.article>
-
-            {/* Tender progress */}
-            <motion.article
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={2}
-              className={`${cardClass} lg:col-span-5`}
-            >
-              <Swap id={`progress-${audience}`}>
-                <CardHeader icon={<Scale size={20} />} title={c.progress.title} body={c.progress.body} />
-                <div className="mt-6 space-y-4">
-                  {c.progress.rows.map((row, i) => (
-                    <ProgressRow key={row.label} row={row} delay={0.12 + i * 0.08} />
-                  ))}
-                </div>
-              </Swap>
-            </motion.article>
-
-            {/* Members / committee line */}
-            <motion.article
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={3}
-              className={`${cardClass} lg:col-span-7`}
-            >
-              <Swap id={`members-${audience}`}>
-                <CardHeader icon={<Users size={20} />} title={c.members.title} body={c.members.body} />
-
-                <div className="mt-6 flex items-center justify-between gap-3">
-                  <AvatarStack />
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[var(--cw-emerald-soft)] px-3 py-1.5 text-[0.76rem] font-semibold text-[var(--cw-emerald)]">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--cw-emerald)] opacity-60" />
-                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--cw-emerald)]" />
-                    </span>
-                    {c.members.status}
-                  </span>
-                </div>
-
-                <ul className={`${panelClass} mt-4 divide-y divide-[var(--cw-border)]`}>
-                  {c.members.feed.map((item) => (
-                    <li key={item.text} className="flex min-h-[48px] items-center gap-3 px-4 py-2.5">
-                      <span className="shrink-0 text-[var(--cw-cyan)]" aria-hidden="true">
-                        {item.icon}
-                      </span>
-                      <span className="min-w-0 flex-1 text-[0.87rem] text-[var(--cw-ink)]">{item.text}</span>
-                      <span className="shrink-0 text-[0.76rem] text-[var(--cw-muted)]">{item.time}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Swap>
-            </motion.article>
-
-            {/* Document vault mini */}
-            <motion.article
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={4}
-              className={`${cardClass} lg:col-span-5`}
-            >
-              <Swap id={`vault-${audience}`}>
-                <CardHeader icon={<FileLock2 size={20} />} title={c.vault.title} body={c.vault.body} />
-                <ul className="mt-5 space-y-2.5">
-                  {c.vault.files.map((file, i) => (
-                    <motion.li
-                      key={file.name}
-                      initial={reduce ? false : { opacity: 0, y: 8 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.06 * i, duration: duration.medium, ease: easeOut }}
-                      className="flex items-center justify-between gap-3 rounded-[12px] border border-[var(--cw-border)] bg-[var(--cw-ground)] px-3.5 py-3 transition-colors duration-150 hover:border-[rgba(22,146,196,0.35)]"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-[0.88rem] font-semibold text-[var(--cw-ink)]">{file.name}</p>
-                        <p className="text-[0.74rem] text-[var(--cw-muted)]">{file.meta}</p>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--cw-cyan-soft)] text-[var(--cw-cyan)]"
-                      >
-                        <FileLock2 size={14} />
-                      </span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </Swap>
-            </motion.article>
-          </div>
-
-          <div className="mt-8 flex">
-            <Link href={c.cta.href} className="cw-pill-btn cw-pill-btn--white group">
-              {c.cta.label}
-              <ArrowRight
-                size={16}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-              />
-            </Link>
+            </motion.div>
           </div>
         </div>
-      </section>
-    </MotionConfig>
+      </div>
+    </section>
   );
 }

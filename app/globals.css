@@ -7,10 +7,10 @@
    * Logo-locked CastleWise palette
    * Wordmark navy #182460 · crown/emblem cyan #0CA7D5 · metallic silver #D8DCE4
    */
-  --cw-ground: #F2F6FB;
+  --cw-ground: #FFFFFF;
   --cw-surface: #FFFFFF;
-  --cw-subtle: #E8EEF6;
-  --cw-recess: #DCE4F0;
+  --cw-subtle: #F4F7FB;
+  --cw-recess: #E8EEF6;
   --cw-ink: #182460;
   --cw-ink-soft: #6B7590;
   --cw-body: #44506A;
@@ -489,7 +489,7 @@ textarea:focus-visible {
 
 @media (hover: hover) and (pointer: fine) {
   .cw-dropdown-item:hover {
-    background: var(--cw-ground);
+    background: var(--cw-subtle);
   }
 }
 
@@ -534,7 +534,7 @@ textarea:focus-visible {
 }
 
 .cw-mobile-links a.is-active {
-  background: var(--cw-ground);
+  background: var(--cw-subtle);
 }
 
 .cw-mobile-links a.cw-mobile-events {
@@ -924,7 +924,7 @@ textarea:focus-visible {
   flex-wrap: wrap;
   padding: 1.15rem 1.35rem;
   border-radius: 16px;
-  background: var(--cw-ground);
+  background: var(--cw-subtle);
   border: 1px solid var(--cw-border);
 }
 
@@ -1427,6 +1427,13 @@ textarea:focus-visible {
   margin-bottom: 2.5rem;
 }
 
+.cw-section-head--center {
+  max-width: 36rem;
+  margin-inline: auto;
+  margin-bottom: 2.75rem;
+  text-align: center;
+}
+
 .cw-section-head p {
   margin-top: 0.75rem;
   color: var(--cw-body);
@@ -1592,7 +1599,7 @@ SWSSS .cw-border-beam {
   gap: 0.85rem;
   padding: 0.85rem 1rem;
   border-radius: 14px;
-  background: var(--cw-ground);
+  background: var(--cw-subtle);
   border: 1px solid var(--cw-border);
   transition:
     transform var(--duration-fast) var(--ease-out),
@@ -1835,7 +1842,7 @@ SWSSS .cw-border-beam {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--cw-ground);
+  background: var(--cw-subtle);
   border: 1px solid color-mix(in srgb, var(--cw-border-strong) 80%, transparent);
   z-index: 0;
 }
@@ -2782,13 +2789,13 @@ SWSSS .cw-border-beam {
 
 @media (min-width: 768px) {
   .cw-pillar-strip {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .cw-pillar {
   position: relative;
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding: clamp(1.5rem, 2.8vw, 2rem) clamp(1.35rem, 2.5vw, 1.85rem);
   transition: background-color var(--duration-normal) var(--ease-out);
 }
 
@@ -2812,13 +2819,14 @@ SWSSS .cw-border-beam {
 
 @media (hover: hover) and (pointer: fine) {
   .cw-pillar:hover {
-    background: var(--cw-ground);
+    background: var(--cw-subtle);
   }
 
   .cw-pillar:hover .cw-pillar__icon {
     transform: translateY(-2px) scale(1.04);
     background: var(--cw-ink);
     color: #fff;
+    box-shadow: none;
   }
 }
 
@@ -2826,16 +2834,18 @@ SWSSS .cw-border-beam {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.15rem;
   border-radius: 12px;
-  background: var(--cw-recess, #eef0f3);
+  background: var(--cw-cyan-soft);
   color: var(--cw-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cw-cyan) 18%, transparent);
   transition:
     transform var(--duration-normal) var(--ease-out),
     background-color var(--duration-normal) var(--ease-out),
-    color var(--duration-normal) var(--ease-out);
+    color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .cw-pillar__icon-ring {
@@ -2873,15 +2883,17 @@ SWSSS .cw-border-beam {
 }
 
 .cw-pillar h3 {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
   font-size: 1.12rem;
+  letter-spacing: -0.01em;
 }
 
 .cw-pillar p {
   margin: 0;
   font-size: 0.94rem;
+  line-height: 1.65;
   color: var(--cw-body);
-  max-width: 34ch;
+  max-width: 36ch;
 }
 
 @media (prefers-reduced-motion: reduce) {

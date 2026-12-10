@@ -1,0 +1,65 @@
+/* Tiny motion helpers kept outside Tailwind for reliable keyframes. */
+.cwb-fade {
+  animation: cwb-fade 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.cwb-rise {
+  animation: cwb-fade 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.cwb-bar-fill {
+  transform-origin: left center;
+  animation: cwb-grow 0.9s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.cwb-pie-ring {
+  animation: cwb-spin-in 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.cwb-ring-value {
+  animation: cwb-ring 0.9s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes cwb-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cwb-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cwb-spin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86) rotate(-18deg);
+  }
+}
+
+@keyframes cwb-ring {
+  from {
+    stroke-dashoffset: var(--cwb-ring-full, 113);
+  }
+  to {
+    stroke-dashoffset: var(--cwb-ring-end, 30);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwb-fade,
+  .cwb-rise,
+  .cwb-bar-fill,
+  .cwb-pie-ring,
+  .cwb-ring-value {
+    animation: none !important;
+  }
+}

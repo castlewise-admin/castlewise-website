@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Outfit } from "next/font/google";
+import { QueryProvider } from "@/components/providers/query-provider";
 import { AppChrome } from "./components/AppChrome";
 import { SmoothScroll } from "./components/SmoothScroll";
 import "lenis/dist/lenis.css";
@@ -42,8 +43,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SmoothScroll />
-        <AppChrome>{children}</AppChrome>
+        <QueryProvider>
+          <SmoothScroll />
+          <AppChrome>{children}</AppChrome>
+        </QueryProvider>
       </body>
     </html>
   );

@@ -92,7 +92,7 @@ export function SocietyLifecycleVisual() {
         })}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-[16px] border border-[var(--cw-border)] bg-[var(--cw-ground)] p-5">
+      <div className="mt-5 overflow-hidden rounded-[16px] border border-[var(--cw-border)] bg-[var(--cw-subtle)] p-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={step.id}

@@ -16,7 +16,7 @@ import {
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import { CastlewiseBento } from "@/components/portal/CastlewiseBento";
 import { PortalHeroStage } from "@/components/portal/PortalHeroStage";
-import { PortalAnimatedBeam } from "@/components/portal/PortalAnimatedBeam";
+// import { PortalAnimatedBeam } from "@/components/portal/PortalAnimatedBeam";
 import {
   AnimatedShieldIcon,
   AnimatedVaultIcon,
@@ -25,6 +25,7 @@ import {
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { LiveStats } from "@/components/stats/LiveStats";
 import "./CastlewiseHome.css";
+import RedevelopmentLifecycle from "./RedevelopmentLifecycle";
 
 gsap.registerPlugin(useGSAP);
 
@@ -118,10 +119,7 @@ export function CastlewiseHome() {
       <section className="cw-hero cw-hero--window" ref={heroRef}>
         <div className="wrap cw-hero-grid">
           <div className="cw-hero-copy">
-            <div className="cw-hero-brand cw-hero-chunk">
-              <span className="cw-hero-brand-name">CastleWise</span>
-              <span className="cw-hero-brand-tag">It&apos;s a deal!</span>
-            </div>
+
 
             <h1 className="cw-hero-title cw-hero-chunk">
               Redevelopment made
@@ -197,123 +195,7 @@ export function CastlewiseHome() {
 
       <CastlewiseBento />
 
-      <section className="cw-section" style={{ paddingTop: "1rem" }}>
-        <div className="wrap">
-          <PortalAnimatedBeam />
-        </div>
-      </section>
-
-      <section className="cw-section cw-section--surface">
-        <div className="wrap">
-          <Reveal className="cw-section-head">
-            <span className="cw-eyebrow">
-              <span className="cw-eyebrow-dot" aria-hidden="true" />
-              Redevelopment, done right
-            </span>
-            <h2>Three outcomes we build every project around.</h2>
-          </Reveal>
-
-          <Stagger className="cw-outcomes-grid">
-            <StaggerItem>
-              <article className="cw-outcome-card">
-                <span className="cw-icon-tile" aria-hidden="true">
-                  <AnimatedShieldIcon size={21} />
-                </span>
-                <h3>GR-2026 compliance built in</h3>
-                <p>
-                  Every statutory notice, officer-attended selection milestone, and
-                  open member inspection right is encoded into the portal workflow.
-                </p>
-              </article>
-            </StaggerItem>
-
-            <StaggerItem>
-              <article className="cw-outcome-card">
-                <span className="cw-icon-tile" aria-hidden="true">
-                  <AnimatedVaultIcon size={21} />
-                </span>
-                <h3>Merit-based developer selection</h3>
-                <p>
-                  Normalised side-by-side bid matrices compare carpet bonus, corpus
-                  fund, transit rent, and CDR scores without offline backchannels.
-                </p>
-              </article>
-            </StaggerItem>
-
-            <StaggerItem>
-              <article className="cw-outcome-card">
-                <span className="cw-icon-tile" aria-hidden="true">
-                  <AnimatedVoteIcon size={21} />
-                </span>
-                <h3>Alignment for every flat owner</h3>
-                <p>
-                  Real-time notifications and OTP-authenticated voting keep resident
-                  and NRI members equally informed from day one to conveyance.
-                </p>
-              </article>
-            </StaggerItem>
-          </Stagger>
-        </div>
-      </section>
-
-      <section className="cw-section">
-        <div className="wrap">
-          <Reveal className="cw-section-head">
-            <span className="cw-eyebrow">
-              <span className="cw-eyebrow-dot" aria-hidden="true" />
-              Five-stage process
-            </span>
-            <h2>From first enquiry to new-building conveyance.</h2>
-            <p>
-              Enter at your society&apos;s current stage and keep every notice,
-              tender, vote, and agreement unified inside the portal.
-            </p>
-          </Reveal>
-
-          <div className="cw-stage-rail" role="tablist" aria-label="Redevelopment stages">
-            {LIFECYCLE_STAGES.map((stage, idx) => {
-              const active = idx === stageIdx;
-              return (
-                <button
-                  key={stage.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={`cw-stage-btn${active ? " is-active" : ""}`}
-                  onClick={() => setStageIdx(idx)}
-                >
-                  <span className="cw-stage-num">{stage.num}</span>
-                  <span className="cw-stage-name">{stage.short}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={activeStage.num}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="cw-stage-panel"
-            >
-              <div>
-                <h3 style={{ fontSize: "1.4rem" }}>{activeStage.title}</h3>
-                <p>{activeStage.copy}</p>
-              </div>
-              <ul className="cw-stage-list">
-                {activeStage.items.map((item) => (
-                  <li key={item}>
-                    <Check size={15} strokeWidth={2.6} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
+      <RedevelopmentLifecycle />
     </div>
   );
 }

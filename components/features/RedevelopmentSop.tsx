@@ -19,12 +19,15 @@ import {
   ListChecks,
   MailPlus,
   Megaphone,
+  Pause,
+  Play,
   Vote,
 } from "lucide-react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useInView,
   useReducedMotion,
 } from "motion/react";
 import { Reveal } from "@/components/motion";
@@ -117,13 +120,34 @@ const SOP_STEPS: SopStep[] = [
 
 const springSnap = { type: "spring" as const, duration: 0.4, bounce: 0 };
 
+/** How long each step stays open while the rail plays by itself.
+    The toolbar progress bar creeps toward the next step over this time. */
+const STEP_SECONDS = 4.5;
+
 export function RedevelopmentSop() {
   const reduce = useReducedMotion();
   const reactId = useId();
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true); // the person's own play/pause choice
+  const [hovered, setHovered] = useState(false); // reading the rail or detail pauses it
   const railRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(railRef, { margin: "-15% 0px -15% 0px" });
   const current = SOP_STEPS[active] ?? SOP_STEPS[0];
   const ActiveIcon = current.icon;
+
+  /* Autoplay: advance every few seconds, loop at the end, and only run
+     while the rail is on screen, not hovered, and not paused. Any manual
+     change of `active` restarts the timer because it is a dependency. */
+  const running = playing && !hovered && inView && !reduce;
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setTimeout(
+      () => setActive((a) => (a + 1) % SOP_STEPS.length),
+      STEP_SECONDS * 1000,
+    );
+    return () => clearTimeout(id);
+  }, [active, running]);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -179,8 +203,19 @@ export function RedevelopmentSop() {
               <div className="cw-sop__progress" aria-hidden="true">
                 <motion.span
                   className="cw-sop__progress-bar"
-                  animate={{ scaleX: (active + 1) / SOP_STEPS.length }}
-                  transition={{ duration: duration.medium, ease: easeOut }}
+                  animate={{
+                    scaleX: running
+                      ? [
+                          (active + 1) / SOP_STEPS.length,
+                          Math.min(1, (active + 2) / SOP_STEPS.length),
+                        ]
+                      : (active + 1) / SOP_STEPS.length,
+                  }}
+                  transition={
+                    running
+                      ? { duration: STEP_SECONDS, ease: "linear" }
+                      : { duration: duration.medium, ease: easeOut }
+                  }
                   style={{ transformOrigin: "left center" }}
                 />
               </div>
@@ -189,6 +224,21 @@ export function RedevelopmentSop() {
                 <span> / {String(SOP_STEPS.length).padStart(2, "0")}</span>
               </span>
               <div className="cw-sop__nav">
+                {!reduce && (
+                  <button
+                    type="button"
+                    className="cw-sop__nav-btn"
+                    aria-label={playing ? "Pause automatic playback" : "Play automatically"}
+                    aria-pressed={!playing}
+                    onClick={() => setPlaying((v) => !v)}
+                  >
+                    {playing ? (
+                      <Pause size={16} strokeWidth={2.2} aria-hidden="true" />
+                    ) : (
+                      <Play size={16} strokeWidth={2.2} aria-hidden="true" />
+                    )}
+                  </button>
+                )}
                 <button
                   type="button"
                   className="cw-sop__nav-btn"
@@ -215,6 +265,8 @@ export function RedevelopmentSop() {
               className="cw-sop__rail"
               role="tablist"
               aria-label="Redevelopment SOP steps"
+              onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+              onPointerLeave={() => setHovered(false)}
             >
               <div className="cw-sop__track" aria-hidden="true" />
               {SOP_STEPS.map((step, index) => {
@@ -292,6 +344,8 @@ export function RedevelopmentSop() {
               role="tabpanel"
               id={`${reactId}-panel`}
               aria-labelledby={`${reactId}-step-${active}`}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+              onPointerLeave={() => setHovered(false)}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div

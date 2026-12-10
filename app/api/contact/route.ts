@@ -5,7 +5,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, email, phone, subject, message } = body;
 
-    // Validate required fields
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
         { error: "Missing required fields" },
@@ -13,7 +12,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return NextResponse.json(
@@ -22,8 +20,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // TODO: Implement actual email sending logic here
-    // For now, just log the data
     console.log("Contact form submission:", {
       name,
       email,
@@ -33,10 +29,6 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
     });
 
-    // In production, you would:
-    // 1. Send an email using a service like Resend, SendGrid, or Nodemailer
-    // 2. Store the submission in a database
-    // 3. Optionally send a confirmation email to the user
 
     return NextResponse.json(
       { message: "Message sent successfully" },

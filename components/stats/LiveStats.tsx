@@ -1,22 +1,22 @@
 "use client";
 
-import * as React from "react";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { CountUp } from "@/components/motion/count-up";
 import { duration, easeOut } from "@/components/motion/tokens";
+import "./live-stats.css";
 import {
-  fetchPublicStats,
   PUBLIC_STATS_FALLBACK,
   type PublicStats,
 } from "@/lib/public-stats";
+import { usePublicStats } from "@/lib/use-public-stats";
 
 type Metric = {
   key: keyof PublicStats;
   label: string;
-  tone: "navy" | "cyan" | "ink";
-  image?: string;
-  imagePos?: string;
+  tone: "navy" | "cyan" | "ink" | "amber";
+  icon: string;
+  badge: string;
+  suffix?: string;
 };
 
 const METRICS: Metric[] = [
@@ -24,22 +24,30 @@ const METRICS: Metric[] = [
     key: "societyCount",
     label: "Societies on the portal",
     tone: "navy",
-    image: "/images/live-stats-redevelopment.jpg",
-    imagePos: "center 30%",
+    icon: "/Icon/society-icon-animated.svg",
+    badge: "building-2",
   },
   {
     key: "developerCount",
     label: "Verified developers",
     tone: "cyan",
-    image: "/images/live-stats-redevelopment.jpg",
-    imagePos: "70% 55%",
+    icon: "/Icon/developer-icon-animated.svg",
+    badge: "hard-hat",
   },
   {
     key: "societyMemberCount",
     label: "Society members",
     tone: "ink",
-    image: "/images/live-stats-redevelopment.jpg",
-    imagePos: "20% 70%",
+    icon: "/Icon/happy-family-icon-animated.svg",
+    badge: "users",
+  },
+  {
+    key: "builtUpArea",
+    label: "Area of Opportunity",
+    tone: "amber",
+    icon: "/Icon/built-up-area-icon-animated.svg",
+    badge: "map-pin",
+    suffix: "L sq.ft",
   },
 ];
 
@@ -50,85 +58,110 @@ type LiveStatsProps = {
 
 export function LiveStats({ className, compact = false }: LiveStatsProps) {
   const reduceMotion = useReducedMotion();
-  const [stats, setStats] = React.useState<PublicStats>(PUBLIC_STATS_FALLBACK);
-  const [ready, setReady] = React.useState(false);
-
-  React.useEffect(() => {
-    let cancelled = false;
-    fetchPublicStats()
-      .then((data) => {
-        if (!cancelled) {
-          setStats(data);
-          setReady(true);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setReady(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { data, isSuccess } = usePublicStats();
+  const stats = data ?? PUBLIC_STATS_FALLBACK;
+  const ready = isSuccess;
 
   return (
     <section
-      className={`cw-live-stats${compact ? " cw-live-stats--compact" : ""}${className ? ` ${className}` : ""}`}
+      className={[
+        "cw-live-stats",
+        compact ? "cw-live-stats--compact" : "",
+        className ?? "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       aria-label="CastleWise live portal figures"
       data-ready={ready ? "true" : "false"}
     >
-      <div className="wrap">
-        <motion.div
+      <div className="wrap cw-live-stats__inner">
+        <motion.header
           className="cw-live-stats__head"
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: duration.slow, ease: easeOut }}
         >
-          <span className="cw-eyebrow">
-            <span className="cw-eyebrow-dot" aria-hidden="true" />
+          <span className="cw-live-stats__eyebrow">
+            <span className="cw-live-stats__live-dot" />
             Live portal figures
           </span>
-          <h2>Numbers from the CastleWise platform.</h2>
-        </motion.div>
+
+          <h2>
+            Numbers from the <span>CastleWise</span> platform
+          </h2>
+
+          <p>A growing ecosystem for India&apos;s redevelopment journey.</p>
+
+          <div className="cw-live-stats__divider">
+            <span />
+          </div>
+        </motion.header>
 
         <div className="cw-live-stats__board">
           {METRICS.map((metric, index) => (
             <motion.article
               key={metric.key}
               className={`cw-stat-card cw-stat-card--${metric.tone}`}
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 28 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{
                 duration: duration.slow,
-                delay: reduceMotion ? 0 : 0.08 + index * 0.1,
+                delay: reduceMotion ? 0 : 0.1 + index * 0.12,
                 ease: easeOut,
               }}
             >
-              <div className="cw-stat-card__frame">
+              <div className="cw-stat-card__badge" aria-hidden="true">
+                {metric.badge === "building-2" && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 21V4h12v17M16 10h4v11M8 8h2m3 0h-1M8 12h2m3 0h-1M8 16h2m3 0h-1M10 21v-3h3v3" />
+                  </svg>
+                )}
+                {metric.badge === "hard-hat" && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 18h18M5 18v-4a7 7 0 0 1 14 0v4M12 7V4m-4 8V9m8 3V9" />
+                  </svg>
+                )}
+                {metric.badge === "users" && (
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="3" />
+                    <circle cx="17" cy="9" r="2.5" />
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2m1-5a5 5 0 0 1 5 5" />
+                  </svg>
+                )}
+                {metric.badge === "map-pin" && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                )}
+              </div>
+
+              <div className="cw-stat-card__illustration">
+                <div className="cw-stat-card__illustration-glow" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={metric.icon}
+                  alt=""
+                  className="cw-stat-card__icon"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="cw-stat-card__copy">
                 <p className="cw-stat-card__number">
                   <CountUp
                     value={stats[metric.key]}
+                    suffix={metric.suffix ? ` ${metric.suffix}` : ""}
+                    suffixClassName="cw-stat-card__unit"
                     durationSec={1.15 + index * 0.1}
                   />
                 </p>
                 <p className="cw-stat-card__label">{metric.label}</p>
               </div>
 
-              <div className="cw-stat-card__media" aria-hidden="true">
-                {metric.image ? (
-                  <Image
-                    src={metric.image}
-                    alt=""
-                    fill
-                    sizes="180px"
-                    className="cw-stat-card__photo"
-                    style={{ objectPosition: metric.imagePos }}
-                  />
-                ) : null}
-                <span className="cw-stat-card__gradient" />
-                <span className="cw-stat-card__sheen" />
-              </div>
+              <div className="cw-stat-card__bottom-line" />
             </motion.article>
           ))}
         </div>

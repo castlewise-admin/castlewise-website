@@ -12,20 +12,17 @@ import {
   Network,
   Presentation,
   ScanEye,
+  ShieldCheck,
   Star,
   TrendingUp,
   UserCheck,
 } from "lucide-react";
-import { CapabilityExplorer } from "@/components/features/CapabilityExplorer";
 import { DeveloperPipelineVisual } from "@/components/features/DeveloperPipelineVisual";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import { CountUp, Reveal } from "@/components/motion";
-import {
-  fetchPublicStats,
-  PUBLIC_STATS_FALLBACK,
-  type PublicStats,
-} from "@/lib/public-stats";
-import { useEffect, useState } from "react";
+import { PUBLIC_STATS_FALLBACK } from "@/lib/public-stats";
+import { usePublicStats } from "@/lib/use-public-stats";
+import { DeveloperToolkit } from "./DeveloperToolkit";
 
 const features = [
   {
@@ -100,18 +97,27 @@ const features = [
   },
 ];
 
-export function ForDeveloperContent() {
-  const [stats, setStats] = useState<PublicStats>(PUBLIC_STATS_FALLBACK);
+const pillars = [
+  {
+    icon: Building2,
+    title: "Track record diligence",
+    copy: "Completed projects, handover timelines, and litigation history reviewed by our desk.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "RERA & identity checks",
+    copy: "Registration status, directors, and beneficial ownership screened before portal access.",
+  },
+  {
+    icon: Star,
+    title: "CDR rating",
+    copy: "Your CastleWise Developer Rating compounds with every verified delivery.",
+  },
+];
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchPublicStats().then((data) => {
-      if (!cancelled) setStats(data);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+export function ForDeveloperContent() {
+  const { data } = usePublicStats();
+  const stats = data ?? PUBLIC_STATS_FALLBACK;
 
   const statCards = [
     { value: stats.societyCount, label: "Societies on the portal" },
@@ -137,7 +143,7 @@ export function ForDeveloperContent() {
               qualified leads, and a CDR profile that builds trust before the
               first meeting.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap justify-center gap-4">
               <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="lg">
                 Register as a verified developer
                 <ArrowRight size={16} aria-hidden="true" />
@@ -150,7 +156,7 @@ export function ForDeveloperContent() {
         </div>
       </section>
 
-      <section className="cw-section" style={{ paddingTop: "0.5rem" }}>
+      <section className="cw-section" style={{ paddingTop: "1.5rem" }}>
         <div className="wrap">
           <Reveal>
             <DeveloperPipelineVisual />
@@ -158,19 +164,19 @@ export function ForDeveloperContent() {
         </div>
       </section>
 
-      <section className="cw-section" style={{ paddingTop: "1rem" }}>
+      <section className="cw-section" style={{ paddingTop: "2rem" }}>
         <div className="wrap">
           <Reveal>
-            <div className="cw-surface-card p-8 md:p-10">
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="cw-surface-card p-8 md:p-12">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6">
-                  <h2 className="text-3xl">Societies come to you. Deals close faster.</h2>
-                  <p className="mt-3" style={{ color: "var(--cw-body)" }}>
+                  <h2 className="text-3xl leading-tight">Societies come to you. Deals close faster.</h2>
+                  <p className="mt-4 leading-7" style={{ color: "var(--cw-body)" }}>
                     Every society on CastleWise has completed consent groundwork
                     and is actively evaluating redevelopment partners. Bid on
                     verified opportunities — not cold leads.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-8 flex flex-wrap gap-4">
                     <a
                       href="https://platform.castlewise.in"
                       target="_blank"
@@ -186,13 +192,13 @@ export function ForDeveloperContent() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-6">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-6">
                   {statCards.map((s) => (
                     <div
                       key={s.label}
-                      className="rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5"
+                      className="rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
                       style={{
-                        background: "var(--cw-ground)",
+                        background: "var(--cw-subtle)",
                         border: "1px solid var(--cw-border)",
                       }}
                     >
@@ -202,7 +208,7 @@ export function ForDeveloperContent() {
                       >
                         <CountUp value={s.value} />
                       </strong>
-                      <span className="mt-1 block text-xs font-medium" style={{ color: "var(--cw-muted)" }}>
+                      <span className="mt-2 block text-xs font-medium leading-5" style={{ color: "var(--cw-muted)" }}>
                         {s.label}
                       </span>
                     </div>
@@ -214,9 +220,9 @@ export function ForDeveloperContent() {
         </div>
       </section>
 
-      <section className="cw-section cw-section--surface">
+      <section className="cw-section cw-section--surface" style={{ paddingTop: "5rem", paddingBottom: "5rem" }}>
         <div className="wrap">
-          <CapabilityExplorer
+          <DeveloperToolkit
             id="developer-toolkit"
             heading="Ten tools for winning redevelopment"
             lead="Everything a developer needs to find, qualify, bid, and deliver society redevelopment."
@@ -225,24 +231,22 @@ export function ForDeveloperContent() {
         </div>
       </section>
 
-      <section className="cw-section">
+      <section className="cw-section" style={{ paddingTop: "4.5rem", paddingBottom: "5rem" }}>
         <div className="wrap">
-          <Reveal className="cw-section-head">
-            <h2>Verified means verified</h2>
+          <Reveal className="cw-section-head cw-section-head--center">
+            <h2>
+              Verified means <span style={{ color: "var(--cw-cyan)" }}>verified</span>
+            </h2>
             <p>CastleWise vets developers before they view a single tender.</p>
           </Reveal>
           <Reveal>
             <div className="cw-pillar-strip">
-              {[
-                { icon: BadgeCheck, title: "KYC & financials", copy: "Identity, RERA registration, and financial standing verified during onboarding." },
-                { icon: Building2, title: "Track record diligence", copy: "Completed projects, handover timelines, and litigation history reviewed by our desk." },
-                { icon: Star, title: "CDR rating", copy: "Your CastleWise Developer Rating compounds with every verified delivery." },
-              ].map((item) => {
+              {pillars.map((item) => {
                 const Icon = item.icon;
                 return (
                   <article key={item.title} className="cw-pillar">
                     <div className="cw-pillar__icon" aria-hidden="true">
-                      <Icon size={19} />
+                      <Icon size={22} strokeWidth={1.75} />
                     </div>
                     <h3>{item.title}</h3>
                     <p>{item.copy}</p>

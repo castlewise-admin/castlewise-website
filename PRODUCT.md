@@ -31,8 +31,8 @@ Facilitator and governed portal — never a developer stakeholder. Differentiato
 - Document vault with versioning and access logs
 - Meetings, agendas, notifications, consultant invites
 - Developer registration, society discovery, EOI, tender participation, proposal/presentation
-- Redevelopment models: Developer-Led, Limited Self Development (flagship), Self Development
 - Society portal plans (Standard / Premium / Ultra) and offline tiers (Silver–Diamond)
+- Portal redevelopment SOP: Registration → Buy Plan → Listing → Pre-Tendering → Create Tender → Intimation Notice → Float Tender → Voting → Developer Appointment
 
 ## Constraints
 

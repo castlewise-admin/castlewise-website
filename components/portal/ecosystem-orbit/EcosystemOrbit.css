@@ -1,0 +1,547 @@
+.eco-orbit {
+  --eco-navy: #0b1f6b;
+  --eco-blue: #0a45d6;
+  --eco-amber: #f2a20c;
+  --eco-cyan: #22b8e8;
+  --eco-ink: #1c2550;
+  --eco-line: #e8ebf5;
+  --eco-shadow: 0 12px 32px rgba(11, 31, 107, 0.13);
+
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  background: transparent;
+  color: var(--eco-ink);
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eco-orbit__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 760px;
+  height: 640px;
+  transform-origin: 0 0;
+  transition: opacity 0.5s ease;
+}
+
+.eco-orbit__stage.is-out {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.eco-orbit__rings {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.eco-orbit__spin {
+  transform-origin: 380px 320px;
+}
+
+.eco-orbit__spin--a1 {
+  animation: eco-orbit-spin 140s linear infinite reverse;
+}
+
+.eco-orbit__spin--a2 {
+  animation: eco-orbit-spin 11s linear infinite;
+}
+
+.eco-orbit__spin--a3 {
+  animation: eco-orbit-spin 46s linear infinite;
+}
+
+.eco-orbit__spin--a4 {
+  animation: eco-orbit-spin 90s linear infinite;
+}
+
+@keyframes eco-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eco-orbit__ring {
+  fill: none;
+  stroke: var(--eco-navy);
+  stroke-width: 1.6;
+  opacity: 0.9;
+}
+
+.eco-orbit__comet {
+  fill: none;
+  stroke: url(#eco-orbit-gc);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 150 1421;
+}
+
+.eco-orbit__soft {
+  fill: none;
+  stroke: var(--eco-line);
+  stroke-width: 7;
+}
+
+.eco-orbit__amber {
+  fill: none;
+  stroke: var(--eco-amber);
+  stroke-width: 1.6;
+}
+
+.eco-orbit__dash {
+  fill: none;
+  stroke: var(--eco-cyan);
+  stroke-width: 1;
+  stroke-dasharray: 2 9;
+  opacity: 0.7;
+}
+
+.eco-orbit__tick {
+  stroke: var(--eco-navy);
+  stroke-width: 1.2;
+  opacity: 0.28;
+}
+
+.eco-orbit__halo {
+  fill: none;
+  stroke: var(--eco-amber);
+  stroke-width: 1.3;
+  opacity: 0;
+  transform-origin: 380px 320px;
+  animation: eco-orbit-halo 4.5s ease-out infinite;
+}
+
+.eco-orbit__halo--b {
+  animation-delay: 2.25s;
+}
+
+@keyframes eco-orbit-halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.eco-orbit__spoke {
+  stroke: var(--eco-navy);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 7;
+  animation: eco-orbit-flow 1.6s linear infinite;
+}
+
+@keyframes eco-orbit-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.eco-orbit__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--eco-navy);
+  opacity: 0;
+  transition: opacity 0.8s;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.eco-orbit__ldot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--eco-amber);
+  transition:
+    transform 0.3s,
+    opacity 0.8s;
+}
+
+.eco-orbit__hub {
+  position: absolute;
+  left: 380px;
+  top: 320px;
+  width: 236px;
+  height: 236px;
+  margin: -118px 0 0 -118px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--eco-shadow);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.9s,
+    transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+.eco-orbit__stage.is-go .eco-orbit__hub {
+  opacity: 1;
+  transform: none;
+}
+
+.eco-orbit__hub::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid var(--eco-line);
+  animation: eco-orbit-breathe 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes eco-orbit-breathe {
+  50% {
+    transform: scale(1.045);
+    border-color: var(--eco-amber);
+  }
+}
+
+.eco-orbit__hub-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eco-orbit__mark {
+  --eco-pin-mask: url(/ecosystem/logo-pin-mask.png);
+  position: relative;
+  width: 66px;
+  aspect-ratio: 152 / 238;
+  margin: 0 auto;
+  animation: eco-orbit-float 5s ease-in-out infinite;
+}
+
+.eco-orbit__pin-img {
+  position: absolute;
+  left: 0;
+  top: 24.8%;
+  width: 100%;
+  height: 75.2%;
+  object-fit: contain;
+  animation:
+    eco-orbit-grow 1s 0.2s cubic-bezier(0.2, 1.3, 0.4, 1) both,
+    eco-orbit-breathe2 4s 1.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.eco-orbit__crown-img {
+  position: absolute;
+  left: 17.8%;
+  width: 64.5%;
+  top: 0;
+  height: 24.8%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation:
+    eco-orbit-drop 1.2s 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+    eco-orbit-bob 4s 2s ease-in-out infinite;
+}
+
+@keyframes eco-orbit-drop {
+  from {
+    transform: translateY(-34px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eco-orbit-bob {
+  50% {
+    transform: translateY(-2.5px) rotate(1.5deg);
+  }
+}
+
+@keyframes eco-orbit-grow {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes eco-orbit-breathe2 {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes eco-orbit-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.eco-orbit__shine {
+  position: absolute;
+  left: 0;
+  top: 24.8%;
+  width: 100%;
+  height: 75.2%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: var(--eco-pin-mask) center / 100% 100% no-repeat;
+  mask: var(--eco-pin-mask) center / 100% 100% no-repeat;
+}
+
+.eco-orbit__shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: eco-orbit-shine 4.2s 1.8s ease-in-out infinite;
+}
+
+@keyframes eco-orbit-shine {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(300%) skewX(-18deg);
+  }
+}
+
+.eco-orbit__sparks {
+  position: absolute;
+  inset: -6% -45%;
+  width: 190%;
+  height: 112%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.eco-orbit__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eco-orbit-twinkle 2.4s 1.6s ease-in-out infinite;
+}
+
+@keyframes eco-orbit-twinkle {
+  0%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.eco-orbit__wordmark {
+  display: block;
+  width: 178px;
+  height: auto;
+  margin: 10px auto 0;
+  clip-path: inset(0 100% 0 0);
+  animation: eco-orbit-wipe 1.1s 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.eco-orbit__tagline {
+  display: block;
+  width: 168px;
+  height: auto;
+  margin: 8px auto 0;
+  clip-path: inset(0 50% 0 50%);
+  animation: eco-orbit-wipe 1.1s 1.7s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+@keyframes eco-orbit-wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.eco-orbit__node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--eco-shadow);
+  color: var(--eco-navy);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.8s;
+  will-change: transform;
+}
+
+.eco-orbit__node-in {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+    box-shadow 0.55s;
+  position: relative;
+}
+
+.eco-orbit__node-in::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--eco-amber);
+  opacity: 0;
+  transform: scale(1);
+}
+
+.eco-orbit__node.is-on .eco-orbit__node-in {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--eco-amber),
+    0 16px 36px rgba(242, 162, 12, 0.28);
+}
+
+.eco-orbit__node.is-on .eco-orbit__node-in::before {
+  animation: eco-orbit-ping 1.6s ease-out infinite;
+}
+
+@keyframes eco-orbit-ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.eco-orbit__node svg {
+  width: 52px;
+  height: 52px;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2),
+    color 0.4s;
+}
+
+.eco-orbit__node svg * {
+  stroke-dasharray: var(--l, 60);
+  stroke-dashoffset: var(--l, 60);
+}
+
+.eco-orbit.is-ready .eco-orbit__node.is-show svg * {
+  animation: eco-orbit-draw 1.4s 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes eco-orbit-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.eco-orbit__node.is-on svg {
+  transform: scale(1.08);
+  color: var(--eco-blue);
+}
+
+.eco-orbit__lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  opacity: 0;
+  transition: opacity 0.9s;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.eco-orbit__lab b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--eco-navy);
+  margin-bottom: 4px;
+  transition: color 0.4s;
+}
+
+.eco-orbit__lab span {
+  font-size: 13px;
+  line-height: 1.38;
+  display: block;
+  color: var(--eco-ink);
+  transition: opacity 0.4s;
+}
+
+.eco-orbit__lab.is-on b {
+  color: var(--eco-blue);
+}
+
+.eco-orbit.is-narrow .eco-orbit__lab {
+  width: 200px;
+}
+
+.eco-orbit.is-narrow .eco-orbit__lab b {
+  font-size: 18px;
+}
+
+.eco-orbit.is-narrow .eco-orbit__lab span {
+  font-size: 15px;
+}
+
+.eco-orbit__node.is-show,
+.eco-orbit__lab.is-show,
+.eco-orbit__dot.is-show {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-orbit__spin,
+  .eco-orbit__halo,
+  .eco-orbit__spoke,
+  .eco-orbit__mark,
+  .eco-orbit__pin-img,
+  .eco-orbit__crown-img,
+  .eco-orbit__shine::after,
+  .eco-orbit__spark,
+  .eco-orbit__hub::after,
+  .eco-orbit__wordmark,
+  .eco-orbit__tagline,
+  .eco-orbit__node.is-on .eco-orbit__node-in::before {
+    animation: none !important;
+  }
+
+  .eco-orbit__node svg * {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .eco-orbit__wordmark,
+  .eco-orbit__tagline {
+    clip-path: none !important;
+  }
+
+  .eco-orbit__pin-img,
+  .eco-orbit__crown-img {
+    opacity: 1;
+    transform: none;
+  }
+}
