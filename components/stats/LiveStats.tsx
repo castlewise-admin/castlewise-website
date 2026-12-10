@@ -5,18 +5,18 @@ import { CountUp } from "@/components/motion/count-up";
 import { duration, easeOut } from "@/components/motion/tokens";
 import "./live-stats.css";
 import {
+  formatLandSize,
   PUBLIC_STATS_FALLBACK,
   type PublicStats,
 } from "@/lib/public-stats";
 import { usePublicStats } from "@/lib/use-public-stats";
 
 type Metric = {
-  key: keyof PublicStats;
+  key: Exclude<keyof PublicStats, "areaOfOpportunity">;
   label: string;
   tone: "navy" | "cyan" | "ink" | "amber";
   icon: string;
   badge: string;
-  suffix?: string;
 };
 
 const METRICS: Metric[] = [
@@ -47,7 +47,6 @@ const METRICS: Metric[] = [
     tone: "amber",
     icon: "/Icon/built-up-area-icon-animated.svg",
     badge: "map-pin",
-    suffix: "L sq.ft",
   },
 ];
 
@@ -60,6 +59,7 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
   const reduceMotion = useReducedMotion();
   const { data, isSuccess } = usePublicStats();
   const stats = data ?? PUBLIC_STATS_FALLBACK;
+  const landSize = formatLandSize(stats.builtUpArea);
   const ready = isSuccess;
 
   return (
@@ -152,8 +152,9 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
               <div className="cw-stat-card__copy">
                 <p className="cw-stat-card__number">
                   <CountUp
-                    value={stats[metric.key]}
-                    suffix={metric.suffix ? ` ${metric.suffix}` : ""}
+                    value={metric.key === "builtUpArea" ? landSize.value : stats[metric.key]}
+                    suffix={metric.key === "builtUpArea" ? landSize.suffix : ""}
+                    decimals={metric.key === "builtUpArea" ? landSize.decimals : 0}
                     suffixClassName="cw-stat-card__unit"
                     durationSec={1.15 + index * 0.1}
                   />

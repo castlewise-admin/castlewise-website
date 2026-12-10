@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
+import { formatLandSize } from "@/lib/public-stats";
+import { usePublicStats } from "@/lib/use-public-stats";
 import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
 import {
   ArrowRight,
@@ -73,7 +75,7 @@ const societyCards = [
 
 const stats = [
   [Building2, "Registered societies", "1,240+", "+12% this month", 78],
-  [MapPin, "Land opportunity", "100K+", "Lakh sq.m for redevelopment", 64],
+  [MapPin, "Land opportunity", "", "Total listed plot land", 64],
   [Handshake, "Closed deals", "380+", "Completed", 86],
   [Gavel, "Tenders floated", "450+", "Active", 72],
 ] as const;
@@ -276,6 +278,11 @@ export function CastlewiseBento() {
   const play = useLoop();
   const reduce = useReducedMotion();
   const href = tab === "society" ? "/for-society" : "/for-developer";
+  const { data: liveStats } = usePublicStats();
+  const landLabel = liveStats?.areaOfOpportunity || formatLandSize(liveStats?.builtUpArea ?? 0).label;
+  const landscapeStats = stats.map((item) =>
+    item[1] === "Land opportunity" ? ([item[0], item[1], landLabel, item[3], item[4]] as const) : item,
+  );
 
   return (
     <section
@@ -457,7 +464,7 @@ export function CastlewiseBento() {
               </div>
 
                   <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    {stats.map(([Icon, label, value, note, ring], n) => (
+                    {landscapeStats.map(([Icon, label, value, note, ring], n) => (
                       <div
                         key={label}
                         className={`${cardClass}`}

@@ -8,7 +8,8 @@ const FALLBACK = {
     societyMemberCount: 978,
     developerCount: 41,
     societyCount: 178,
-    builtUpArea: 48,
+    builtUpArea: 0,
+    areaOfOpportunity: "0 sq.mtr",
   },
   stale: true as const,
 };
@@ -34,6 +35,7 @@ export async function GET() {
         developerCount?: number;
         societyCount?: number;
         builtUpArea?: number;
+        areaOfOpportunity?: string;
       };
     };
 
@@ -44,6 +46,12 @@ export async function GET() {
       });
     }
 
+    const builtUpArea = Number(json.data.builtUpArea);
+    const areaOfOpportunity =
+      typeof json.data.areaOfOpportunity === "string"
+        ? json.data.areaOfOpportunity.trim()
+        : "";
+
     return NextResponse.json(
       {
         success: true,
@@ -51,8 +59,8 @@ export async function GET() {
           societyMemberCount: Number(json.data.societyMemberCount) || 0,
           developerCount: Number(json.data.developerCount) || 0,
           societyCount: Number(json.data.societyCount) || 0,
-          builtUpArea:
-            Number(json.data.builtUpArea) || FALLBACK.data.builtUpArea,
+          builtUpArea: Number.isFinite(builtUpArea) ? builtUpArea : 0,
+          areaOfOpportunity,
         },
       },
       { headers: { "Cache-Control": "no-store, max-age=0" } },

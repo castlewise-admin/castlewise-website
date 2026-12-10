@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { EventsContent } from "@/components/features/EventsContent";
 
 export const metadata: Metadata = {
-  title: "Events & Roundtables — CastleWise",
+  title: "Events — CastleWise",
   description:
-    "Roundtables, live product demos, and summits for housing societies, developers, and redevelopment consultants.",
+    "CastleWise redevelopment expos and digital transformation summits for housing societies, developers, and industry partners across Pune.",
 };
 
 export default function EventsPage() {
