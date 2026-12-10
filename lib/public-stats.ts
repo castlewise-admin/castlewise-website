@@ -55,8 +55,8 @@ type StatsResponse = {
   };
 };
 
-const PUBLIC_STATS_URL =
-  "https://platform.castlewise.in/api/public/stats";
+/** Browser calls same-origin proxy; the route fetches platform.castlewise.in server-side. */
+const PUBLIC_STATS_URL = "/api/public/stats";
 
 export async function fetchPublicStats(
   init?: RequestInit,

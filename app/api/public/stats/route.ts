@@ -18,7 +18,10 @@ export async function GET() {
   try {
     const res = await fetch(UPSTREAM, {
       cache: "no-store",
-      headers: { Accept: "application/json" },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "CastleWiseWebsite/1.0",
+      },
     });
 
     if (!res.ok) {
