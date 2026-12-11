@@ -8,19 +8,15 @@ import {
   type ComponentType,
 } from "react";
 import {
-  Building2,
+  CalendarDays,
   Check,
   ChevronLeft,
   ChevronRight,
-  ClipboardCheck,
   FilePlus2,
-  FilePenLine,
   IdCard,
-  ListChecks,
-  MailPlus,
-  Megaphone,
   Pause,
   Play,
+  Users,
   Vote,
 } from "lucide-react";
 import {
@@ -42,94 +38,58 @@ type SopStep = {
   icon: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
 };
 
-/** Exact Castlewise portal SOP sequence (society dashboard rail). */
 const SOP_STEPS: SopStep[] = [
   {
-    id: "registration",
-    title: "Registration",
-    status: "Completed",
-    statusTone: "done",
-    copy: "Society profile, committee roles, and flat directory are set up so every later step sits on a verified record.",
+    id: "register",
+    title: "Register",
+    status: "Step 01",
+    statusTone: "next",
+    copy: "Create your society profile on Castlewise and set up the basic details needed to get started.",
     icon: IdCard,
   },
   {
-    id: "buy-plan",
-    title: "Buy Plan",
-    status: "Premium",
-    statusTone: "plan",
-    copy: "Pick the portal plan that matches your society size, developer reach, and intimation-notice allowance.",
-    icon: FilePlus2,
+    id: "add-members",
+    title: "Add all members",
+    status: "Step 02",
+    statusTone: "next",
+    copy: "Add every flat and society member so everyone can be included in updates, meetings, and decisions.",
+    icon: Users,
   },
   {
-    id: "listing",
-    title: "Listing",
-    status: "Completed",
-    statusTone: "done",
-    copy: "The society listing goes live with structured requirements — the starting point for governed tendering.",
-    icon: ListChecks,
+    id: "meeting-module",
+    title: "Start using meeting module",
+    status: "Step 03",
+    statusTone: "next",
+    copy: "Use the meeting module to organise society meetings, share details, and keep members informed.",
+    icon: CalendarDays,
   },
   {
-    id: "pre-tendering",
-    title: "Pre-Tendering",
-    status: "Completed",
-    statusTone: "done",
-    copy: "Diligence, readiness checks, and checklist sign-offs before any tender document is drafted.",
-    icon: ClipboardCheck,
-  },
-  {
-    id: "create-tender",
-    title: "Create Tender",
-    status: "Completed",
-    statusTone: "done",
-    copy: "Draft the RFP, evaluation matrix, and commercial terms so every developer sees the same brief.",
-    icon: FilePenLine,
-  },
-  {
-    id: "intimation-notice",
-    title: "Intimation Notice",
-    status: "Completed",
-    statusTone: "done",
-    copy: "Statutory intimation notices go out to Castlewise verified developers — logged, versioned, and auditable.",
-    icon: MailPlus,
-  },
-  { 
-    id: "float-tender",
-    title: "Float Tender",
-    status: "Completed",
-    statusTone: "done",
-    copy: "The tender is floated to Castlewise-verified developers on a level field — no leakage, no side channels.",
-    icon: Megaphone,
-  },
-  {
-    id: "voting",
-    title: "Voting",
-    status: "Completed",
-    statusTone: "done",
-    copy: "Encrypted, secured member e-Voting with live ≥67% GR-2026 quorum tracking on the appointment mandate.",
+    id: "redevelopment-consent",
+    title: "Take redevelopment consent",
+    status: "Step 04",
+    statusTone: "next",
+    copy: "Collect and track redevelopment consent from society members through the Castlewise platform.",
     icon: Vote,
   },
   {
-    id: "developer-appointment",
-    title: "Developer Appointment",
-    status: "Completed",
-    statusTone: "done",
-    copy: "After the mandate passes, the selected developer is formally appointed with the decision on record.",
-    icon: Building2,
+    id: "plan-purchase",
+    title: "Plan purchase to go ahead",
+    status: "Step 05",
+    statusTone: "next",
+    copy: "Choose the suitable plan and move ahead with the next stage of your society's redevelopment journey.",
+    icon: FilePlus2,
   },
 ];
 
 const springSnap = { type: "spring" as const, duration: 0.4, bounce: 0 };
-
-/** How long each step stays open while the rail plays by itself.
-    The toolbar progress bar creeps toward the next step over this time. */
 const STEP_SECONDS = 4.5;
 
 export function RedevelopmentSop() {
   const reduce = useReducedMotion();
   const reactId = useId();
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true); // the person's own play/pause choice
-  const [hovered, setHovered] = useState(false); // reading the rail or detail pauses it
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
   const inView = useInView(railRef, { margin: "-15% 0px -15% 0px" });
   const current = SOP_STEPS[active] ?? SOP_STEPS[0];
@@ -149,31 +109,6 @@ export function RedevelopmentSop() {
     return () => clearTimeout(id);
   }, [active, running]);
 
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const card = document.getElementById(`${reactId}-step-${active}`);
-    if (!card) return;
-
-    const cardLeft = card.offsetLeft;
-    const cardRight = cardLeft + card.offsetWidth;
-    const viewLeft = rail.scrollLeft;
-    const viewRight = viewLeft + rail.clientWidth;
-    const pad = 28;
-
-    if (cardLeft < viewLeft + pad) {
-      rail.scrollTo({
-        left: Math.max(0, cardLeft - pad),
-        behavior: reduce ? "auto" : "smooth",
-      });
-    } else if (cardRight > viewRight - pad) {
-      rail.scrollTo({
-        left: cardRight - rail.clientWidth + pad,
-        behavior: reduce ? "auto" : "smooth",
-      });
-    }
-  }, [active, reactId, reduce]);
-
   const go = (next: number) => {
     setActive(Math.max(0, Math.min(SOP_STEPS.length - 1, next)));
   };
@@ -188,13 +123,12 @@ export function RedevelopmentSop() {
               Portal SOP
             </span>
             <h2>
-              Redevelopment SOP —{" "}
-              <span style={{ color: "var(--cw-cyan)" }}>exactly as on the portal.</span>
+              Get started with Castlewise —{" "}
+              <span style={{ color: "var(--cw-cyan)" }}>five simple steps.</span>
             </h2>
             <p>
-              The same nine governed checkpoints societies follow inside Castlewise —
-              from registration to developer appointment — presented with clearer
-              hierarchy and motion.
+              Follow these five steps to register your society, bring members together,
+              manage meetings, collect redevelopment consent, and move ahead with a plan.
             </p>
           </Reveal>
 
@@ -206,9 +140,9 @@ export function RedevelopmentSop() {
                   animate={{
                     scaleX: running
                       ? [
-                          (active + 1) / SOP_STEPS.length,
-                          Math.min(1, (active + 2) / SOP_STEPS.length),
-                        ]
+                        (active + 1) / SOP_STEPS.length,
+                        Math.min(1, (active + 2) / SOP_STEPS.length),
+                      ]
                       : (active + 1) / SOP_STEPS.length,
                   }}
                   transition={
@@ -263,12 +197,21 @@ export function RedevelopmentSop() {
             <div
               ref={railRef}
               className="cw-sop__rail"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                alignItems: "stretch",
+                gap: "clamp(12px, 2vw, 24px)",
+                width: "100%",
+                overflow: "visible",
+                padding: "12px 0",
+              }}
               role="tablist"
               aria-label="Redevelopment SOP steps"
               onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
               onPointerLeave={() => setHovered(false)}
             >
-              <div className="cw-sop__track" aria-hidden="true" />
               {SOP_STEPS.map((step, index) => {
                 const Icon = step.icon;
                 const selected = index === active;
@@ -290,6 +233,13 @@ export function RedevelopmentSop() {
                     ]
                       .filter(Boolean)
                       .join(" ")}
+                    style={{
+                      position: "relative",
+                      flex: "1 1 160px",
+                      width: "100%",
+                      maxWidth: "200px",
+                      minWidth: 0,
+                    }}
                     onPointerDown={() => setActive(index)}
                     onKeyDown={(event) => {
                       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
