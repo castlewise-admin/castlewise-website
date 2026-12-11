@@ -125,7 +125,7 @@ export default function ContactPage() {
                   animate={reduce ? undefined : { y: [0, 34] }} transition={{ duration: 7, repeat: Infinity, ease: "linear" }} />
 
                 <div className="relative z-10">
-                  <h2 className="text-2xl text-white md:text-[1.75rem]">Get in touch</h2>
+                  <h2 className="text-2xl !text-[#0E1D49] !text-white md:text-[1.75rem]">Get in touch</h2>
                   <p className="mt-2 text-sm leading-6" style={{ color: "rgba(255,255,255,0.72)" }}>Call us, raise an enquiry or sign in to the portal.</p>
 
                   <div className="mt-7 grid gap-3">

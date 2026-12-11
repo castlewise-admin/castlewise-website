@@ -128,7 +128,7 @@ export function CastlewiseHome() {
               </span>
             </h1>
 
-            <p className="cw-hero-lead cw-hero-chunk">
+            <p className="cw-hero-lead cw-hero-chunk mt-1">
               One digital ecosystem where societies, landowners, developers, channel partners, buyers, and investors collaborate seamlessly across the entire real estate lifecycle.
             </p>
 
