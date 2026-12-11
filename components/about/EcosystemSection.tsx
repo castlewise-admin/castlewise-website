@@ -7,7 +7,7 @@ import "./EcosystemSection.css";
 const stakeholders = [
   {
     title: "Society",
-    description: "Access to 200+ developers",
+    description: "Access to qualified developers",
     Icon: Users,
     position: "society",
   },

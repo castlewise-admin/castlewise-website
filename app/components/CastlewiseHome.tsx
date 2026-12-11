@@ -124,7 +124,7 @@ export function CastlewiseHome() {
             <h1 className="cw-hero-title cw-hero-chunk ">
               Transforming real-estate
               <span className="cw-hero-title-muted">
-                through Castlewise Digital Ecosystem
+                through  Digital Ecosystem
               </span>
             </h1>
 

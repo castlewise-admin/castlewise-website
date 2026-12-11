@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CastlewiseHome } from "./components/CastlewiseHome";
 
 export const metadata: Metadata = {
-  title: "Castlewise — Governed Redevelopment Portal for Housing Societies",
+  title: "Castlewise — Real Estate Digital Ecosystem",
   description:
     "Manage your society's redevelopment from consent to conveyance. Verified developers, leakage-free digital tenders, OTP e-voting, and GR-2026 workflows.",
 };
