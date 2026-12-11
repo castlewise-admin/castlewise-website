@@ -121,20 +121,18 @@ export function CastlewiseHome() {
           <div className="cw-hero-copy">
 
 
-            <h1 className="cw-hero-title cw-hero-chunk">
-              Redevelopment made
+            <h1 className="cw-hero-title cw-hero-chunk ">
+              Transforming real-estate
               <span className="cw-hero-title-muted">
-                simpler, faster and transparent
+                through Castlewise Digital Ecosystem
               </span>
             </h1>
 
             <p className="cw-hero-lead cw-hero-chunk">
-              One governed portal for enquiry, OTP member voting, leakage-free
-              digital tendering, and construction compliance — for housing
-              societies and the developers they choose.
+              One digital ecosystem where societies, landowners, developers, channel partners, buyers, and investors collaborate seamlessly across the entire real estate lifecycle.
             </p>
 
-            <div className="cw-hero-actions cw-hero-chunk">
+            {/* <div className="cw-hero-actions cw-hero-chunk">
               <ShimmerButton
                 href="https://platform.castlewise.in"
                 external
@@ -151,43 +149,14 @@ export function CastlewiseHome() {
                 Raise an enquiry
                 <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
-            </div>
+            </div> */}
 
-            <div
-              className="cw-hero-pillars cw-hero-chunk"
-              aria-label="Portal highlights"
-            >
-              <div className="cw-hero-pillar">
-                <span className="cw-hero-pillar-icon" aria-hidden="true">
-                  <Scale size={14} />
-                </span>
-                <div>
-                  <strong>Digital tendering</strong>
-                  <span>Side-by-side RERA bids</span>
-                </div>
-              </div>
-              <div className="cw-hero-pillar">
-                <span className="cw-hero-pillar-icon" aria-hidden="true">
-                  <Vote size={14} />
-                </span>
-                <div>
-                  <strong>Secured OTP e-voting</strong>
-                  <span>Auditable GR consent</span>
-                </div>
-              </div>
-              <div className="cw-hero-pillar">
-                <span className="cw-hero-pillar-icon" aria-hidden="true">
-                  <FileLock2 size={14} />
-                </span>
-                <div>
-                  <strong>Document vault</strong>
-                  <span>Maker-checker signed</span>
-                </div>
-              </div>
-            </div>
+          </div>
+          <div className="mt-12 lg:mt-20 ml-16">
+
+            <PortalHeroStage />
           </div>
 
-          <PortalHeroStage />
         </div>
       </section>
 

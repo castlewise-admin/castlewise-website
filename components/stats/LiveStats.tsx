@@ -91,7 +91,7 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
             Numbers from the <span>Castlewise</span> platform
           </h2>
 
-          <p>A growing ecosystem for India&apos;s redevelopment journey.</p>
+          <p>A growing ecosystem for India&apos;s Real Estate journey.</p>
 
           <div className="cw-live-stats__divider">
             <span />

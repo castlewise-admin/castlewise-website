@@ -16,7 +16,7 @@ type AppWindowProps = {
  */
 export function AppWindow({
   children,
-  title = "Castlewise — Redevelopment portal",
+  title = "Castlewise — Real Estate portal",
   toolbar,
 }: AppWindowProps) {
   const reduceMotion = useReducedMotion();

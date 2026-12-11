@@ -305,7 +305,7 @@ export function CastlewiseBento() {
 
       <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <header className="lg:sticky lg:top-28">
-        
+
 
           <h2 className="mt-3.5 mb-4 font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.12] tracking-[-0.03em] text-[#0d1b4c]">
             Whole Redevelopment,
@@ -338,9 +338,8 @@ export function CastlewiseBento() {
                   onClick={() => {
                     setTab(id);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-t-[14px] px-5 py-3 text-[0.95rem] font-semibold transition duration-300 ease-[cubic-bezier(0.2,0,0,1)] max-sm:px-3.5 ${
-                    active ? "bg-[#0d1f5c] text-white" : "bg-white/65 text-[#0d1b4c]"
-                  }`}
+                  className={`inline-flex items-center gap-2 rounded-t-[14px] px-5 py-3 text-[0.95rem] font-semibold transition duration-300 ease-[cubic-bezier(0.2,0,0,1)] max-sm:px-3.5 ${active ? "bg-[#0d1f5c] text-white" : "bg-white/65 text-[#0d1b4c]"
+                    }`}
                 >
                   {id === "society" ? <Users size={18} /> : <Building2 size={18} />}
                   {id === "society" ? "For Societies" : "For Developers"}
@@ -365,95 +364,95 @@ export function CastlewiseBento() {
                 </Link>
               </div>
 
-                  <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[1.25fr_1fr]">
-                    <div className={`${cardClass}`}>
-                      <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">
-                        Top listed verified developers
-                      </h4>
-                      {developers.map(([name, v], i) => (
-                        <div
-                          key={name}
-                          className="mt-[18px] text-[0.84rem]"
-                        >
-                          <div className="mb-1.5 flex justify-between">
-                            <span>{name}</span>
-                            <b>{v}%</b>
-                          </div>
-                          <i className="block h-[11px] overflow-hidden rounded-[9px] bg-[#dbe7fb]">
-                            <motion.em
-                              className="relative block h-full overflow-hidden rounded-[9px]"
-                              style={{ width: `${v}%`, background: PIE_COLORS[i], originX: 0 }}
-                              {...play({ scaleX: 0.15 }, { scaleX: 1 }, i * 0.25)}
-                            >
-                              {!reduce && (
-                                <motion.span
-                                  className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                                  animate={{ x: ["-100%", "300%"] }}
-                                  transition={{ duration: 1.8, delay: i * 0.25, repeat: Infinity, repeatDelay: 0.6 }}
-                                />
-                              )}
-                            </motion.em>
-                          </i>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className={`${cardClass}`}>
-                      <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">Features</h4>
-                      <ul className="mt-3 grid list-none gap-2.5 p-0">
-                        {societyFeatures.slice(0, all ? 7 : 4).map(([Icon, label], i) => (
-                          <li
-                            key={label}
-                            className="flex items-center gap-2.5 text-[0.86rem]"
-                          >
-                            <motion.span
-                              className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#2e9e4f] text-white"
-                              animate={reduce ? undefined : { scale: [1, 1.22, 1], boxShadow: ["0 0 0 0px rgba(46,158,79,0.5)", "0 0 0 6px rgba(46,158,79,0)", "0 0 0 0px rgba(46,158,79,0)"] }}
-                              transition={{ duration: 0.9, delay: i * 0.4, repeat: Infinity, repeatDelay: 2 }}
-                            >
-                              <Icon size={13} />
-                            </motion.span>
-                            {label}
-                          </li>
-                        ))}
-                      </ul>
-                      <button
-                        type="button"
-                        className="mt-3 text-[0.82rem] font-semibold text-[#2368e8]"
-                        aria-expanded={all}
-                        onClick={() => setAll(!all)}
-                      >
-                        {all ? "Show fewer" : "Show all 7 features"}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {societyCards.map(({ Icon, title, note, data }, i) => {
-                      const Chart = SOCIETY_CHARTS[i];
-                      return (
-                      <div
-                        key={title}
-                        className={`${cardClass}`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <motion.span
-                            className="shrink-0 text-[#2368e8]"
-                            animate={reduce ? undefined : { y: [0, -3, 0] }}
-                            transition={{ duration: 2, delay: i * 0.3, repeat: Infinity }}
-                          >
-                            <Icon size={18} />
-                          </motion.span>
-                          <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">{title}</h4>
-                        </div>
-                        <Chart data={data} label={title} />
-                        <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
-                          {note}
-                        </small>
+              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[1.25fr_1fr]">
+                <div className={`${cardClass}`}>
+                  <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">
+                    Top listed verified developers
+                  </h4>
+                  {developers.map(([name, v], i) => (
+                    <div
+                      key={name}
+                      className="mt-[18px] text-[0.84rem]"
+                    >
+                      <div className="mb-1.5 flex justify-between">
+                        <span>{name}</span>
+                        <b>{v}%</b>
                       </div>
-                      );
-                    })}
-                  </div>
+                      <i className="block h-[11px] overflow-hidden rounded-[9px] bg-[#dbe7fb]">
+                        <motion.em
+                          className="relative block h-full overflow-hidden rounded-[9px]"
+                          style={{ width: `${v}%`, background: PIE_COLORS[i], originX: 0 }}
+                          {...play({ scaleX: 0.15 }, { scaleX: 1 }, i * 0.25)}
+                        >
+                          {!reduce && (
+                            <motion.span
+                              className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                              animate={{ x: ["-100%", "300%"] }}
+                              transition={{ duration: 1.8, delay: i * 0.25, repeat: Infinity, repeatDelay: 0.6 }}
+                            />
+                          )}
+                        </motion.em>
+                      </i>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={`${cardClass}`}>
+                  <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">Features</h4>
+                  <ul className="mt-3 grid list-none gap-2.5 p-0">
+                    {societyFeatures.slice(0, all ? 7 : 4).map(([Icon, label], i) => (
+                      <li
+                        key={label}
+                        className="flex items-center gap-2.5 text-[0.86rem]"
+                      >
+                        <motion.span
+                          className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#2e9e4f] text-white"
+                          animate={reduce ? undefined : { scale: [1, 1.22, 1], boxShadow: ["0 0 0 0px rgba(46,158,79,0.5)", "0 0 0 6px rgba(46,158,79,0)", "0 0 0 0px rgba(46,158,79,0)"] }}
+                          transition={{ duration: 0.9, delay: i * 0.4, repeat: Infinity, repeatDelay: 2 }}
+                        >
+                          <Icon size={13} />
+                        </motion.span>
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="mt-3 text-[0.82rem] font-semibold text-[#2368e8]"
+                    aria-expanded={all}
+                    onClick={() => setAll(!all)}
+                  >
+                    {all ? "Show fewer" : "Show all 7 features"}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {societyCards.map(({ Icon, title, note, data }, i) => {
+                  const Chart = SOCIETY_CHARTS[i];
+                  return (
+                    <div
+                      key={title}
+                      className={`${cardClass}`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <motion.span
+                          className="shrink-0 text-[#2368e8]"
+                          animate={reduce ? undefined : { y: [0, -3, 0] }}
+                          transition={{ duration: 2, delay: i * 0.3, repeat: Infinity }}
+                        >
+                          <Icon size={18} />
+                        </motion.span>
+                        <h4 className="text-[0.92rem] leading-snug text-[#0d1b4c]">{title}</h4>
+                      </div>
+                      <Chart data={data} label={title} />
+                      <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                        {note}
+                      </small>
+                    </div>
+                  );
+                })}
+              </div>
             </motion.div>
             <motion.div
               className="relative z-[1] grid min-h-0 content-start gap-3.5 overflow-y-auto p-[18px] [grid-area:1/1] md:content-stretch"
@@ -470,63 +469,70 @@ export function CastlewiseBento() {
                 </Link>
               </div>
 
-                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    {landscapeStats.map(([Icon, label, value, note, ring], n) => (
-                      <div
-                        key={label}
-                        className={`${cardClass}`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <Icon size={16} className="shrink-0 text-[#2368e8]" />
-                          <span className="text-[0.8rem] leading-tight">{label}</span>
-                        </div>
-                        <div className="mt-1.5 flex items-end justify-between gap-2">
-                          <div>
-                            <strong className="mt-1 block text-[1.55rem] text-[#0d1b4c]">
-                              {value}
-                            </strong>
-                            <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
-                              {note}
-                            </small>
-                          </div>
-                          <StatChart kind={STAT_KINDS[n]} value={ring} label={label} />
-                        </div>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {landscapeStats.map(([Icon, label, value, note, ring], n) => (
+                  <div
+                    key={label}
+                    className={`${cardClass}`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon size={16} className="shrink-0 text-[#2368e8]" />
+                      <span className="text-[0.8rem] leading-tight">{label}</span>
+                    </div>
+                    <div className="mt-1.5 flex items-end justify-between gap-2">
+                      <div>
+                        <strong className="mt-1 block text-[1.55rem] text-[#0d1b4c]">
+                          {value}
+                        </strong>
+                        <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                          {note}
+                        </small>
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {developerFeatures.map(([img, title, note], i) => (
-                      <Link
-                        key={title}
-                        href="/for-developer"
-                        className={`${cardClass} flex items-center gap-2.5 pb-5 text-[#0d1b4c] no-underline`}
-                      >
-                        <motion.img
-                          src={img}
-                          alt=""
-                          width={64}
-                          height={64}
-                          className="size-16 shrink-0 object-contain mix-blend-multiply"
-                          animate={reduce ? undefined : ICON_MOTIONS[i]}
-                          transition={{ duration: 3, delay: i * 0.25, repeat: Infinity, ease: "easeInOut" }}
+                      {label !== "Closed deals" && (
+                        <StatChart
+                          kind={STAT_KINDS[n]}
+                          value={ring}
+                          label={label}
                         />
-                        <div>
-                          <h4 className="text-[0.92rem] leading-snug">{title}</h4>
-                          <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
-                            {note}
-                          </small>
-                        </div>
-                        <motion.span
-                          className="absolute right-2.5 bottom-2"
-                          animate={reduce ? undefined : { x: [0, 4, 0] }}
-                          transition={{ duration: 1.4, delay: i * 0.2, repeat: Infinity }}
-                        >
-                          <ArrowRight size={14} />
-                        </motion.span>
-                      </Link>
-                    ))}
+                      )}
+                      {/* <StatChart kind={STAT_KINDS[n]} value={ring} label={label} /> */}
+                    </div>
                   </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {developerFeatures.map(([img, title, note], i) => (
+                  <Link
+                    key={title}
+                    href="/for-developer"
+                    className={`${cardClass} flex items-center gap-2.5 pb-5 text-[#0d1b4c] no-underline`}
+                  >
+                    <motion.img
+                      src={img}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="size-16 shrink-0 object-contain mix-blend-multiply"
+                      animate={reduce ? undefined : ICON_MOTIONS[i]}
+                      transition={{ duration: 3, delay: i * 0.25, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <div>
+                      <h4 className="text-[0.92rem] leading-snug">{title}</h4>
+                      <small className="mt-1 block text-[0.76rem] leading-snug text-[#47619a]">
+                        {note}
+                      </small>
+                    </div>
+                    <motion.span
+                      className="absolute right-2.5 bottom-2"
+                      animate={reduce ? undefined : { x: [0, 4, 0] }}
+                      transition={{ duration: 1.4, delay: i * 0.2, repeat: Infinity }}
+                    >
+                      <ArrowRight size={14} />
+                    </motion.span>
+                  </Link>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>

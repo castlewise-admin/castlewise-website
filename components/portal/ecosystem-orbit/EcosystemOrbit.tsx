@@ -192,7 +192,7 @@ export function EcosystemOrbit() {
 
   return (
     <div
-      className={`eco-orbit${narrow ? " is-narrow" : ""}${ready ? " is-ready" : ""}`}
+      className={`eco-orbit${narrow ? " is-narrow" : ""}${ready ? " is-ready" : ""} mt-16 pr-8`}
       ref={wrapRef}
       aria-label="Castlewise ecosystem orbit"
     >

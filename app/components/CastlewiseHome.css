@@ -1151,6 +1151,8 @@
 }
 
 /* Closed Deals AnimatedBeam Stage */
+
+/* Closed deals - responsive layout */
 .cw-deal-flow {
   position: relative;
   z-index: 2;
@@ -1159,12 +1161,16 @@
   justify-content: space-between;
   gap: 0.65rem;
   padding-inline: 0.35rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .cw-deal-node {
   position: relative;
   z-index: 2;
-  padding: 0.75rem 1.05rem;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.75rem 0.65rem;
   border-radius: 12px;
   background: var(--cw-surface);
   border: 1px solid var(--cw-border);
@@ -1176,12 +1182,13 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--cw-ink);
-  min-width: 94px;
+  overflow-wrap: anywhere;
 }
 
 .cw-deal-check {
   position: relative;
   z-index: 2;
+  flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1201,6 +1208,53 @@
   font-weight: 700;
   color: var(--cw-emerald);
 }
+
+/* Tablet */
+@media (max-width: 768px) {
+  .cw-deal-flow {
+    gap: 0.45rem;
+    padding-inline: 0;
+  }
+
+  .cw-deal-node {
+    padding: 0.65rem 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  .cw-deal-check {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .cw-deal-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    justify-items: center;
+  }
+
+  .cw-deal-node {
+    width: 100%;
+    max-width: 260px;
+    min-height: 65px;
+    padding: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .cw-deal-check {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cw-deal-caption {
+    margin-top: 0.85rem;
+    font-size: 0.75rem;
+  }
+}
+
 
 /* Tenders Gantt Animated Stage */
 .cw-gantt-days {

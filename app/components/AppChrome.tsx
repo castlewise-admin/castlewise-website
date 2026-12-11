@@ -9,7 +9,7 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 const PAGE_TITLES: Record<string, string> = {
-  "/": "Castlewise — Redevelopment portal",
+  "/": "Castlewise - Real Estate Digital Ecosystem",
   "/for-society": "Castlewise — For societies",
   "/for-developer": "Castlewise — For developers",
   "/events": "Castlewise — Events",

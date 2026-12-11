@@ -249,13 +249,39 @@ function ComplyView({ still }: { still: boolean }) {
   );
 }
 
+/* Simple view used for a compact console entry */
+function SimpleView({ title, copy }: { title: string; copy?: string }) {
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h4 className="font-semibold">{title}</h4></div>
+      {copy && <p className="mt-3 text-sm" style={{ color: "var(--cw-muted)" }}>{copy}</p>}
+    </div>
+  );
+}
+
+/* Reduced console items (user requested only three entries) */
 const console_ = [
-  { icon: Gavel, title: "Structured tendering", copy: "SOP workflows from society listing to floated tenders — no ad-hoc WhatsApp trails.", slug: "tenders", View: TenderView },
-  { icon: FileLock2, title: "Document vault", copy: "Secure storage with maker-checker controls so every offer and notice leaves an audit trail.", slug: "vault", View: VaultView },
-  { icon: Vote, title: "Secured OTP e-voting", copy: "OTP-backed member votes with clear ≥51% mandates on every key milestone.", slug: "voting", View: VoteView },
-  { icon: ShieldCheck, title: "Verified developers", copy: "200+ Castlewise-verified developers compete on preference match and market fit.", slug: "developers", View: DevView },
-  { icon: BellRing, title: "Member clarity", copy: "Real-time notifications so every member sees the exact same status and next step.", slug: "notices", View: NoticeView },
-  { icon: FileCheck2, title: "Compliance ready", copy: "Consultant access and GR-2026 checkpoints without losing digital transparency.", slug: "compliance", View: ComplyView },
+  {
+    icon: BellRing,
+    title: "Register",
+    copy: "Register your society and admin users on the platform.",
+    slug: "register",
+    View: (props: { still: boolean }) => <SimpleView title="Register" copy="Register your society and admin users on the platform." />,
+  },
+  {
+    icon: FileCheck2,
+    title: "Add all members",
+    copy: "Add member records and contact details so notices reach everyone.",
+    slug: "add-members",
+    View: (props: { still: boolean }) => <SimpleView title="Add all members" copy="Add member records and contact details so notices reach everyone." />,
+  },
+  {
+    icon: Vote,
+    title: "Take redevelopment consent, plan purchase to go ahead",
+    copy: "Run OTP-verified votes and capture consents needed to proceed.",
+    slug: "consent",
+    View: (props: { still: boolean }) => <SimpleView title="Take redevelopment consent, plan purchase to go ahead" copy="Run OTP-verified votes and capture consents needed to proceed." />,
+  },
 ];
 
 export function SolutionsContent() {

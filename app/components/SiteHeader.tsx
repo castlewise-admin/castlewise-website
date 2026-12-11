@@ -230,14 +230,14 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
 
           <div className="cw-header-actions">
             <Link
-              href="/contact"
+              href="https://platform.castlewise.in/pricing"
               className="cw-pill-btn cw-pill-btn--white cw-pill-btn--sm"
             >
               Register
               <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
             <ShimmerButton
-              href="https://platform.castlewise.in"
+              href="https://platform.castlewise.in/login"
               external
               variant="dark"
               size="sm"
