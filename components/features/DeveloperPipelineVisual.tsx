@@ -61,22 +61,7 @@ export function DeveloperPipelineVisual() {
             Every pursuit starts with a checked society dossier — and every delivery compounds your Castlewise Developer Rating.
           </p>
 
-          <div className="mt-7 grid grid-cols-2 gap-3">
-            {[
-              { value: 200, suffix: "+", label: "Verified societies" },
-              { value: 500, suffix: "+", label: "Tenders tracked" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-[14px] border border-white/10 bg-white/5 px-4 py-3.5"
-              >
-                <strong className="block font-[family-name:var(--font-display)] text-[1.65rem] tabular-nums text-white">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
-                </strong>
-                <span className="mt-1 block text-[0.75rem] font-medium text-white/60">{stat.label}</span>
-              </div>
-            ))}
-          </div>
+          
         </div>
 
         <div className="lg:col-span-7">
