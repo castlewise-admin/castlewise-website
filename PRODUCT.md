@@ -14,7 +14,7 @@ Secondary: RERA-registered developers seeking verified society tenders; PMCs/leg
 
 ## Product Purpose
 
-CastleWise is India's land-transaction lifecycle management platform for society redevelopment. It governs the path from society onboarding through consent, tendering, developer appointment, construction monitoring, and conveyance — pairing a digital portal with 14+ years of offline legal, technical, financial, and PMC capability.
+Castlewise is India's land-transaction lifecycle management platform for society redevelopment. It governs the path from society onboarding through consent, tendering, developer appointment, construction monitoring, and conveyance — pairing a digital portal with 14+ years of offline legal, technical, financial, and PMC capability.
 
 Success: societies complete redevelopment with transparent member mandates, leakage-free tenders, and auditable records; developers compete on verified opportunities with a compounding CDR credibility profile.
 
@@ -52,5 +52,5 @@ Clear, governed, member-first. Prefer concrete workflow language (consent, tende
 ## Brand commitments
 
 - Logo: `/castlewise-logo-final.png`
-- Accent: CastleWise cerulean (`#1692C4`) on warm architectural neutrals
-- Never present CastleWise as the developer of a society project
+- Accent: Castlewise cerulean (`#1692C4`) on warm architectural neutrals
+- Never present Castlewise as the developer of a society project

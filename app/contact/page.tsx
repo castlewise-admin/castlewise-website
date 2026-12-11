@@ -92,7 +92,7 @@ export default function ContactPage() {
               Contact
             </span>
             <h1>
-              Talk to <span style={{ color: "var(--cw-cyan)" }}>CastleWise.</span>
+              Talk to <span style={{ color: "var(--cw-cyan)" }}>Castlewise.</span>
             </h1>
             <p className="cw-page-lead">
               Your trusted partner through every stage of redevelopment. Register.
@@ -262,7 +262,7 @@ export default function ContactPage() {
             <div className="cw-surface-card relative overflow-hidden p-3">
               <div className="relative overflow-hidden rounded-[18px]">
                 <iframe
-                  title="CastleWise Pune Office Map"
+                  title="Castlewise Pune Office Map"
                   src="https://www.google.com/maps?q=Shree+Vidyanand+Terraces+Society,+Dr+Ketkar+Rd,+Erandwane,+Pune,+Maharashtra+411004&output=embed"
                   className="block h-[380px] w-full border-0 md:h-[440px]"
                   loading="lazy"

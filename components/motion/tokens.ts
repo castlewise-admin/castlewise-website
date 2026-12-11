@@ -1,4 +1,4 @@
-/** CastleWise motion tokens — better-motion + project easing. */
+/** Castlewise motion tokens — better-motion + project easing. */
 export const easeOut = [0.23, 1, 0.32, 1] as const;
 export const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 

@@ -58,7 +58,7 @@ const LIFECYCLE_STAGES = [
     title: "Leakage-free e-tendering with verified developers",
     copy: "Receive bids exclusively from RERA-verified, financially vetted developers in one normalised side-by-side matrix.",
     items: [
-      "Reach CastleWise-verified RERA developers",
+      "Reach Castlewise-verified RERA developers",
       "Maker-checker bid opening with zero backchannels",
       "Instant carpet bonus, corpus & transit rent comparison",
     ],

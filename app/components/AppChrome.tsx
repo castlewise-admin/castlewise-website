@@ -9,18 +9,18 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 const PAGE_TITLES: Record<string, string> = {
-  "/": "CastleWise — Redevelopment portal",
-  "/for-society": "CastleWise — For societies",
-  "/for-developer": "CastleWise — For developers",
-  "/events": "CastleWise — Events",
-  "/solutions": "CastleWise — Solutions",
-  "/plans": "CastleWise — Plans",
-  "/contact": "CastleWise — Contact",
+  "/": "Castlewise — Redevelopment portal",
+  "/for-society": "Castlewise — For societies",
+  "/for-developer": "Castlewise — For developers",
+  "/events": "Castlewise — Events",
+  "/solutions": "Castlewise — Solutions",
+  "/plans": "Castlewise — Plans",
+  "/contact": "Castlewise — Contact",
 };
 
 export function AppChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const title = PAGE_TITLES[pathname] ?? "CastleWise — Redevelopment portal";
+  const title = PAGE_TITLES[pathname] ?? "Castlewise — Redevelopment portal";
 
   return (
     <MotionConfig reducedMotion="user">

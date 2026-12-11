@@ -44,7 +44,7 @@ const tracks = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Isometric tower: floors on CastleWise are built, the rest are ghosts */
+/* Isometric tower: floors on Castlewise are built, the rest are ghosts */
 /* ------------------------------------------------------------------ */
 const p = (x: number, y: number, z: number) => `${190 + (x - y) * 0.866},${225 + (x + y) * 0.5 - z}`;
 const poly = (...pts: [number, number, number][]) => pts.map((v) => p(...v)).join(" ");
@@ -65,7 +65,7 @@ function Box({ x, y, z, w, d, h, ghost = false }: { x: number; y: number; z: num
 
 function Tower({ covers, still }: { covers: number[]; still: boolean }) {
   return (
-    <svg viewBox="40 20 420 350" className="w-full" role="img" aria-label={`Stages on CastleWise: ${covers.map((i) => stages[i]).join(", ")}`}>
+    <svg viewBox="40 20 420 350" className="w-full" role="img" aria-label={`Stages on Castlewise: ${covers.map((i) => stages[i]).join(", ")}`}>
       <Box x={-20} y={-20} z={0} w={170} d={140} h={12} />
       {stages.map((name, i) => {
         const z = 12 + i * 36;
@@ -89,7 +89,7 @@ function Tower({ covers, still }: { covers: number[]; still: boolean }) {
             </motion.g>
             <line x1={lx + 8} y1={ly} x2={lx + 30} y2={ly} stroke={on ? CYAN : tone(45)} strokeWidth={1.2} strokeDasharray={on ? undefined : "3 3"} />
             <text x={lx + 38} y={ly - 1} fontSize={12} fontWeight={700} fill={on ? tone(100, "black") : tone(55, "black")}>{name}</text>
-            <text x={lx + 38} y={ly + 11} fontSize={9.5} fill={on ? CYAN : tone(50, "black")}>{on ? "On CastleWise" : "Your consultant"}</text>
+            <text x={lx + 38} y={ly + 11} fontSize={9.5} fill={on ? CYAN : tone(50, "black")}>{on ? "On Castlewise" : "Your consultant"}</text>
           </g>
         );
       })}
@@ -253,7 +253,7 @@ const console_ = [
   { icon: Gavel, title: "Structured tendering", copy: "SOP workflows from society listing to floated tenders — no ad-hoc WhatsApp trails.", slug: "tenders", View: TenderView },
   { icon: FileLock2, title: "Document vault", copy: "Secure storage with maker-checker controls so every offer and notice leaves an audit trail.", slug: "vault", View: VaultView },
   { icon: Vote, title: "Secured OTP e-voting", copy: "OTP-backed member votes with clear ≥51% mandates on every key milestone.", slug: "voting", View: VoteView },
-  { icon: ShieldCheck, title: "Verified developers", copy: "200+ CastleWise-verified developers compete on preference match and market fit.", slug: "developers", View: DevView },
+  { icon: ShieldCheck, title: "Verified developers", copy: "200+ Castlewise-verified developers compete on preference match and market fit.", slug: "developers", View: DevView },
   { icon: BellRing, title: "Member clarity", copy: "Real-time notifications so every member sees the exact same status and next step.", slug: "notices", View: NoticeView },
   { icon: FileCheck2, title: "Compliance ready", copy: "Consultant access and GR-2026 checkpoints without losing digital transparency.", slug: "compliance", View: ComplyView },
 ];
@@ -336,7 +336,7 @@ export function SolutionsContent() {
                 <figcaption className="relative flex flex-wrap justify-between gap-2 text-xs font-semibold">
                   <span>Your redevelopment, floor by floor</span>
                   <span className="inline-flex items-center gap-4" style={{ color: "var(--cw-muted)" }}>
-                    <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm" style={{ background: tone(65) }} />On CastleWise</span>
+                    <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm" style={{ background: tone(65) }} />On Castlewise</span>
                     <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm border border-dashed" style={{ borderColor: tone(60) }} />Your consultant</span>
                   </span>
                 </figcaption>

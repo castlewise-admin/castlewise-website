@@ -11,12 +11,12 @@ type AppWindowProps = {
 };
 
 /**
- * Desktop app window shell for every CastleWise marketing page.
+ * Desktop app window shell for every Castlewise marketing page.
  * Rounded corners, traffic lights, optional title + toolbar — stageshow chrome geometry.
  */
 export function AppWindow({
   children,
-  title = "CastleWise — Redevelopment portal",
+  title = "Castlewise — Redevelopment portal",
   toolbar,
 }: AppWindowProps) {
   const reduceMotion = useReducedMotion();

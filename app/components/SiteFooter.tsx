@@ -12,7 +12,7 @@ export function SiteFooter() {
             <div className="max-w-xl">
               <span className="cw-navy-cta-kicker">
                 <Sparkles size={13} aria-hidden="true" />
-                See what&apos;s waiting inside the CastleWise Portal
+                See what&apos;s waiting inside the Castlewise Portal
               </span>
               <h2>Ready to put your society or developer profile on the portal?</h2>
               <p className="cw-navy-cta-sub">
@@ -68,16 +68,16 @@ export function SiteFooter() {
         <div className="wrap">
           <div className="cw-footer-grid">
             <div className="cw-footer-brand">
-              <Link href="/" aria-label="CastleWise home">
+              <Link href="/" aria-label="Castlewise home">
                 <img
                   src="/castlewise-logo-final.png"
-                  alt="CastleWise"
+                  alt="Castlewise"
                   width={136}
                   height={36}
                 />
               </Link>
               <p className="cw-footer-desc">
-                GR-compliant redevelopment for 2026. CastleWise facilitates
+                GR-compliant redevelopment for 2026. Castlewise facilitates
                 tendering and acts as PMC only when members appoint it. It is
                 not the developer.
               </p>
@@ -119,7 +119,7 @@ export function SiteFooter() {
           </div>
 
           <div className="cw-footer-bottom">
-            <span>© 2026 CastleWise. All rights reserved.</span>
+            <span>© 2026 Castlewise. All rights reserved.</span>
             <span className="cw-portal-online">
               <span className="cw-portal-online-dot" aria-hidden="true" />
               Portal online

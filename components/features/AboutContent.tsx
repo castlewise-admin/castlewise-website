@@ -16,7 +16,7 @@ const principles = [
   {
     icon: ShieldCheck,
     title: "Facilitator, never the developer",
-    copy: "CastleWise facilitates transparent tendering and acts as PMC only when society members appoint it. We never take a developer stake.",
+    copy: "Castlewise facilitates transparent tendering and acts as PMC only when society members appoint it. We never take a developer stake.",
   },
   {
     icon: CheckCircle2,
@@ -47,13 +47,13 @@ export function AboutContent() {
           <Reveal>
             <span className="cw-eyebrow">
               <span className="cw-eyebrow-dot" aria-hidden="true" />
-              About CastleWise
+              About Castlewise
             </span>
             <h1>
               Fourteen years of delivery, <span style={{ color: "var(--cw-cyan)" }}>governed online.</span>
             </h1>
             <p className="cw-page-lead">
-              CastleWise is India&apos;s Land Transaction Lifecycle Management
+              Castlewise is India&apos;s Land Transaction Lifecycle Management
               platform — uniting legal, technical, financial, and PMC capability
               with a transparent GR-2026 digital portal.
             </p>

@@ -395,7 +395,7 @@ function StarBadgeScene({ reduce }: { reduce: boolean | null }) {
 
 function CdrScene({ reduce }: { reduce: boolean | null }) {
   return (
-    <SceneShell label="CastleWise Developer Rating">
+    <SceneShell label="Castlewise Developer Rating">
       <div className="cw-cap-scene__cdr">
         <motion.div
           className="cw-cap-scene__gauge"

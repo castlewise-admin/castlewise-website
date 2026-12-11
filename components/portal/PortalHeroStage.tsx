@@ -10,7 +10,7 @@ export function PortalHeroStage() {
   return (
     <motion.div
       className="cw-portal-stage"
-      aria-label="CastleWise ecosystem preview"
+      aria-label="Castlewise ecosystem preview"
       initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: duration.medium, delay: 0.08, ease: easeOut }}

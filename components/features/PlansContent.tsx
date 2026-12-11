@@ -124,7 +124,7 @@ export function PlansContent() {
 
           <Reveal delay={0.1}>
             <p className="mt-6 text-sm" style={{ color: "var(--cw-muted)" }}>
-              Ultra is also available to societies on any CastleWise offline plan.
+              Ultra is also available to societies on any Castlewise offline plan.
               Offline Silver–Diamond fees are presented separately based on
               engagement scope. Payments processed via Razorpay.
             </p>

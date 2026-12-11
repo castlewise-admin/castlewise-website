@@ -22,16 +22,16 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "CastleWise — Governed Redevelopment Portal for Housing Societies",
+  title: "Castlewise — Governed Redevelopment Portal for Housing Societies",
   description:
     "GR-compliant redevelopment for 2026. Redevelopment made faster, simpler, and transparent for housing societies.",
   metadataBase: new URL("https://www.castlewise.in"),
   openGraph: {
-    title: "CastleWise — Governed Redevelopment Portal for Housing Societies",
+    title: "Castlewise — Governed Redevelopment Portal for Housing Societies",
     description:
       "14+ years of redevelopment expertise plus a governed online portal for societies and verified developers.",
     url: "https://www.castlewise.in",
-    siteName: "CastleWise",
+    siteName: "Castlewise",
     type: "website",
   },
 };

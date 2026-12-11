@@ -4,7 +4,7 @@
   color-scheme: light;
 
   /*
-   * Logo-locked CastleWise palette
+   * Logo-locked Castlewise palette
    * Wordmark navy #182460 · crown/emblem cyan #0CA7D5 · metallic silver #D8DCE4
    */
   --cw-ground: #FFFFFF;
@@ -770,7 +770,7 @@ textarea:focus-visible {
 }
 
 /* ============================================================
-   CastleWise Portal AnimatedBeam Architecture Section
+   Castlewise Portal AnimatedBeam Architecture Section
    ============================================================ */
 .cw-beam-card {
   background: var(--cw-surface);

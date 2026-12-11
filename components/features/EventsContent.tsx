@@ -74,9 +74,9 @@ const EVENTS: EventItem[] = [
     summary:
       "A focused summit for housing societies and apartments ready to adopt a digital, compliant, and transparent path to redevelopment.",
     description:
-      "Join CastleWise and the Pune District Co-op Housing Society and Apartment Federation for an evening on end-to-end digital redevelopment — from society onboarding and tendering to voting, project tracking, and GR-2026 compliance.",
+      "Join Castlewise and the Pune District Co-op Housing Society and Apartment Federation for an evening on end-to-end digital redevelopment — from society onboarding and tendering to voting, project tracking, and GR-2026 compliance.",
     highlight:
-      "See a live demo of the CastleWise portal covering society onboarding, tendering and offers, voting and approvals, project tracking, documents and compliance, and verified developers.",
+      "See a live demo of the Castlewise portal covering society onboarding, tendering and offers, voting and approvals, project tracking, documents and compliance, and verified developers.",
     offers: [
       { icon: MonitorPlay, label: "Live portal demo" },
       { icon: Layers, label: "End-to-end digital process" },
@@ -103,7 +103,7 @@ const EVENTS: EventItem[] = [
   },
   {
     id: "redevelopment-expo-2026",
-    title: "CastleWise Redevelopment Expo 2026",
+    title: "Castlewise Redevelopment Expo 2026",
     tagline: "Ideas | Experts | Solutions",
     end: "2026-11-01T18:00:00+05:30",
     date: "31 Oct & 1 Nov 2026",
@@ -117,9 +117,9 @@ const EVENTS: EventItem[] = [
     summary:
       "A two-day expo for housing societies to explore opportunities, meet verified developers, and connect with the right redevelopment stakeholders.",
     description:
-      "CastleWise brings societies, developers, landowners, investors, and industry experts into one venue — with knowledge sessions and a live demonstration of the online portal that keeps every deal transparent.",
+      "Castlewise brings societies, developers, landowners, investors, and industry experts into one venue — with knowledge sessions and a live demonstration of the online portal that keeps every deal transparent.",
     highlight:
-      "Experience the live CastleWise Online Portal demo on stage and see how societies, developers, landowners, investors, and experts work from one governed platform.",
+      "Experience the live Castlewise Online Portal demo on stage and see how societies, developers, landowners, investors, and experts work from one governed platform.",
     offers: [
       { icon: Users, label: "Meet developers" },
       { icon: Network, label: "Connect with experts" },
@@ -132,7 +132,7 @@ const EVENTS: EventItem[] = [
     closing: "Let's build a brighter future together.",
     poster: {
       src: "/images/event/expo.png",
-      alt: "CastleWise Redevelopment Expo 2026 poster — 31 October and 1 November 2026 at Town Hall PCMC, stall 13",
+      alt: "Castlewise Redevelopment Expo 2026 poster — 31 October and 1 November 2026 at Town Hall PCMC, stall 13",
       width: 1193,
       height: 1599,
     },
@@ -484,7 +484,7 @@ function DetailsModal({
               <Fact icon={Clock} label="Time" value={ev.time} />
               <Fact icon={MapPin} label="Venue" value={ev.venue} sub={ev.venueDetail} />
               {ev.stall ? (
-                <Fact icon={Store} label="Visit CastleWise" value={`Stall No. ${ev.stall}`} />
+                <Fact icon={Store} label="Visit Castlewise" value={`Stall No. ${ev.stall}`} />
               ) : (
                 <Fact
                   icon={CheckCircle2}
@@ -542,7 +542,7 @@ function DetailsModal({
                   {ev.closing}
                 </p>
                 <p className="mt-0.5 text-xs" style={{ color: "var(--cw-muted)" }}>
-                  Team CastleWise
+                  Team Castlewise
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -679,7 +679,7 @@ export function EventsContent() {
             </h1>
             <p className="cw-page-lead">
               Meet societies, verified developers, landowners, investors and experts — and see the
-              CastleWise portal live.
+              Castlewise portal live.
             </p>
           </Reveal>
         </div>

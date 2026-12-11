@@ -65,7 +65,7 @@ const features = [
     title: "Market analysis",
     tag: "Diligence",
     scene: "market" as const,
-    copy: "Catchment benchmarks, pricing signals, and demand data compiled by the CastleWise research desk.",
+    copy: "Catchment benchmarks, pricing signals, and demand data compiled by the Castlewise research desk.",
   },
   {
     icon: Network,
@@ -111,7 +111,7 @@ const pillars = [
   {
     icon: Star,
     title: "CDR rating",
-    copy: "Your CastleWise Developer Rating compounds with every verified delivery.",
+    copy: "Your Castlewise Developer Rating compounds with every verified delivery.",
   },
 ];
 
@@ -169,7 +169,7 @@ export function ForDeveloperContent() {
                 <div className="lg:col-span-6">
                   <h2 className="text-3xl leading-tight">Societies come to you. Deals close faster.</h2>
                   <p className="mt-4 leading-7" style={{ color: "var(--cw-body)" }}>
-                    Every society on CastleWise has completed consent groundwork
+                    Every society on Castlewise has completed consent groundwork
                     and is actively evaluating redevelopment partners. Bid on
                     verified opportunities — not cold leads.
                   </p>
@@ -234,7 +234,7 @@ export function ForDeveloperContent() {
             <h2>
               Verified means <span style={{ color: "var(--cw-cyan)" }}>verified</span>
             </h2>
-            <p>CastleWise vets developers before they view a single tender.</p>
+            <p>Castlewise vets developers before they view a single tender.</p>
           </Reveal>
           <Reveal>
             <div className="cw-pillar-strip">

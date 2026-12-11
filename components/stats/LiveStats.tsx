@@ -71,7 +71,7 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
       ]
         .filter(Boolean)
         .join(" ")}
-      aria-label="CastleWise live portal figures"
+      aria-label="Castlewise live portal figures"
       data-ready={ready ? "true" : "false"}
     >
       <div className="wrap cw-live-stats__inner">
@@ -88,7 +88,7 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
           </span>
 
           <h2>
-            Numbers from the <span>CastleWise</span> platform
+            Numbers from the <span>Castlewise</span> platform
           </h2>
 
           <p>A growing ecosystem for India&apos;s redevelopment journey.</p>

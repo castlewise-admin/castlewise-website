@@ -93,10 +93,10 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
       className={`cw-header${isWindow ? " cw-header--window" : ""}${scrolled && !isWindow ? " is-scrolled" : ""}`}
     >
       <div className="wrap cw-header-inner">
-        <Link href="/" className="cw-brand" aria-label="CastleWise home">
+        <Link href="/" className="cw-brand" aria-label="Castlewise home">
           <img
             src="/castlewise-logo-final.png"
-            alt="CastleWise"
+            alt="Castlewise"
             width={152}
             height={40}
           />

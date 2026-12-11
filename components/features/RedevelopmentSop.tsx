@@ -42,7 +42,7 @@ type SopStep = {
   icon: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
 };
 
-/** Exact CastleWise portal SOP sequence (society dashboard rail). */
+/** Exact Castlewise portal SOP sequence (society dashboard rail). */
 const SOP_STEPS: SopStep[] = [
   {
     id: "registration",
@@ -97,7 +97,7 @@ const SOP_STEPS: SopStep[] = [
     title: "Float Tender",
     status: "Completed",
     statusTone: "done",
-    copy: "The tender is floated to CastleWise-verified developers on a level field — no leakage, no side channels.",
+    copy: "The tender is floated to Castlewise-verified developers on a level field — no leakage, no side channels.",
     icon: Megaphone,
   },
   {
@@ -192,7 +192,7 @@ export function RedevelopmentSop() {
               <span style={{ color: "var(--cw-cyan)" }}>exactly as on the portal.</span>
             </h2>
             <p>
-              The same nine governed checkpoints societies follow inside CastleWise —
+              The same nine governed checkpoints societies follow inside Castlewise —
               from registration to developer appointment — presented with clearer
               hierarchy and motion.
             </p>

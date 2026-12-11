@@ -58,7 +58,7 @@ export function DeveloperPipelineVisual() {
           </div>
           <h3 className="text-[1.55rem] text-white">Win on verified merit</h3>
           <p className="mt-2 max-w-[38ch] text-[0.95rem] leading-relaxed text-white/72">
-            Every pursuit starts with a checked society dossier — and every delivery compounds your CastleWise Developer Rating.
+            Every pursuit starts with a checked society dossier — and every delivery compounds your Castlewise Developer Rating.
           </p>
 
           <div className="mt-7 grid grid-cols-2 gap-3">

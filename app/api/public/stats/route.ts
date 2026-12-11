@@ -20,7 +20,7 @@ export async function GET() {
       cache: "no-store",
       headers: {
         Accept: "application/json",
-        "User-Agent": "CastleWiseWebsite/1.0",
+        "User-Agent": "CastlewiseWebsite/1.0",
       },
     });
 

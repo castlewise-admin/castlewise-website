@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react";
 type BorderBeamProps = {
   children?: ReactNode;
   className?: string;
-  /** Beam color — defaults to CastleWise cyan */
+  /** Beam color — defaults to Castlewise cyan */
   color?: string;
   durationSec?: number;
   size?: number;

@@ -40,7 +40,7 @@ const CONTEXT_BLOCKS: ContextBlock[] = [
 
 const HERO_FLOORS = [0.65, 1.18, 1.71, 2.24, 2.77, 3.3, 3.83];
 
-function CastleWiseCampusScene() {
+function CastlewiseCampusScene() {
   const campusRef = React.useRef<THREE.Group>(null);
   const scanRingRef = React.useRef<THREE.Mesh>(null);
   const crownRef = React.useRef<THREE.Group>(null);
@@ -79,7 +79,7 @@ function CastleWiseCampusScene() {
       {/* Architectural Site Base Grid */}
       <gridHelper args={[14, 22, "#D9D6CD", "#EAE7DF"]} position={[0, 0.01, 0]} />
 
-      {/* Central Redevelopment Plot Podium (CastleWise Highlighted Parcel) */}
+      {/* Central Redevelopment Plot Podium (Castlewise Highlighted Parcel) */}
       <mesh position={[0, 0.16, 0]}>
         <boxGeometry args={[2.95, 0.32, 2.55]} />
         <meshStandardMaterial color="#FFFFFF" roughness={0.5} />
@@ -194,13 +194,13 @@ export function CityGridHero() {
             <ambientLight intensity={1.1} />
             <directionalLight position={[7, 12, 6]} intensity={1.15} color="#ffffff" />
             <directionalLight position={[-6, 6, -5]} intensity={0.5} color="#d6eef8" />
-            <CastleWiseCampusScene />
+            <CastlewiseCampusScene />
           </Canvas>
         ) : null}
         <div className="cw-hero-3d-fade" aria-hidden="true" />
       </div>
 
-      {/* Floating Portal Context Badges (connecting 3D redevelopment to the CastleWise Portal) */}
+      {/* Floating Portal Context Badges (connecting 3D redevelopment to the Castlewise Portal) */}
       <motion.div
         className="cw-hero-hud cw-hero-hud--top"
         initial={reduceMotion ? false : { opacity: 0, y: 10 }}

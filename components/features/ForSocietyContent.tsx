@@ -10,7 +10,7 @@ const core = [
   {
     icon: BadgeCheck,
     title: "Verified developers",
-    copy: "Only CastleWise-verified developers can participate in your tender — vetted for delivery record, financials, and RERA compliance.",
+    copy: "Only Castlewise-verified developers can participate in your tender — vetted for delivery record, financials, and RERA compliance.",
   },
   {
     icon: Smile,
@@ -36,7 +36,7 @@ const features: { icon: typeof BellRing; title: string; tag: string; scene: Scen
   { icon: GitCompareArrows, title: "Normalised offer comparison", tag: "Records", scene: "comparison", copy: "Comparative statements make it simple to evaluate developer offers on carpet bonus, corpus, rent, and risk." },
   { icon: ListChecks, title: "Member partition", tag: "Members", scene: "partition", copy: "Segment members by flat, wing, or consent status so notices and votes reach the exact right group." },
   { icon: Star, title: "Star Developer badges", tag: "Credibility", scene: "star-badge", copy: "Shortlist proven performers with verified handover records and transparent past project delivery." },
-  { icon: ShieldCheck, title: "CastleWise Developer Rating (CDR)", tag: "Credibility", scene: "cdr", copy: "An independent rating built from verified project outcomes, timelines, and member feedback." },
+  { icon: ShieldCheck, title: "Castlewise Developer Rating (CDR)", tag: "Credibility", scene: "cdr", copy: "An independent rating built from verified project outcomes, timelines, and member feedback." },
 ];
 
 const stages = [
@@ -414,7 +414,7 @@ export function ForSocietyContent() {
             Redevelopment your <span style={{ color: "var(--cw-cyan)" }}>members can trust.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 md:text-lg md:leading-8">
-            CastleWise gives your society a governed, transparent path from initial enquiry to new-building conveyance, with verified developers and full member participation at every step.
+            Castlewise gives your society a governed, transparent path from initial enquiry to new-building conveyance, with verified developers and full member participation at every step.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="lg">
