@@ -152,7 +152,7 @@ export function CastlewiseHome() {
             </div> */}
 
           </div>
-          <div className="mt-12 lg:mt-20 ml-16">
+          <div className="mt-10" >
 
             <PortalHeroStage />
           </div>
