@@ -15,7 +15,9 @@ export function PortalHeroStage() {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: duration.medium, delay: 0.08, ease: easeOut }}
     >
-      <EcosystemOrbit />
+      <div style={{ transform: "scale(1.30)", transformOrigin: "center" }}>
+        <EcosystemOrbit />
+      </div>
     </motion.div>
   );
 }
