@@ -73,7 +73,7 @@ const SOP_STEPS: SopStep[] = [
   },
   {
     id: "plan-purchase",
-    title: "Plan purchase to go ahead",
+    title: "Plan purchase",
     status: "Step 05",
     statusTone: "next",
     copy: "Choose the suitable plan and move ahead with the next stage of your society's redevelopment journey.",
