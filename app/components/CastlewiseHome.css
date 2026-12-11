@@ -21,7 +21,8 @@
 
 .cw-hero--window {
   min-height: calc(100svh - 38px - 58px - (var(--cw-window-inset, 1.35rem) * 2));
-  padding: clamp(1.75rem, 3.2vw, 2.85rem) 0 clamp(2.4rem, 4vw, 3.5rem);
+  /* reduced top padding to tighten space above the hero content */
+  padding: clamp(1rem, 2.2vw, 1.5rem) 0 clamp(2.4rem, 4vw, 3.5rem);
 }
 
 .cw-hero-grid {

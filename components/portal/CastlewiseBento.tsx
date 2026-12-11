@@ -202,7 +202,6 @@ function ColumnChart({ data, label }: { data: Datum; label: string }) {
 
 type StatKind = "ring" | "gauge" | "wave" | "blocks";
 
-/** Developer stats: one chart style per card, same value shown four ways. */
 function StatChart({ kind, value, label }: { kind: StatKind; value: number; label: string }) {
   const play = useLoop();
   const reduce = useReducedMotion();
@@ -262,7 +261,6 @@ function StatChart({ kind, value, label }: { kind: StatKind; value: number; labe
 const STAT_KINDS: readonly StatKind[] = ["ring", "gauge", "wave", "blocks"];
 const SOCIETY_CHARTS = [RadialChart, StarChart, ColumnChart] as const;
 
-/** A different idle movement for each developer feature icon. */
 const ICON_MOTIONS: TargetAndTransition[] = [
   { y: [0, -5, 0] },
   { x: [0, 5, 0] },
