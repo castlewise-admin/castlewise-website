@@ -92,7 +92,7 @@ const SOP_STEPS: SopStep[] = [
     copy: "Statutory intimation notices go out to Castlewise verified developers — logged, versioned, and auditable.",
     icon: MailPlus,
   },
-  {
+  { 
     id: "float-tender",
     title: "Float Tender",
     status: "Completed",

@@ -171,7 +171,7 @@ export function CastlewiseHome() {
                   <Vote size={14} />
                 </span>
                 <div>
-                  <strong>OTP e-voting</strong>
+                  <strong>Secured OTP e-voting</strong>
                   <span>Auditable GR consent</span>
                 </div>
               </div>

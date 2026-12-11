@@ -280,9 +280,16 @@ export function CastlewiseBento() {
   const href = tab === "society" ? "/for-society" : "/for-developer";
   const { data: liveStats } = usePublicStats();
   const landLabel = liveStats?.areaOfOpportunity || formatLandSize(liveStats?.builtUpArea ?? 0).label;
-  const landscapeStats = stats.map((item) =>
-    item[1] === "Land opportunity" ? ([item[0], item[1], landLabel, item[3], item[4]] as const) : item,
-  );
+  const landscapeStats = stats.map((item) => {
+    if (item[1] === "Land opportunity") {
+      return ([item[0], item[1], landLabel, item[3], item[4]] as const);
+    }
+    if (item[1] === "Registered societies") {
+      const countLabel = liveStats ? `${liveStats.societyCount.toLocaleString()}+` : item[2];
+      return ([item[0], item[1], countLabel, item[3], item[4]] as const);
+    }
+    return item;
+  });
 
   return (
     <section
