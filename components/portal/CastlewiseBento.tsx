@@ -285,7 +285,7 @@ export function CastlewiseBento() {
       return ([item[0], item[1], landLabel, item[3], item[4]] as const);
     }
     if (item[1] === "Registered societies") {
-      const countLabel = liveStats ? `${liveStats.societyCount.toLocaleString()}+` : item[2];
+      const countLabel = liveStats ? `${liveStats.societyCount.toLocaleString()}` : item[2];
       return ([item[0], item[1], countLabel, item[3], item[4]] as const);
     }
     return item;
