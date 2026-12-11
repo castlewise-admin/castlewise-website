@@ -29,7 +29,7 @@ type Scene = "notifications" | "workflows" | "voting" | "tendering" | "vault" | 
 const features: { icon: typeof BellRing; title: string; tag: string; scene: Scene; copy: string }[] = [
   { icon: BellRing, title: "Notifications to all", tag: "Members", scene: "notifications", copy: "Every tender update, vote deadline, and document release reaches all members instantly." },
   { icon: Landmark, title: "GR-2026 compliant workflows", tag: "Governance", scene: "workflows", copy: "Aligned to the Maharashtra redevelopment framework — 51% consent thresholds, officer attendance, and open inspection rights." },
-  { icon: Vote, title: "Secured OTP e-voting", tag: "Governance", scene: "voting", copy: "6-digit OTP member voting with auditable records and clear ≥51% mandates on every major decision." },
+  { icon: Vote, title: "Secured OTP e-voting", tag: "Governance", scene: "voting", copy: "Encrypted, secured e-Voting from anywhere." },
   { icon: Scale, title: "Leakage-free tendering", tag: "Governance", scene: "tendering", copy: "Offers evaluated side by side on a level field — every clause and number visible to authorised members." },
   { icon: FileLock2, title: "Versioned document vault", tag: "Records", scene: "vault", copy: "Agreements, plans, NOCs, and sanction letters stored with maker-checker controls and full access logs." },
   { icon: UserPlus, title: "Bring your own consultant", tag: "Team", scene: "consultant", copy: "Invite your trusted PMC or legal adviser into the workspace with role-based permissions." },

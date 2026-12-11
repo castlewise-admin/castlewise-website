@@ -89,7 +89,7 @@ const SOP_STEPS: SopStep[] = [
     title: "Intimation Notice",
     status: "Completed",
     statusTone: "done",
-    copy: "Statutory intimation notices go out to members and invited parties — logged, versioned, and auditable.",
+    copy: "Statutory intimation notices go out to Castlewise verified developers — logged, versioned, and auditable.",
     icon: MailPlus,
   },
   {
@@ -105,7 +105,7 @@ const SOP_STEPS: SopStep[] = [
     title: "Voting",
     status: "Completed",
     statusTone: "done",
-    copy: "OTP-secured member e-voting with live ≥51% GR-2026 quorum tracking on the appointment mandate.",
+    copy: "Encrypted, secured member e-Voting with live ≥67% GR-2026 quorum tracking on the appointment mandate.",
     icon: Vote,
   },
   {

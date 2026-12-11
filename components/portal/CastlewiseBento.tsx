@@ -76,8 +76,8 @@ const societyCards = [
 const stats = [
   [Building2, "Registered societies", "1,240+", "+12% this month", 78],
   [MapPin, "Land opportunity", "", "Total listed plot land", 64],
-  [Handshake, "Closed deals", "380+", "Completed", 86],
-  [Gavel, "Tenders floated", "450+", "Active", 72],
+  [Handshake, "Closed deals", "In Progress", "Completed", 0],
+  [Gavel, "Tenders floated", "In Progress", "Active", 0],
 ] as const;
 
 const developerFeatures = [

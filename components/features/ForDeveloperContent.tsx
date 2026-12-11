@@ -37,7 +37,7 @@ const features = [
     title: "Opportunity pipelines",
     tag: "Deal flow",
     scene: "pipeline" as const,
-    copy: "A live pipeline of society redevelopment mandates matched to your capacity, geography, and asset class.",
+    copy: "A live pipeline of society redevelopment & land acquisition mandates.",
   },
   {
     icon: MapPin,
@@ -72,7 +72,7 @@ const features = [
     title: "Network beyond cities",
     tag: "Network",
     scene: "network" as const,
-    copy: "Connect with societies, PMCs, and channel partners across regions through one governed network.",
+    copy: "Connect with societies, landowners and channel partners.",
   },
   {
     icon: UserCheck,
@@ -135,13 +135,10 @@ export function ForDeveloperContent() {
               For verified developers
             </span>
             <h1>
-              Win redevelopment deals <span style={{ color: "var(--cw-cyan)" }}>on merit.</span>
+              Win business deals <span style={{ color: "var(--cw-cyan)" }}>on merit.</span>
             </h1>
             <p className="cw-page-lead">
-              CastleWise connects RERA-verified developers with housing societies
-              actively evaluating redevelopment — with leakage-free tenders,
-              qualified leads, and a CDR profile that builds trust before the
-              first meeting.
+            Castlewise connects RERA-verified developers with business opportunities actively evaluating redevelopment, land acquisitions — with leakage-free tenders, qualified leads, and a CDR profile that builds trust before the first meeting.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="lg">
@@ -224,8 +221,8 @@ export function ForDeveloperContent() {
         <div className="wrap">
           <DeveloperToolkit
             id="developer-toolkit"
-            heading="Ten tools for winning redevelopment"
-            lead="Everything a developer needs to find, qualify, bid, and deliver society redevelopment."
+            heading="Ten tools for winning business opportunity"
+            lead="Everything a developer needs to find, qualify, bid, and deliver society redevelopment & land acquisition opportunities."
             items={features}
           />
         </div>

@@ -32,7 +32,7 @@ const METRICS: Metric[] = [
     label: "Verified developers",
     tone: "cyan",
     icon: "/Icon/developer-icon-animated.svg",
-    badge: "hard-hat",
+    badge: "verified",
   },
   {
     key: "societyMemberCount",
@@ -118,9 +118,10 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
                     <path d="M4 21V4h12v17M16 10h4v11M8 8h2m3 0h-1M8 12h2m3 0h-1M8 16h2m3 0h-1M10 21v-3h3v3" />
                   </svg>
                 )}
-                {metric.badge === "hard-hat" && (
+                {metric.badge === "verified" && (
                   <svg viewBox="0 0 24 24">
-                    <path d="M3 18h18M5 18v-4a7 7 0 0 1 14 0v4M12 7V4m-4 8V9m8 3V9" />
+                    <path d="M12 2.5l2.4 1.4 2.8-.1 1.1 2.6 2.3 1.6-.6 2.8.6 2.8-2.3 1.6-1.1 2.6-2.8-.1L12 21.5l-2.4-1.4-2.8.1-1.1-2.6-2.3-1.6.6-2.8-.6-2.8 2.3-1.6 1.1-2.6 2.8.1L12 2.5Z" />
+                    <path d="m8.5 12 2.3 2.3 4.8-4.8" />
                   </svg>
                 )}
                 {metric.badge === "users" && (

@@ -23,7 +23,7 @@ const tone = (pct: number, base = "white") => `color-mix(in srgb, var(--cw-cyan)
 const CYAN = "var(--cw-cyan)";
 const CYCLE = 6; // seconds each console view stays open
 
-const proof = ["200+ verified developers", "≥51% member mandates", "OTP-backed e-voting", "GR-2026 checkpoints"];
+const proof = ["200+ verified developers", "≥67% member mandates", "Encrypted, secured member e-Voting", "GR-2026 checkpoints"];
 const stages = ["Initiation", "Consultation", "Tendering", "Appointment", "Completion"];
 
 const tracks = [

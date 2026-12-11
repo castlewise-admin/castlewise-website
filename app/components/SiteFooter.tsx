@@ -17,7 +17,7 @@ export function SiteFooter() {
               <h2>Ready to put your society or developer profile on the portal?</h2>
               <p className="cw-navy-cta-sub">
                 Unlock live redevelopment tenders, verified CDR scorecards,
-                OTP-secured member voting, and GR-2026 document vaults in minutes.
+                Encrypted, secured member e-Voting, and GR-2026 document vaults in minutes.
               </p>
               <ul className="cw-navy-cta-checks">
                 <li>
@@ -30,7 +30,7 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Secure OTP member e-voting</span>
+                  <span>Encrypted, secured member e-Voting</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} aria-hidden="true" />

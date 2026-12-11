@@ -233,7 +233,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               href="/contact"
               className="cw-pill-btn cw-pill-btn--white cw-pill-btn--sm"
             >
-              Enquiry
+              Register
               <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
             </Link>
             <ShimmerButton
@@ -242,7 +242,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               variant="dark"
               size="sm"
             >
-              Open portal
+              Login
               <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
             </ShimmerButton>
           </div>
