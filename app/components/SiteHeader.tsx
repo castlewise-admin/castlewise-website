@@ -289,12 +289,12 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               <Link href="/plans" className={pathname === "/plans" ? "is-active" : undefined}>Plans</Link>
               <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined}>Contact</Link>
             </div>
-            <div className="cw-mobile-actions">
+            {/* <div className="cw-mobile-actions">
               <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="md">
                 Open portal
                 <ArrowRight size={15} aria-hidden="true" />
               </ShimmerButton>
-            </div>
+            </div> */}
           </motion.nav>
         )}
       </AnimatePresence>
