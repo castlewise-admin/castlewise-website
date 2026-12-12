@@ -3,10 +3,6 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
 export function SiteFooter() {
-
-  onclick = () => {
-    window.open("https://platform.castlewise.in/login", "_blank");
-  }
   return (
     <>
       {/* Curiosity-Driven Portal Registration Banner on EVERY page */}
@@ -45,7 +41,8 @@ export function SiteFooter() {
 
             <div className="cw-navy-cta-actions">
               <ShimmerButton
-                href="https://platform.castlewise.in"
+              
+                href="https://platform.castlewise.in/login"
                 external
                 variant="light"
                 size="lg"
@@ -54,7 +51,7 @@ export function SiteFooter() {
                 <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
               </ShimmerButton>
               <a
-                href="https://platform.castlewise.in"
+                href="https://platform.castlewise.in/developer/register"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cw-pill-btn cw-pill-btn--glass cw-pill-btn--lg"
@@ -106,7 +103,7 @@ export function SiteFooter() {
                 <li><a href="tel:+919923125299">+91 99231 25299</a></li>
                 <li>
                   <a
-                    href="https://platform.castlewise.in"
+                    href="https://platform.castlewise.in/login"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
