@@ -3,6 +3,10 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
 export function SiteFooter() {
+
+  onclick = () => {
+    window.open("https://platform.castlewise.in/login", "_blank");
+  }
   return (
     <>
       {/* Curiosity-Driven Portal Registration Banner on EVERY page */}
