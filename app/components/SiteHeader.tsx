@@ -248,6 +248,13 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
           </div>
         </div>
 
+        <div className="cw-mobile-login-wrap">
+          <ShimmerButton href="https://platform.castlewise.in/login" external variant="dark" size="sm" className="cw-mobile-login">
+            Login
+            <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+          </ShimmerButton>
+        </div>
+
         <button
           type="button"
           className="cw-menu-toggle"

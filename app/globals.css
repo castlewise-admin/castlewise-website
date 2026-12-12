@@ -499,6 +499,10 @@ textarea:focus-visible {
   gap: 0.6rem;
 }
 
+.cw-mobile-login-wrap {
+  display: none;
+}
+
 .cw-menu-toggle {
   display: none;
   width: 42px;
@@ -560,6 +564,23 @@ textarea:focus-visible {
 
   .cw-menu-toggle {
     display: inline-flex;
+  }
+  /* hide desktop header actions (Register/Login) when mobile menu is active */
+  .cw-header-actions {
+    display: none;
+  }
+  /* show a compact login button on the header bar (outside the hamburger) */
+  .cw-mobile-login-wrap {
+    display: inline-flex;
+    margin-right: 0.5rem;
+  }
+  .cw-mobile-login {
+    display: inline-flex;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    align-items: center;
+    gap: 0.4rem;
   }
 }
 
