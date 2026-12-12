@@ -17,7 +17,7 @@ export const ORBIT_NODES: OrbitNode[] = [
   {
     key: "soc",
     title: "Societies",
-    description: "Access to 200+ developers",
+    description: "Access to qualified developers",
     angle: -90,
   },
   {
