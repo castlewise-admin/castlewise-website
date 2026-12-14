@@ -18,8 +18,6 @@ import {
   UserPlus,
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-
-/* Brand colour mixed with white or transparency */
 const tone = (pct: number, base = "white") => `color-mix(in srgb, var(--cw-cyan) ${pct}%, ${base})`;
 const FOCUS = "focus:outline-none focus:border-[var(--cw-cyan)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--cw-cyan)_22%,transparent)]";
 const FIELD = `w-full rounded-xl bg-white px-4 py-3 text-[0.95rem] font-normal transition-shadow ${FOCUS}`;
@@ -34,7 +32,50 @@ const topics = [
 const channels = [
   { icon: Phone, label: "Phone", value: "+91 99231 25299", href: "tel:+919923125299", external: false },
   { icon: Globe, label: "Website", value: "www.castlewise.in", href: "https://www.castlewise.in", external: true },
-  { icon: Layers, label: "Portal", value: "platform.castlewise.in", href: "https://platform.castlewise.in/login", external: true },
+  { icon: Layers, label: "Portal", value: "platform.castlewise.in", href: "https://platform.castlewise.in", external: true },
+];
+
+type IconProps = { size?: number; strokeWidth?: number; className?: string; "aria-hidden"?: boolean | "true" | "false" };
+
+const SvgBase = ({ size = 24, strokeWidth = 2, className, children, ...rest }: IconProps & { children: React.ReactNode }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}
+    strokeLinecap="round" strokeLinejoin="round" className={className} {...rest}>
+    {children}
+  </svg>
+);
+
+const FacebookIcon = (p: IconProps) => (
+  <SvgBase {...p}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></SvgBase>
+);
+
+const YoutubeIcon = (p: IconProps) => (
+  <SvgBase {...p}>
+    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+    <path d="m10 15 5-3-5-3z" />
+  </SvgBase>
+);
+
+const InstagramIcon = (p: IconProps) => (
+  <SvgBase {...p}>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </SvgBase>
+);
+
+const LinkedinIcon = (p: IconProps) => (
+  <SvgBase {...p}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </SvgBase>
+);
+
+const socials = [
+  { icon: FacebookIcon, label: "Facebook", handle: "CastlewiseConsultancy", href: "https://www.facebook.com/CastlewiseConsultancy/", color: "#1877F2" },
+  { icon: YoutubeIcon, label: "YouTube", handle: "@Castlewiseplatform", href: "https://www.youtube.com/@Castlewiseplatform", color: "#FF0000" },
+  { icon: InstagramIcon, label: "Instagram", handle: "castlewiseconsultancy", href: "https://www.instagram.com/castlewiseconsultancy", color: "#E4405F" },
+  { icon: LinkedinIcon, label: "LinkedIn", handle: "castlewise-consultancy", href: "https://www.linkedin.com/company/castlewise-consultancy/", color: "#0A66C2" },
 ];
 
 const next = [
@@ -49,6 +90,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
   const topic = topics.find((t) => t.value === formData.subject);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -117,7 +159,7 @@ export default function ContactPage() {
       <section style={{ padding: "1.5rem 0 4rem" }}>
         <div className="wrap">
           <Stagger className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-            {/* Left: ways to reach us and what happens next */}
+            {/* Left: ways to reach us, social links and what happens next */}
             <StaggerItem className="h-full">
               <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] p-8 text-white md:p-10" style={{ background: "linear-gradient(155deg, #16306B 0%, #0E1D49 60%, #0A1436 100%)" }}>
                 <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-10"
@@ -146,6 +188,100 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                {/* Social links */}
+                <div className="relative z-10 mt-10 border-t pt-8" style={{ borderColor: "rgba(255,255,255,0.14)" }}>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-base font-semibold text-white">Follow Castlewise</h3>
+                    <span className="inline-flex items-center gap-2 text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>
+                      <span className="relative flex h-2 w-2" aria-hidden="true">
+                        {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: "#7DD3FC" }} />}
+                        <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: "#7DD3FC" }} />
+                      </span>
+                      Updates and redevelopment stories
+                    </span>
+                  </div>
+
+                  <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {socials.map(({ icon: Icon, label, handle, href, color }, i) => {
+                      const active = hoveredSocial === label;
+                      return (
+                        <motion.li
+                          key={label}
+                          initial={reduce ? false : { opacity: 0, y: 18, scale: 0.96 }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                          viewport={{ once: true, margin: "-40px" }}
+                          transition={{ duration: 0.45, delay: 0.1 + i * 0.1, ease: "easeOut" }}
+                        >
+                          <motion.a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Castlewise on ${label} (opens in a new tab)`}
+                            onHoverStart={() => setHoveredSocial(label)}
+                            onHoverEnd={() => setHoveredSocial(null)}
+                            onFocus={() => setHoveredSocial(label)}
+                            onBlur={() => setHoveredSocial(null)}
+                            whileHover={reduce ? undefined : { y: -4, scale: 1.02 }}
+                            whileTap={reduce ? undefined : { scale: 0.97 }}
+                            className="group relative flex items-center gap-3 overflow-hidden rounded-2xl p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                            style={{
+                              background: active ? `color-mix(in srgb, ${color} 22%, rgba(255,255,255,0.06))` : "rgba(255,255,255,0.07)",
+                              border: `1px solid ${active ? color : "rgba(255,255,255,0.12)"}`,
+                              boxShadow: active ? `0 10px 30px -10px ${color}` : "none",
+                              transition: "background 0.25s, border-color 0.25s, box-shadow 0.25s",
+                            }}
+                          >
+                            {/* Shine sweep on hover */}
+                            {!reduce && (
+                              <motion.span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12"
+                                style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)" }}
+                                animate={{ x: active ? "480%" : "0%" }}
+                                transition={{ duration: 0.7, ease: "easeInOut" }}
+                              />
+                            )}
+
+                            <span
+                              className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                              style={{
+                                background: active ? color : "rgba(255,255,255,0.1)",
+                                color: "#fff",
+                                transition: "background 0.25s",
+                              }}
+                            >
+                              {/* Idle pulse ring */}
+                              {!reduce && (
+                                <motion.span
+                                  aria-hidden="true"
+                                  className="absolute inset-0 rounded-xl"
+                                  style={{ border: `1.5px solid ${color}` }}
+                                  animate={{ scale: [1, 1.35], opacity: [0.55, 0] }}
+                                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: i * 0.45 }}
+                                />
+                              )}
+                              <motion.span
+                                animate={reduce ? undefined : { rotate: active ? [0, -12, 10, 0] : 0 }}
+                                transition={{ duration: 0.5 }}
+                                className="grid place-items-center"
+                              >
+                                <Icon size={19} strokeWidth={1.85} aria-hidden="true" />
+                              </motion.span>
+                            </span>
+
+                            <span className="relative min-w-0 flex-1">
+                              <strong className="block text-sm font-semibold text-white">{label}</strong>
+                              <span className="mt-0.5 block truncate text-xs" style={{ color: "rgba(255,255,255,0.62)" }}>{handle}</span>
+                            </span>
+
+                            <ArrowUpRight size={15} className="relative shrink-0 opacity-40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
+                          </motion.a>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
                 <div className="relative z-10 mt-10 border-t pt-8" style={{ borderColor: "rgba(255,255,255,0.14)" }}>
                   <h3 className="text-base font-semibold text-white">What happens next</h3>
                   <ol className="relative mt-5 space-y-6">
@@ -165,7 +301,7 @@ export default function ContactPage() {
                   </ol>
 
                   <div className="mt-9 flex flex-wrap gap-3">
-                    <a href="https://platform.castlewise.in/login" target="_blank" rel="noopener noreferrer" className="cw-pill-btn cw-pill-btn--white-solid cw-pill-btn--sm">
+                    <a href="https://platform.castlewise.in" target="_blank" rel="noopener noreferrer" className="cw-pill-btn cw-pill-btn--white-solid cw-pill-btn--sm">
                       Portal login<ArrowRight size={14} aria-hidden="true" />
                     </a>
                     <a href="#enquiry-form" className="cw-pill-btn cw-pill-btn--glass cw-pill-btn--sm">
@@ -300,3 +436,4 @@ function Address() {
     </div>
   );
 }
+
