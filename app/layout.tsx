@@ -3,6 +3,7 @@ import { Figtree, Outfit } from "next/font/google";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { AppChrome } from "./components/AppChrome";
 import { SmoothScroll } from "./components/SmoothScroll";
+import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll />
           <AppChrome>{children}</AppChrome>
         </QueryProvider>
+        <Analytics />
       </body>
     </html>
   );
