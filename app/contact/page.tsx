@@ -34,7 +34,7 @@ const topics = [
 const channels = [
   { icon: Phone, label: "Phone", value: "+91 99231 25299", href: "tel:+919923125299", external: false },
   { icon: Globe, label: "Website", value: "www.castlewise.in", href: "https://www.castlewise.in", external: true },
-  { icon: Layers, label: "Portal", value: "platform.castlewise.in", href: "https://platform.castlewise.in", external: true },
+  { icon: Layers, label: "Portal", value: "platform.castlewise.in", href: "https://platform.castlewise.in/login", external: true },
 ];
 
 const next = [
@@ -165,7 +165,7 @@ export default function ContactPage() {
                   </ol>
 
                   <div className="mt-9 flex flex-wrap gap-3">
-                    <a href="https://platform.castlewise.in" target="_blank" rel="noopener noreferrer" className="cw-pill-btn cw-pill-btn--white-solid cw-pill-btn--sm">
+                    <a href="https://platform.castlewise.in/login" target="_blank" rel="noopener noreferrer" className="cw-pill-btn cw-pill-btn--white-solid cw-pill-btn--sm">
                       Portal login<ArrowRight size={14} aria-hidden="true" />
                     </a>
                     <a href="#enquiry-form" className="cw-pill-btn cw-pill-btn--glass cw-pill-btn--sm">

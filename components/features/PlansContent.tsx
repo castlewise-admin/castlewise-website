@@ -108,7 +108,7 @@ export function PlansContent() {
 
                   <div className="mt-auto pt-5">
                     <a
-                      href="https://platform.castlewise.in"
+                      href="https://platform.castlewise.in/login"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`cw-pill-btn w-full ${plan.popular ? "cw-pill-btn--dark" : "cw-pill-btn--white"}`}

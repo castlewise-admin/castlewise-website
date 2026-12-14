@@ -141,7 +141,7 @@ export function ForDeveloperContent() {
             Castlewise connects RERA-verified developers with business opportunities actively evaluating redevelopment, land acquisitions — with leakage-free tenders, qualified leads, and a CDR profile that builds trust before the first meeting.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="lg">
+              <ShimmerButton href="https://platform.castlewise.in/login" external variant="dark" size="lg">
                 Register as a verified developer
                 <ArrowRight size={16} aria-hidden="true" />
               </ShimmerButton>

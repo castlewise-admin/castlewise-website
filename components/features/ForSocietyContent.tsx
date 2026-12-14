@@ -417,7 +417,7 @@ export function ForSocietyContent() {
             Castlewise gives your society a governed, transparent path from initial enquiry to new-building conveyance, with verified developers and full member participation at every step.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ShimmerButton href="https://platform.castlewise.in" external variant="dark" size="lg">
+            <ShimmerButton href="https://platform.castlewise.in/login" external variant="dark" size="lg">
               Register your society on the portal
               <ArrowRight size={16} aria-hidden="true" />
             </ShimmerButton>
