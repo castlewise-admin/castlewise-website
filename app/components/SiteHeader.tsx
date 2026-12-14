@@ -286,7 +286,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                 Events
               </Link>
               <Link href="/solutions" className={pathname === "/solutions" ? "is-active" : undefined}>Solutions</Link>
-              <Link href="/plans" className={pathname === "/plans" ? "is-active" : undefined}>Plans</Link>
+              <Link href="https://platform.castlewise.in/pricing" className={pathname === "/pricing" ? "is-active" : undefined}>Plans</Link>
               <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined}>Contact</Link>
             </div>
             {/* <div className="cw-mobile-actions">
