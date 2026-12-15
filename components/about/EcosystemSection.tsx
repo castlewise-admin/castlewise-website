@@ -7,13 +7,13 @@ import "./EcosystemSection.css";
 const stakeholders = [
   {
     title: "Society",
-    description: "Access to qualified developers",
+    description: "Access to verified developers",
     Icon: Users,
     position: "society",
   },
   {
     title: "Developer",
-    description: "Access to qualified deals",
+    description: "Access to qualified business opportunities",
     Icon: Building2,
     position: "developer",
   },
@@ -25,13 +25,13 @@ const stakeholders = [
   },
   {
     title: "Landowners",
-    description: "Access to verified buyers",
+    description: "Access to verified developers",
     Icon: House,
     position: "landowners",
   },
   {
     title: "Channel Partners",
-    description: "Access to business opportunities",
+    description: "Access to qualified business opportunities & verified developers",
     Icon: Handshake,
     position: "partners",
   },
