@@ -1,0 +1,112 @@
+/* Gallery carousel stays under the sticky window header on every width. */
+.cw-gallery {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.cw-gallery-stage {
+  container-type: inline-size;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.cw-gallery-slide {
+  width: min(900px, 82cqw);
+}
+
+.cw-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-block: 1rem;
+}
+
+.cw-gallery-controls button {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding: 0.7rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cw-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.cw-gallery-dialog {
+  width: min(94vw, 64rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+}
+
+.cw-gallery-dialog-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  max-height: min(70dvh, 70vh);
+}
+
+@media (max-width: 980px) {
+  .cw-gallery-dialog-frame {
+    max-height: min(52dvh, 28rem);
+  }
+
+  .cw-gallery .cw-page-hero {
+    padding: 1.6rem 0 1.15rem;
+  }
+
+  .cw-gallery h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.45rem);
+  }
+
+  .cw-gallery .cw-page-lead {
+    margin-top: 0.7rem;
+    font-size: 0.98rem;
+    padding-inline: 0.25rem;
+  }
+
+  .cw-gallery-slide {
+    width: 86cqw;
+    border-radius: 1.15rem;
+  }
+
+  .cw-gallery-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cw-gallery-controls {
+    gap: 0.7rem;
+    padding-block: 0.85rem;
+  }
+
+  .cw-gallery-controls button {
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .cw-gallery-thumbs {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cw-gallery-controls button:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}

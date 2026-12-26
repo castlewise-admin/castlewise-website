@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  images: {
+    localPatterns: [
+      // Gallery replacements use ?v=<mtime> so the browser does not keep the old photo.
+      { pathname: "/gallery/**" },
+      { pathname: "/**", search: "" },
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

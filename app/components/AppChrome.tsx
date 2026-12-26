@@ -14,6 +14,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/for-developer": "Castlewise — For developers",
   "/events": "Castlewise — Events",
   "/solutions": "Castlewise — Solutions",
+  "/gallery": "Castlewise — Gallery",
   "/pricing": "Castlewise — Plans",
   "/contact": "Castlewise — Contact",
 };

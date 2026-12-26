@@ -214,6 +214,19 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               )}
             </Link>
             <Link
+              href="/gallery"
+              className={`cw-nav-link${pathname.startsWith("/gallery") ? " is-active" : ""}`}
+            >
+              Gallery
+              {pathname.startsWith("/gallery") && (
+                <motion.span
+                  layoutId="cw-nav-underline"
+                  className="cw-nav-underline"
+                  transition={springTab}
+                />
+              )}
+            </Link>
+            <Link
               href="/contact"
               className={`cw-nav-link${pathname.startsWith("/contact") ? " is-active" : ""}`}
             >
@@ -287,6 +300,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
               </Link>
               <Link href="/solutions" className={pathname === "/solutions" ? "is-active" : undefined}>Solutions</Link>
               <Link href="https://platform.castlewise.in/pricing" className={pathname === "/pricing" ? "is-active" : undefined}>Plans</Link>
+              <Link href="/gallery" className={pathname === "/gallery" ? "is-active" : undefined}>Gallery</Link>
               <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined}>Contact</Link>
             </div>
             {/* <div className="cw-mobile-actions">

@@ -23,7 +23,7 @@ const tone = (pct: number, base = "white") => `color-mix(in srgb, var(--cw-cyan)
 const CYAN = "var(--cw-cyan)";
 const CYCLE = 6; // seconds each console view stays open
 
-const proof = ["200+ verified developers", "≥67% member mandates", "Encrypted, secured member e-Voting", "GR-2026 checkpoints"];
+const proof = ["verified developers", "≥67% member mandates", "Encrypted, secured member e-Voting", "GR-2026 checkpoints"];
 const stages = ["Initiation", "Consultation", "Tendering", "Appointment", "Completion"];
 
 const tracks = [
@@ -39,7 +39,7 @@ const tracks = [
     label: "Digital tendering",
     lead: "Leakage-free tendering that runs alongside the consultant you already have.",
     covers: [2, 3],
-    points: ["Invite your consultant into the workspace", "Publish the tender to verified developers", "Compare offers and vote with OTP"],
+    points: ["Invite your consultant into the workspace", "Publish the tender to verified developers", "Compare e-offers and cast your e-vote securely"],
   },
 ];
 
@@ -374,7 +374,7 @@ export function SolutionsContent() {
       </section>
 
       {/* Portal console: a sample product window that cycles through capabilities */}
-      <section className="cw-section" style={{ paddingTop: "3rem" }}>
+      {/* <section className="cw-section" style={{ paddingTop: "3rem" }}>
         <div className="wrap">
           <Reveal className="cw-section-head">
             <h2>Online portal capabilities</h2>
@@ -423,7 +423,7 @@ export function SolutionsContent() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </section> */}
 
       <RedevelopmentSop />
 

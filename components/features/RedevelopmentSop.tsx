@@ -57,20 +57,13 @@ const SOP_STEPS: SopStep[] = [
   },
   {
     id: "meeting-module",
-    title: "Start using meeting module",
+    title: "Start using society/apartment management module",
     status: "Step 03",
     statusTone: "next",
-    copy: "Use the meeting module to organise society meetings, share details, and keep members informed.",
+    copy: "tart your digital journey by using Free features Notice Board, Digital Document Vault, Meeting Management, Grievance Management, Digital Redevelopment Consents",
     icon: CalendarDays,
   },
-  {
-    id: "redevelopment-consent",
-    title: "Take redevelopment consent",
-    status: "Step 04",
-    statusTone: "next",
-    copy: "Collect and track redevelopment consent from society members through the Castlewise platform.",
-    icon: Vote,
-  },
+
   {
     id: "plan-purchase",
     title: "Plan purchase",
@@ -94,10 +87,6 @@ export function RedevelopmentSop() {
   const inView = useInView(railRef, { margin: "-15% 0px -15% 0px" });
   const current = SOP_STEPS[active] ?? SOP_STEPS[0];
   const ActiveIcon = current.icon;
-
-  /* Autoplay: advance every few seconds, loop at the end, and only run
-     while the rail is on screen, not hovered, and not paused. Any manual
-     change of `active` restarts the timer because it is a dependency. */
   const running = playing && !hovered && inView && !reduce;
 
   useEffect(() => {

@@ -17,13 +17,13 @@ export const ORBIT_NODES: OrbitNode[] = [
   {
     key: "soc",
     title: "Societies",
-    description: "Access to qualified developers",
+    description: "Access to verified developers",
     angle: -90,
   },
   {
     key: "dev",
     title: "Developers",
-    description: "Access to qualified deals",
+    description: "Access to qualified business opportunities",
     angle: -18,
   },
   {
@@ -35,13 +35,13 @@ export const ORBIT_NODES: OrbitNode[] = [
   {
     key: "land",
     title: "Landowners",
-    description: "Access to verified buyers",
+    description: "Access to verified developers",
     angle: 126,
   },
   {
     key: "ch",
     title: "Channel Partners",
-    description: "Access to business opportunities",
+    description: "Access to qualified business opportunities & verified developers",
     angle: 198,
   },
 ];
