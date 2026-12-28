@@ -7,13 +7,18 @@ import { fetchPublicStats, PUBLIC_STATS_FALLBACK } from "@/lib/public-stats";
 const POLL_MS = 2 * 60 * 1000;
 
 export function usePublicStats() {
-  return useQuery({
+  const { data, isError, isSuccess } = useQuery({
     queryKey: ["public-stats"],
     queryFn: ({ signal }) => fetchPublicStats({ signal }),
-    placeholderData: PUBLIC_STATS_FALLBACK,
     staleTime: POLL_MS,
     refetchInterval: POLL_MS,
     refetchIntervalInBackground: false,
     refetchOnWindowFocus: false,
   });
+
+  // Stay empty while loading so a stale fallback never flashes before the live figures.
+  return {
+    data: data ?? (isError ? PUBLIC_STATS_FALLBACK : undefined),
+    isSuccess,
+  };
 }

@@ -9,14 +9,13 @@ export type PublicStats = {
 };
 
 export const PUBLIC_STATS_FALLBACK: PublicStats = {
-  societyMemberCount: 978,
-  developerCount: 41,
-  societyCount: 178,
+  societyMemberCount: 0,
+  developerCount: 0,
+  societyCount: 0,
   builtUpArea: 0,
   areaOfOpportunity: "0 sq.mtr",
 };
 
-/** Compact square meters for the marketing counters, e.g. 220000 → "220k sq.mtr". */
 export function formatLandSize(squareMeters: number): {
   value: number;
   suffix: string;
@@ -50,6 +49,7 @@ export function formatLandSize(squareMeters: number): {
 
 type StatsResponse = {
   success?: boolean;
+  stale?: boolean;
   data?: Partial<PublicStats> & {
     areaOfOpportunity?: string;
   };
@@ -70,7 +70,8 @@ export async function fetchPublicStats(
     throw new Error("Public stats request failed");
   }
   const json = (await res.json()) as StatsResponse;
-  if (!json?.success || !json.data) {
+  // A stale reply is treated as a failure, so a failed poll keeps the last live figures.
+  if (!json?.success || !json.data || json.stale) {
     throw new Error("Public stats response was empty");
   }
   const builtUpArea = Number(json.data.builtUpArea);

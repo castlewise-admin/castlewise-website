@@ -110,6 +110,15 @@ function RollingDigit({
   );
 }
 
+/** Holds the counter's space while its value is still loading. */
+export function CountUpPlaceholder() {
+  return (
+    <span className="cw-count cw-count--loading" aria-hidden="true">
+      <span className="cw-count__skeleton" />
+    </span>
+  );
+}
+
 export function CountUp({
   value,
   suffix = "",

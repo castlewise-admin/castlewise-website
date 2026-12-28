@@ -1,16 +1,11 @@
 import { NextResponse } from "next/server";
+import { PUBLIC_STATS_FALLBACK } from "@/lib/public-stats";
 
 const UPSTREAM = "https://platform.castlewise.in/api/public/stats";
 
 const FALLBACK = {
   success: true as const,
-  data: {
-    societyMemberCount: 978,
-    developerCount: 41,
-    societyCount: 178,
-    builtUpArea: 0,
-    areaOfOpportunity: "0 sq.mtr",
-  },
+  data: PUBLIC_STATS_FALLBACK,
   stale: true as const,
 };
 

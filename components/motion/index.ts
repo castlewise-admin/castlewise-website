@@ -1,5 +1,5 @@
 export { Reveal, Stagger, StaggerItem } from "./reveal";
-export { CountUp } from "./count-up";
+export { CountUp, CountUpPlaceholder } from "./count-up";
 export { BorderBeam } from "./border-beam";
 export {
   easeOut,

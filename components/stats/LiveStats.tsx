@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { CountUp } from "@/components/motion/count-up";
+import { CountUp, CountUpPlaceholder } from "@/components/motion/count-up";
 import { duration, easeOut } from "@/components/motion/tokens";
 import "./live-stats.css";
 import {
   formatLandSize,
-  PUBLIC_STATS_FALLBACK,
   type PublicStats,
 } from "@/lib/public-stats";
 import { usePublicStats } from "@/lib/use-public-stats";
@@ -57,9 +56,8 @@ type LiveStatsProps = {
 
 export function LiveStats({ className, compact = false }: LiveStatsProps) {
   const reduceMotion = useReducedMotion();
-  const { data, isSuccess } = usePublicStats();
-  const stats = data ?? PUBLIC_STATS_FALLBACK;
-  const landSize = formatLandSize(stats.builtUpArea);
+  const { data: stats, isSuccess } = usePublicStats();
+  const landSize = formatLandSize(stats?.builtUpArea ?? 0);
   const ready = isSuccess;
 
   return (
@@ -152,13 +150,17 @@ export function LiveStats({ className, compact = false }: LiveStatsProps) {
 
               <div className="cw-stat-card__copy">
                 <p className="cw-stat-card__number">
-                  <CountUp
-                    value={metric.key === "builtUpArea" ? landSize.value : stats[metric.key]}
-                    suffix={metric.key === "builtUpArea" ? landSize.suffix : ""}
-                    decimals={metric.key === "builtUpArea" ? landSize.decimals : 0}
-                    suffixClassName="cw-stat-card__unit"
-                    durationSec={1.15 + index * 0.1}
-                  />
+                  {stats ? (
+                    <CountUp
+                      value={metric.key === "builtUpArea" ? landSize.value : stats[metric.key]}
+                      suffix={metric.key === "builtUpArea" ? landSize.suffix : ""}
+                      decimals={metric.key === "builtUpArea" ? landSize.decimals : 0}
+                      suffixClassName="cw-stat-card__unit"
+                      durationSec={1.15 + index * 0.1}
+                    />
+                  ) : (
+                    <CountUpPlaceholder />
+                  )}
                 </p>
                 <p className="cw-stat-card__label">{metric.label}</p>
               </div>

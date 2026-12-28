@@ -19,8 +19,7 @@ import {
 } from "lucide-react";
 import { DeveloperPipelineVisual } from "@/components/features/DeveloperPipelineVisual";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
-import { CountUp, Reveal } from "@/components/motion";
-import { PUBLIC_STATS_FALLBACK } from "@/lib/public-stats";
+import { CountUp, CountUpPlaceholder, Reveal } from "@/components/motion";
 import { usePublicStats } from "@/lib/use-public-stats";
 import { DeveloperToolkit } from "./DeveloperToolkit";
 
@@ -116,13 +115,12 @@ const pillars = [
 ];
 
 export function ForDeveloperContent() {
-  const { data } = usePublicStats();
-  const stats = data ?? PUBLIC_STATS_FALLBACK;
+  const { data: stats } = usePublicStats();
 
   const statCards = [
-    { value: stats.societyCount, label: "Societies on the portal" },
-    { value: stats.developerCount, label: "Verified developers" },
-    { value: stats.societyMemberCount, label: "Society members" },
+    { value: stats?.societyCount, label: "Societies on the portal" },
+    { value: stats?.developerCount, label: "Verified developers" },
+    { value: stats?.societyMemberCount, label: "Society members" },
   ];
 
   return (
@@ -203,7 +201,7 @@ export function ForDeveloperContent() {
                         className="block text-2xl font-bold tabular md:text-3xl"
                         style={{ fontFamily: "var(--font-display)", color: "var(--cw-ink)" }}
                       >
-                        <CountUp value={s.value} />
+                        {s.value === undefined ? <CountUpPlaceholder /> : <CountUp value={s.value} />}
                       </strong>
                       <span className="mt-2 block text-xs font-medium leading-5" style={{ color: "var(--cw-muted)" }}>
                         {s.label}

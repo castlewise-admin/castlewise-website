@@ -277,13 +277,15 @@ export function CastlewiseBento() {
   const reduce = useReducedMotion();
   const href = tab === "society" ? "/for-society" : "/for-developer";
   const { data: liveStats } = usePublicStats();
-  const landLabel = liveStats?.areaOfOpportunity || formatLandSize(liveStats?.builtUpArea ?? 0).label;
+  const landLabel = liveStats
+    ? liveStats.areaOfOpportunity || formatLandSize(liveStats.builtUpArea).label
+    : "\u00a0";
   const landscapeStats = stats.map((item) => {
     if (item[1] === "Land opportunity") {
       return ([item[0], item[1], landLabel, item[3], item[4]] as const);
     }
     if (item[1] === "Registered societies") {
-      const countLabel = liveStats ? `${liveStats.societyCount.toLocaleString()}` : item[2];
+      const countLabel = liveStats ? `${liveStats.societyCount.toLocaleString()}` : "\u00a0";
       return ([item[0], item[1], countLabel, item[3], item[4]] as const);
     }
     return item;
